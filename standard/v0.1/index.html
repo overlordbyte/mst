@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MST Standard v0.1 — Modern Standard Turkic</title>
+<meta name="description" content="The Modern Standard Turkic standard, version 0.1: alphabet, formulas, sound laws, suffixes, lexicon build and evaluation.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site"><nav><a class="brand" href="../../">Modern Standard Turkic</a><a href="../../dictionary/">Dictionary versions</a><a href="../../standard/v0.1/">Standard v0.1</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
+<main class="doc">
+<p class="kicker">MST STANDARD · v0.1 · <a href="MST_standard_v0.1.md">Markdown</a> · <a href="README.uz.md">Oʻzbekcha qisqacha</a> · tables: <a href="MST_suffixes.csv">suffixes</a>, <a href="MST_sound_laws.csv">sound laws</a>, <a href="MST_correspondences.csv">correspondences</a>, <a href="MST_languages_weights.csv">weights</a></p>
+<h1>Modern Standard Turkic (MST) — Standard and Lexicon, v0.1</h1>
+<p>Status: first working draft · 2026-12-12 · Stage 1 of 2 (lexicon). Stage 2 is the translator.</p>
+<p>MST is an averaged Turkic language. Every word is computed from the words the Turkic languages actually use, by a fixed formula, and written only with the 34 letters of the Common Turkic Alphabet. Nothing in this document was chosen by taste: where a choice had to be made, it is stated as a numbered rule or a parameter with its value.</p>
+<h2>1. Lineage</h2>
+<ul>
+<li><strong>Ortatürk</strong> (B. Karimov, Sh. Mutalov, Tashkent, 1992): an averaged language. For each unit, take the variant used by the majority of Turkic languages.</li>
+<li><strong>Öztürk</strong> (V. Mireev, 2023; program <code>AmbientLighter/Ortaturk</code>): the same idea as a program. Words from up to 50 varieties (36 living, 14 historical) are written in one alphabet and compared letter by letter. A letter's score is the share of languages that have it plus the share of speakers those languages have (the "double majority"). The word's harmony class, back or front, is decided by the summed scores, and letters are brought into that class.</li>
+<li><strong>MST</strong> keeps the double majority, the historical voters and the harmony rule. It changes five things: the alphabet is the 34-letter Common Turkic Alphabet; words are aligned automatically instead of by hand; all languages in the dataset vote (45 varieties); sound laws keep inherited stems regular; and a neural model extends the lexicon to every word form in the dataset.</li>
+</ul>
+<h2>2. Orthography</h2>
+<p><strong>R1. Alphabet.</strong> MST uses exactly these 34 letters and no others:</p>
+<p><code>A B C Ç D E Ə F G Ğ H X I İ J K Q L M N Ñ O Ö P R S Ş T U Ū Ü V Y Z</code></p>
+<p>No Cyrillic, no Arabic script, no national letters (ä, ý, ň, ž, w, oʻ, gʻ, sh, ch), no apostrophes, no digraphs. Every MST form in the data files is checked against this set.</p>
+<p><strong>R2. One letter, one sound.</strong> Values follow the Declaration on the Common Turkic Alphabet (Baku, 11 September 2024): C [dʒ], Ç [tʃ], Ə [æ], Ğ [ɣ], X [χ], I [ɯ], İ [i], J [ʒ], Q [q], Ñ [ŋ], Ş [ʃ], Y [j]. Capital of ı is I; capital of i is İ.</p>
+<p><strong>R3. What is not written.</strong> Vowel length; the glottal stop (hamza, ayn, tutuq belgisi); palatalisation. [w] has no letter of its own and is written V. [ts] is written TS.</p>
+<p><strong>R4. Ū.</strong> The letter is part of the alphabet but no MST word in v0.1 contains it: the vowel it stands for in Kazakh corresponds to U in the vote.</p>
+<p><strong>R5. Back and front consonants.</strong> In inherited Turkic stems and in all suffixes, Q and Ğ stand with back vowels (a ı o u) and K and G with front vowels (ə e i ö ü). Loan stems keep the consonants the vote gives them (<em>gazeta</em>).</p>
+<p><strong>R6. Vowel harmony.</strong> An inherited stem has vowels of one class only. A suffix has a back form and a front form; the last vowel of the stem selects it. Loan stems keep their voted vowels (<em>kitap</em>), and suffixes follow the last vowel (<em>kitaplar</em>).</p>
+<h2>3. Formulas</h2>
+<p><strong>F1. Weights.</strong> Each language ℓ has n(ℓ) speakers. The values are those of the Öztürk program (table in section 8), so MST results are comparable with it. Historical languages have n = 0. Script variants of one language are one voter; Northern and Southern Azerbaijani are one voter, and so are Northern and Southern Uzbek.</p>
+<p><strong>F2. Score.</strong> For an item attested in the set U of languages, a variant v used by the languages A(v) scores</p>
+<pre><code>S(v) = L(v) + P(v),    L(v) = |A(v)| / |U|,    P(v) = Σ n(ℓ) over A(v)  /  Σ n(ℓ) over U
+</code></pre>
+<p>S runs from 0 to 2. The variant with the highest S wins.</p>
+<p><strong>F3. Choice of sounds.</strong> The words of a cognate set are transliterated into the Common Turkic Alphabet and aligned (Needleman–Wunsch with a sound-similarity table). F2 is applied at every position, with "no sound here" as one of the variants. The alignment is repeated once against the result.</p>
+<p><strong>F4. Choice of root.</strong> When languages use different roots for one meaning, the words are grouped into cognate classes and F2 is applied to the classes. The winning class gives the primary MST word; the others stay in the lexicon as ranked variants.</p>
+<p><strong>F5. Historical layer.</strong> In the Öztürk program 14 of 50 voters are historical languages, 28% of the language vote. MST gives the same 28% of L to history: attested historical languages in the set vote as languages, and the Proto-Turkic reconstruction, when there is one, takes the remainder.</p>
+<p><strong>F6. Harmony preference.</strong> The word's class is back if the summed scores of back sounds (a o u ı q ğ) exceed those of front sounds (ə e ö ü i k g), otherwise front. If the winning vowel at a position is of the other class and a vowel of the word's class is within 0.3 of it, that vowel is taken.</p>
+<p><strong>F7. Attested form.</strong> If the mean winning score is below 0.5 of the maximum and the result occurs in no language, the attested form with the highest similarity-weighted support replaces it (19 entries).</p>
+<p><strong>F8. Uneven orthographies.</strong> Uzbek and Uyghur spelling does not separate some vowels that the vote must separate. Their vote is split: Uzbek o → a 0.75, o 0.25; oʻ → o 0.5, ö 0.5; u → u/ü; i → i/ı; a → a 0.5, e 0.25, ə 0.25. Uyghur i → i 0.6, ı 0.4; ə → ə/e. Languages whose spelling has no q or ğ (Turkish, Kyrgyz, Altai, Tuvan, Nogai, Tatar Cyrillic, Turkmen, Gagauz) have k and g read as q and ğ next to back vowels.</p>
+<p><strong>F9. Confidence.</strong> <code>conf</code> of an entry is the mean of S(winner)/2 over its positions. <code>score_S</code> is the F2 score of its cognate class.</p>
+<h2>4. Sound laws for inherited stems</h2>
+<p>Applied after the vote to stems with a Proto-Turkic etymon (309 of 2,303 stems changed). They keep MST regular where a small or Oghuz-heavy cognate set would otherwise give an irregular form.</p>
+<table>
+<thead>
+<tr>
+<th>Law</th>
+<th>Proto-Turkic</th>
+<th>MST</th>
+<th>Vote result across all stems</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL1</td>
+<td>initial *t-</td>
+<td>t-, never d-</td>
+<td>t (100% of 314)</td>
+</tr>
+<tr>
+<td>SL2</td>
+<td>initial *k-</td>
+<td>k- / q-, never g-</td>
+<td>k (98% of 199) ; q (94% of 279)</td>
+</tr>
+<tr>
+<td>SL3</td>
+<td>initial *b-</td>
+<td>b-, never v- or p- (m- stays where the vote gives it)</td>
+<td>b (90% of 266)</td>
+</tr>
+<tr>
+<td>SL4</td>
+<td>*č</td>
+<td>ç</td>
+<td>ç (78% of 192)</td>
+</tr>
+<tr>
+<td>SL5</td>
+<td><em>š, </em>ĺ</td>
+<td>ş</td>
+<td>ş (96% of 189)</td>
+</tr>
+<tr>
+<td>SL6</td>
+<td>*ŋ</td>
+<td>ñ</td>
+<td>ñ (82% of 141)</td>
+</tr>
+<tr>
+<td>SL7</td>
+<td>*d after a vowel</td>
+<td>y</td>
+<td>y (64% of 135)</td>
+</tr>
+</tbody>
+</table>
+<p><em>ĺ, </em>ŕ and *ń are read in their Common Turkic values ş, z and y. The full table is <code>MST_sound_laws.csv</code>.</p>
+<p>How the main languages reflect MST sounds in inherited stems (most frequent reflex and its share):</p>
+<table>
+<thead>
+<tr>
+<th>MST</th>
+<th>tur</th>
+<th>azj</th>
+<th>tuk</th>
+<th>uzn</th>
+<th>uig</th>
+<th>kaz</th>
+<th>kir</th>
+<th>tat</th>
+<th>bak</th>
+<th>crh</th>
+<th>kaa</th>
+<th>sah</th>
+<th>tyv</th>
+<th>kjh</th>
+<th>alt</th>
+<th>chv</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>t- (initial)</td>
+<td>d 51%</td>
+<td>d 67%</td>
+<td>d 57%</td>
+<td>t 91%</td>
+<td>t 88%</td>
+<td>t 93%</td>
+<td>t 94%</td>
+<td>t 93%</td>
+<td>t 95%</td>
+<td>t 78%</td>
+<td>t 91%</td>
+<td>t 94%</td>
+<td>d 61%</td>
+<td>t 100%</td>
+<td>t 99%</td>
+<td>t 96%</td>
+</tr>
+<tr>
+<td>k- (initial)</td>
+<td>g 61%</td>
+<td>g 52%</td>
+<td>g 55%</td>
+<td>k 94%</td>
+<td>k 91%</td>
+<td>k 99%</td>
+<td>k 98%</td>
+<td>k 98%</td>
+<td>k 96%</td>
+<td>k 89%</td>
+<td>k 87%</td>
+<td>k 98%</td>
+<td>k 62%</td>
+<td>k 100%</td>
+<td>k 97%</td>
+<td>k 95%</td>
+</tr>
+<tr>
+<td>q- (initial)</td>
+<td>q 94%</td>
+<td>q 96%</td>
+<td>g 94%</td>
+<td>q 97%</td>
+<td>q 94%</td>
+<td>q 98%</td>
+<td>q 100%</td>
+<td>q 99%</td>
+<td>q 99%</td>
+<td>q 95%</td>
+<td>q 94%</td>
+<td>x 53%</td>
+<td>q 65%</td>
+<td>x 94%</td>
+<td>q 100%</td>
+<td>x 78%</td>
+</tr>
+<tr>
+<td>b- (initial)</td>
+<td>b 87%</td>
+<td>b 88%</td>
+<td>b 89%</td>
+<td>b 90%</td>
+<td>b 77%</td>
+<td>b 88%</td>
+<td>b 91%</td>
+<td>b 89%</td>
+<td>b 94%</td>
+<td>b 88%</td>
+<td>b 82%</td>
+<td>b 95%</td>
+<td>b 86%</td>
+<td>p 95%</td>
+<td>b 90%</td>
+<td>p 98%</td>
+</tr>
+<tr>
+<td>y- (initial)</td>
+<td>y 98%</td>
+<td>y 91%</td>
+<td>y 96%</td>
+<td>y 92%</td>
+<td>y 96%</td>
+<td>j 98%</td>
+<td>c 98%</td>
+<td>y 78%</td>
+<td>y 100%</td>
+<td>y 94%</td>
+<td>j 93%</td>
+<td>s 80%</td>
+<td>ç 95%</td>
+<td>ç 79%</td>
+<td>c 97%</td>
+<td>y 46%</td>
+</tr>
+<tr>
+<td>s- (initial)</td>
+<td>s 100%</td>
+<td>s 99%</td>
+<td>s 100%</td>
+<td>s 98%</td>
+<td>s 93%</td>
+<td>s 95%</td>
+<td>s 92%</td>
+<td>s 97%</td>
+<td>h 91%</td>
+<td>s 98%</td>
+<td>s 97%</td>
+<td>∅ 65%</td>
+<td>s 95%</td>
+<td>s 97%</td>
+<td>s 91%</td>
+<td>s 75%</td>
+</tr>
+<tr>
+<td>ş</td>
+<td>ş 96%</td>
+<td>ş 97%</td>
+<td>ş 95%</td>
+<td>ş 100%</td>
+<td>ş 97%</td>
+<td>s 88%</td>
+<td>ş 97%</td>
+<td>ş 95%</td>
+<td>ş 94%</td>
+<td>ş 100%</td>
+<td>s 93%</td>
+<td>s 80%</td>
+<td>ş 71%</td>
+<td>s 72%</td>
+<td>ş 64%</td>
+<td>ş 44%</td>
+</tr>
+<tr>
+<td>ç</td>
+<td>ç 70%</td>
+<td>ç 54%</td>
+<td>ç 72%</td>
+<td>ç 94%</td>
+<td>ç 91%</td>
+<td>ş 92%</td>
+<td>ç 93%</td>
+<td>ç 93%</td>
+<td>s 92%</td>
+<td>ç 76%</td>
+<td>ş 91%</td>
+<td>s 67%</td>
+<td>ş 37%</td>
+<td>s 51%</td>
+<td>ç 86%</td>
+<td>s 51%</td>
+</tr>
+<tr>
+<td>ñ</td>
+<td>n 95%</td>
+<td>n 98%</td>
+<td>ñ 96%</td>
+<td>ñ 74%</td>
+<td>ñ 81%</td>
+<td>ñ 92%</td>
+<td>ñ 83%</td>
+<td>ñ 72%</td>
+<td>ñ 76%</td>
+<td>ñ 62%</td>
+<td>ñ 62%</td>
+<td>ñ 88%</td>
+<td>ñ 80%</td>
+<td>ñ 56%</td>
+<td>ñ 89%</td>
+<td>n 83%</td>
+</tr>
+<tr>
+<td>ğ</td>
+<td>ğ 65%</td>
+<td>ğ 81%</td>
+<td>ğ 80%</td>
+<td>ğ 81%</td>
+<td>ğ 77%</td>
+<td>ğ 47%</td>
+<td>ğ 60%</td>
+<td>ğ 49%</td>
+<td>ğ 53%</td>
+<td>ğ 72%</td>
+<td>v 54%</td>
+<td>∅ 37%</td>
+<td>ğ 52%</td>
+<td>ğ 58%</td>
+<td>ğ 36%</td>
+<td>v 37%</td>
+</tr>
+<tr>
+<td>z</td>
+<td>z 98%</td>
+<td>z 98%</td>
+<td>z 99%</td>
+<td>z 96%</td>
+<td>z 97%</td>
+<td>z 95%</td>
+<td>z 96%</td>
+<td>z 99%</td>
+<td>z 100%</td>
+<td>z 100%</td>
+<td>z 100%</td>
+<td>s 64%</td>
+<td>s 70%</td>
+<td>s 83%</td>
+<td>s 63%</td>
+<td>r 68%</td>
+</tr>
+<tr>
+<td>a</td>
+<td>a 95%</td>
+<td>a 92%</td>
+<td>a 94%</td>
+<td>o 56%</td>
+<td>a 84%</td>
+<td>a 94%</td>
+<td>a 84%</td>
+<td>a 92%</td>
+<td>a 91%</td>
+<td>a 98%</td>
+<td>a 98%</td>
+<td>a 83%</td>
+<td>a 89%</td>
+<td>a 98%</td>
+<td>a 89%</td>
+<td>a 48%</td>
+</tr>
+<tr>
+<td>e</td>
+<td>e 95%</td>
+<td>ə 73%</td>
+<td>e 81%</td>
+<td>e 49%</td>
+<td>ə 69%</td>
+<td>e 85%</td>
+<td>e 73%</td>
+<td>i 48%</td>
+<td>ə 42%</td>
+<td>e 91%</td>
+<td>e 88%</td>
+<td>e 62%</td>
+<td>e 92%</td>
+<td>i 56%</td>
+<td>e 82%</td>
+<td>a 43%</td>
+</tr>
+<tr>
+<td>o</td>
+<td>o 93%</td>
+<td>o 98%</td>
+<td>o 96%</td>
+<td>ö 90%</td>
+<td>o 95%</td>
+<td>o 85%</td>
+<td>o 89%</td>
+<td>u 88%</td>
+<td>u 73%</td>
+<td>o 93%</td>
+<td>o 93%</td>
+<td>o 96%</td>
+<td>o 96%</td>
+<td>o 98%</td>
+<td>o 88%</td>
+<td>ı 50%</td>
+</tr>
+<tr>
+<td>ö</td>
+<td>ö 91%</td>
+<td>ö 95%</td>
+<td>ö 97%</td>
+<td>ö 78%</td>
+<td>ö 88%</td>
+<td>ö 83%</td>
+<td>ö 94%</td>
+<td>ü 83%</td>
+<td>ü 71%</td>
+<td>ö 76%</td>
+<td>ö 84%</td>
+<td>ö 88%</td>
+<td>ö 93%</td>
+<td>ö 96%</td>
+<td>ö 77%</td>
+<td>ü 33%</td>
+</tr>
+<tr>
+<td>u</td>
+<td>u 89%</td>
+<td>u 90%</td>
+<td>u 76%</td>
+<td>u 76%</td>
+<td>u 89%</td>
+<td>u 57%</td>
+<td>u 89%</td>
+<td>o 46%</td>
+<td>o 56%</td>
+<td>u 88%</td>
+<td>u 58%</td>
+<td>u 84%</td>
+<td>u 78%</td>
+<td>u 62%</td>
+<td>u 67%</td>
+<td>ı 71%</td>
+</tr>
+<tr>
+<td>ü</td>
+<td>ü 90%</td>
+<td>ü 82%</td>
+<td>ü 78%</td>
+<td>u 79%</td>
+<td>ü 84%</td>
+<td>ü 58%</td>
+<td>ü 86%</td>
+<td>ö 55%</td>
+<td>ö 72%</td>
+<td>ü 74%</td>
+<td>ü 63%</td>
+<td>ü 81%</td>
+<td>ü 73%</td>
+<td>ü 67%</td>
+<td>ü 75%</td>
+<td>i 62%</td>
+</tr>
+<tr>
+<td>ı</td>
+<td>ı 92%</td>
+<td>ı 80%</td>
+<td>ı 87%</td>
+<td>i 90%</td>
+<td>i 69%</td>
+<td>ı 84%</td>
+<td>ı 86%</td>
+<td>ı 89%</td>
+<td>ı 88%</td>
+<td>ı 86%</td>
+<td>ı 85%</td>
+<td>ı 73%</td>
+<td>ı 80%</td>
+<td>ı 85%</td>
+<td>ı 84%</td>
+<td>ı 71%</td>
+</tr>
+<tr>
+<td>i</td>
+<td>i 85%</td>
+<td>i 82%</td>
+<td>i 76%</td>
+<td>i 89%</td>
+<td>i 81%</td>
+<td>i 82%</td>
+<td>i 70%</td>
+<td>e 77%</td>
+<td>e 78%</td>
+<td>i 89%</td>
+<td>i 83%</td>
+<td>i 81%</td>
+<td>i 77%</td>
+<td>i 84%</td>
+<td>i 69%</td>
+<td>i 56%</td>
+</tr>
+</tbody>
+</table>
+<p>Full table: <code>MST_correspondences.csv</code>.</p>
+<h2>5. Suffixes</h2>
+<p>Each suffix was chosen by F2 and F3 from its forms in eleven literary languages. The front form follows from R6.</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Function</th>
+<th>MST</th>
+<th style="text-align: right;">conf</th>
+<th>Forms voted on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PL</td>
+<td>plural</td>
+<td><strong>-lar / -ler</strong></td>
+<td style="text-align: right;">0.978</td>
+<td>tur:lar azj:lar tuk:lar uzn:lar uig:lar kaz:lar kir:lar tat:lar bak:lar crh:lar kaa:lar</td>
+</tr>
+<tr>
+<td>GEN</td>
+<td>genitive</td>
+<td><strong>-nıñ / -niñ</strong></td>
+<td style="text-align: right;">0.674</td>
+<td>tur:ın azj:ın tuk:ıñ uzn:niñ uig:niñ kaz:nıñ kir:nın tat:nıñ bak:nıñ crh:nıñ kaa:nıñ</td>
+</tr>
+<tr>
+<td>DAT</td>
+<td>dative</td>
+<td><strong>-ğa / -ge</strong></td>
+<td style="text-align: right;">0.75</td>
+<td>tur:a azj:a tuk:a uzn:ğa uig:ğa kaz:ğa kir:ğa tat:ğa bak:ğa crh:ğa kaa:ğa</td>
+</tr>
+<tr>
+<td>ACC</td>
+<td>accusative</td>
+<td><strong>-nı / -ni</strong></td>
+<td style="text-align: right;">0.727</td>
+<td>tur:ı azj:ı tuk:ı uzn:ni uig:ni kaz:nı kir:nı tat:nı bak:nı crh:nı kaa:nı</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>locative</td>
+<td><strong>-da / -de</strong></td>
+<td style="text-align: right;">0.967</td>
+<td>tur:da azj:da tuk:da uzn:da uig:da kaz:da kir:da tat:da bak:da crh:da kaa:da</td>
+</tr>
+<tr>
+<td>ABL</td>
+<td>ablative</td>
+<td><strong>-dan / -den</strong></td>
+<td style="text-align: right;">0.952</td>
+<td>tur:dan azj:dan tuk:dan uzn:dan uig:din kaz:dan kir:dan tat:dan bak:dan crh:dan kaa:dan</td>
+</tr>
+<tr>
+<td>POSS.1SG</td>
+<td>my</td>
+<td><strong>-ım / -im</strong></td>
+<td style="text-align: right;">0.944</td>
+<td>tur:ım azj:ım tuk:ım uzn:im uig:im kaz:ım kir:ım tat:ım bak:ım crh:ım kaa:ım</td>
+</tr>
+<tr>
+<td>POSS.2SG</td>
+<td>your (sg.)</td>
+<td><strong>-ıñ / -iñ</strong></td>
+<td style="text-align: right;">0.759</td>
+<td>tur:ın azj:ın tuk:ıñ uzn:iñ uig:iñ kaz:ıñ kir:ıñ tat:ıñ bak:ıñ crh:ıñ kaa:ıñ</td>
+</tr>
+<tr>
+<td>POSS.3</td>
+<td>his/her/its (after consonant)</td>
+<td><strong>-ı / -i</strong></td>
+<td style="text-align: right;">0.887</td>
+<td>tur:ı azj:ı tuk:ı uzn:i uig:i kaz:ı kir:ı tat:ı bak:ı crh:ı kaa:ı</td>
+</tr>
+<tr>
+<td>POSS.3V</td>
+<td>his/her/its (after vowel)</td>
+<td><strong>-sı / -si</strong></td>
+<td style="text-align: right;">0.919</td>
+<td>tur:sı azj:sı tuk:sı uzn:si uig:si kaz:sı kir:sı tat:sı bak:hı crh:sı kaa:sı</td>
+</tr>
+<tr>
+<td>POSS.1PL</td>
+<td>our</td>
+<td><strong>-ımız / -imiz</strong></td>
+<td style="text-align: right;">0.9</td>
+<td>tur:ımız azj:ımız tuk:ımız uzn:imiz uig:imiz kaz:ımız kir:ıbız tat:ıbız bak:ıbız crh:ımız kaa:ımız</td>
+</tr>
+<tr>
+<td>POSS.2PL</td>
+<td>your (pl.)</td>
+<td><strong>-ıñız / -iñiz</strong></td>
+<td style="text-align: right;">0.766</td>
+<td>tur:ınız azj:ınız tuk:ıñız uzn:iñiz uig:iñlar kaz:ıñız kir:ıñar tat:ığız bak:ığız crh:ıñız kaa:ıñız</td>
+</tr>
+<tr>
+<td>INF</td>
+<td>infinitive</td>
+<td><strong>-maq / -mek</strong></td>
+<td style="text-align: right;">0.679</td>
+<td>tur:maq azj:maq tuk:maq uzn:moq uig:maq kaz:uv kir:uu tat:u bak:ıv crh:maq kaa:ıv</td>
+</tr>
+<tr>
+<td>NEG</td>
+<td>verbal negation</td>
+<td><strong>-ma / -me</strong></td>
+<td style="text-align: right;">0.936</td>
+<td>tur:ma azj:ma tuk:ma uzn:ma uig:ma kaz:ma kir:ba tat:ma bak:ma crh:ma kaa:ma</td>
+</tr>
+<tr>
+<td>PST</td>
+<td>definite past</td>
+<td><strong>-dı / -di</strong></td>
+<td style="text-align: right;">0.944</td>
+<td>tur:dı azj:dı tuk:dı uzn:di uig:di kaz:dı kir:dı tat:dı bak:dı crh:dı kaa:dı</td>
+</tr>
+<tr>
+<td>PTCP.PST</td>
+<td>past participle / perfect</td>
+<td><strong>-ğan / -gen</strong></td>
+<td style="text-align: right;">0.587</td>
+<td>tur:mış azj:mış tuk:an uzn:ğan uig:ğan kaz:ğan kir:ğan tat:ğan bak:ğan crh:ğan kaa:ğan</td>
+</tr>
+<tr>
+<td>AOR</td>
+<td>aorist</td>
+<td><strong>-ar / -er</strong></td>
+<td style="text-align: right;">0.911</td>
+<td>tur:ar azj:ar tuk:ar uzn:ar uig:ar kaz:ar kir:ar tat:ır bak:ır crh:ar kaa:ar</td>
+</tr>
+<tr>
+<td>COND</td>
+<td>conditional</td>
+<td><strong>-sa / -se</strong></td>
+<td style="text-align: right;">0.942</td>
+<td>tur:sa azj:sa tuk:sa uzn:sa uig:sa kaz:sa kir:sa tat:sa bak:ha crh:sa kaa:sa</td>
+</tr>
+<tr>
+<td>CVB</td>
+<td>converb</td>
+<td><strong>-ıp / -ip</strong></td>
+<td style="text-align: right;">0.809</td>
+<td>tur:ıp azj:ıb tuk:ıp uzn:ib uig:ip kaz:ıp kir:ıp tat:ıp bak:ıp crh:ıp kaa:ıp</td>
+</tr>
+<tr>
+<td>AGENT</td>
+<td>agent noun (-er)</td>
+<td><strong>-çı / -çi</strong></td>
+<td style="text-align: right;">0.71</td>
+<td>tur:cı azj:çı tuk:çı uzn:çi uig:çi kaz:şı kir:çı tat:çı bak:sı crh:cı kaa:şı</td>
+</tr>
+<tr>
+<td>ABSTR</td>
+<td>abstract noun (-ness)</td>
+<td><strong>-lıq / -lik</strong></td>
+<td style="text-align: right;">0.918</td>
+<td>tur:lıq azj:lıq tuk:lıq uzn:lik uig:liq kaz:lıq kir:lıq tat:lıq bak:lıq crh:lıq kaa:lıq</td>
+</tr>
+<tr>
+<td>ADJ</td>
+<td>adjective "with"</td>
+<td><strong>-lı / -li</strong></td>
+<td style="text-align: right;">0.913</td>
+<td>tur:lı azj:lı tuk:lı uzn:li uig:liq kaz:lı kir:luu tat:lı bak:lı crh:lı kaa:lı</td>
+</tr>
+<tr>
+<td>PRIV</td>
+<td>adjective "without"</td>
+<td><strong>-sız / -siz</strong></td>
+<td style="text-align: right;">0.946</td>
+<td>tur:sız azj:sız tuk:sız uzn:siz uig:siz kaz:sız kir:sız tat:sız bak:hız crh:sız kaa:sız</td>
+</tr>
+<tr>
+<td>ORD</td>
+<td>ordinal</td>
+<td><strong>-ıncı / -inci</strong></td>
+<td style="text-align: right;">0.814</td>
+<td>tur:ıncı azj:ıncı tuk:ıncı uzn:inçi uig:inçi kaz:ınşı kir:ınçı tat:ınçı bak:ınsı crh:ıncı kaa:ınşı</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>question particle</td>
+<td><strong>-mı / -mi</strong></td>
+<td style="text-align: right;">0.83</td>
+<td>tur:mı azj:mı tuk:mı uzn:mi uig:mu kaz:ma kir:bı tat:mı bak:mı crh:mı kaa:ma</td>
+</tr>
+<tr>
+<td>COMP</td>
+<td>comparative</td>
+<td><strong>-raq / -rek</strong></td>
+<td style="text-align: right;">0.984</td>
+<td>azj:raq tuk:raq uzn:roq uig:raq kaz:ıraq kir:ıraaq tat:raq bak:raq crh:raq kaa:raq</td>
+</tr>
+<tr>
+<td>1SG</td>
+<td>1st person singular (predicate)</td>
+<td><strong>-mın / -min</strong></td>
+<td style="text-align: right;">0.57</td>
+<td>tur:ım azj:am tuk:ın uzn:man uig:mən kaz:mın kir:mın tat:mın bak:mın crh:ım kaa:man</td>
+</tr>
+<tr>
+<td>2SG</td>
+<td>2nd person singular (predicate)</td>
+<td><strong>-sın / -sin</strong></td>
+<td style="text-align: right;">0.712</td>
+<td>tur:sın azj:san tuk:sıñ uzn:san uig:sən kaz:sıñ kir:sıñ tat:sıñ bak:hıñ crh:sıñ kaa:sañ</td>
+</tr>
+<tr>
+<td>1PL</td>
+<td>1st person plural (predicate)</td>
+<td><strong>-ız / -iz</strong></td>
+<td style="text-align: right;">0.843</td>
+<td>tur:ız azj:ıq tuk:ıs uzn:miz uig:miz kaz:mız kir:bız tat:bız bak:bız crh:mız kaa:mız</td>
+</tr>
+</tbody>
+</table>
+<p>MST writes one form per suffix. Assimilated variants such as Kazakh <em>-dar/-tar</em> or Kyrgyz <em>-dor/-tör</em> are not written. Rounding harmony in suffixes is not part of v0.1.</p>
+<h2>6. The lexicon</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entries</td>
+<td style="text-align: right;">63,529</td>
+</tr>
+<tr>
+<td>Distinct MST forms</td>
+<td style="text-align: right;">41,373</td>
+</tr>
+<tr>
+<td>Inherited stems with a Proto-Turkic etymon</td>
+<td style="text-align: right;">2,303</td>
+</tr>
+<tr>
+<td>Primary words for concepts</td>
+<td style="text-align: right;">23,338</td>
+</tr>
+<tr>
+<td>Ranked variants</td>
+<td style="text-align: right;">37,634</td>
+</tr>
+<tr>
+<td>Entries decided by a vote of two or more languages</td>
+<td style="text-align: right;">25,326</td>
+</tr>
+<tr>
+<td>Entries attested in one language only</td>
+<td style="text-align: right;">38,203</td>
+</tr>
+<tr>
+<td>Word–MST evidence pairs</td>
+<td style="text-align: right;">152,217</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: Proto-Turkic cognate sets and translation tables from Wiktionary, NorthEuraLex, GATITOS, Unicode CLDR, and the expert cognate classes of Savelyev &amp; Robbeets (2020), all taken from the Turkic Parallel Collection.</p>
+<p>Sample entries (forms shown in the Common Turkic Alphabet):</p>
+<table>
+<thead>
+<tr>
+<th>Meaning</th>
+<th>MST</th>
+<th>Proto-Turkic</th>
+<th>tur</th>
+<th>azj</th>
+<th>uzn</th>
+<th>kaz</th>
+<th>uig</th>
+<th>tat</th>
+<th>kir</th>
+<th>tuk</th>
+<th style="text-align: right;">conf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>one</td>
+<td><strong>bir</strong></td>
+<td>*bīr</td>
+<td>bir</td>
+<td>bir</td>
+<td>bir</td>
+<td>bir</td>
+<td>bir</td>
+<td>ber</td>
+<td>bir</td>
+<td>bir</td>
+<td style="text-align: right;">0.936</td>
+</tr>
+<tr>
+<td>two</td>
+<td><strong>iki</strong></td>
+<td>*ẹk(k)i</td>
+<td>iki</td>
+<td>iki</td>
+<td>ikki</td>
+<td>eki</td>
+<td>ikki</td>
+<td>ike</td>
+<td>eki</td>
+<td>iki</td>
+<td style="text-align: right;">0.803</td>
+</tr>
+<tr>
+<td>three</td>
+<td><strong>üç</strong></td>
+<td>*üč</td>
+<td>üç</td>
+<td>üç</td>
+<td>uç</td>
+<td>üş</td>
+<td>üç</td>
+<td>öç</td>
+<td>üç</td>
+<td>üç</td>
+<td style="text-align: right;">0.817</td>
+</tr>
+<tr>
+<td>five</td>
+<td><strong>beş</strong></td>
+<td>*bēlᶴ</td>
+<td>beş</td>
+<td>beş</td>
+<td>beş</td>
+<td>bes</td>
+<td>bəş</td>
+<td>biş</td>
+<td>beş</td>
+<td>bəş</td>
+<td style="text-align: right;">0.868</td>
+</tr>
+<tr>
+<td>ten</td>
+<td><strong>on</strong></td>
+<td>*ōn</td>
+<td>on</td>
+<td>on</td>
+<td>ön</td>
+<td>on</td>
+<td>on</td>
+<td>un</td>
+<td>on</td>
+<td>on</td>
+<td style="text-align: right;">0.945</td>
+</tr>
+<tr>
+<td>hundred</td>
+<td><strong>yüz</strong></td>
+<td>*yǖŕ</td>
+<td>yüz</td>
+<td>yüz</td>
+<td>yuz</td>
+<td>jüz</td>
+<td>yüz</td>
+<td>yöz</td>
+<td>cüz</td>
+<td>yüz</td>
+<td style="text-align: right;">0.825</td>
+</tr>
+<tr>
+<td>thousand</td>
+<td><strong>miñ</strong></td>
+<td>*bïŋ</td>
+<td>bin</td>
+<td>min</td>
+<td>miñ</td>
+<td>mıñ</td>
+<td>miñ</td>
+<td>meñ</td>
+<td>miñ</td>
+<td>müñ</td>
+<td style="text-align: right;">0.594</td>
+</tr>
+<tr>
+<td>water</td>
+<td><strong>su</strong></td>
+<td>*sub</td>
+<td>su</td>
+<td>su</td>
+<td>suv</td>
+<td>suv</td>
+<td>su</td>
+<td>su</td>
+<td>suu</td>
+<td>suv</td>
+<td style="text-align: right;">0.911</td>
+</tr>
+<tr>
+<td>stone</td>
+<td><strong>taş</strong></td>
+<td>*tālᶴ</td>
+<td>taş</td>
+<td>daş</td>
+<td>toş</td>
+<td>tas</td>
+<td>taş</td>
+<td>taş</td>
+<td>taş</td>
+<td>daş</td>
+<td style="text-align: right;">0.868</td>
+</tr>
+<tr>
+<td>mountain</td>
+<td><strong>tağ</strong></td>
+<td>*tāg</td>
+<td>dağ</td>
+<td>dağ</td>
+<td>toğ</td>
+<td>tav</td>
+<td>tağ</td>
+<td>tav</td>
+<td>too</td>
+<td>dağ</td>
+<td style="text-align: right;">0.745</td>
+</tr>
+<tr>
+<td>eye</td>
+<td><strong>köz</strong></td>
+<td>*köŕ</td>
+<td>göz</td>
+<td>göz</td>
+<td>köz</td>
+<td>köz</td>
+<td>köz</td>
+<td>küz</td>
+<td>köz</td>
+<td>göz</td>
+<td style="text-align: right;">0.812</td>
+</tr>
+<tr>
+<td>head</td>
+<td><strong>baş</strong></td>
+<td>*baĺč</td>
+<td>baş</td>
+<td>baş</td>
+<td>boş</td>
+<td>bas</td>
+<td>baş</td>
+<td>baş</td>
+<td>baş</td>
+<td>baş</td>
+<td style="text-align: right;">0.931</td>
+</tr>
+<tr>
+<td>hand</td>
+<td><strong>qol</strong></td>
+<td></td>
+<td>el</td>
+<td>əl</td>
+<td>qöl</td>
+<td>qol</td>
+<td>qol</td>
+<td>qul</td>
+<td>qol</td>
+<td></td>
+<td style="text-align: right;">0.659</td>
+</tr>
+<tr>
+<td>heart</td>
+<td><strong>yürek</strong></td>
+<td>*yürek</td>
+<td>yürek</td>
+<td>ürək</td>
+<td>yurak</td>
+<td>jürek</td>
+<td>yürək</td>
+<td>yörək</td>
+<td>cürök</td>
+<td>yürek</td>
+<td style="text-align: right;">0.829</td>
+</tr>
+<tr>
+<td>mother</td>
+<td><strong>ana</strong></td>
+<td>*änä</td>
+<td>ana</td>
+<td>ana</td>
+<td>ona</td>
+<td>ana</td>
+<td>ana</td>
+<td>əni</td>
+<td>ene</td>
+<td>ene</td>
+<td style="text-align: right;">0.731</td>
+</tr>
+<tr>
+<td>father</td>
+<td><strong>ata</strong></td>
+<td></td>
+<td>ata</td>
+<td>ata</td>
+<td>ota</td>
+<td>ata</td>
+<td>ata</td>
+<td>ata</td>
+<td>ata</td>
+<td></td>
+<td style="text-align: right;">0.931</td>
+</tr>
+<tr>
+<td>language</td>
+<td><strong>til</strong></td>
+<td></td>
+<td>til</td>
+<td>dil</td>
+<td>til</td>
+<td>til</td>
+<td>til</td>
+<td>tel</td>
+<td>til</td>
+<td>dil</td>
+<td style="text-align: right;">0.863</td>
+</tr>
+<tr>
+<td>road</td>
+<td><strong>yol</strong></td>
+<td>*yōl</td>
+<td>yol</td>
+<td>yol</td>
+<td>yöl</td>
+<td>jol</td>
+<td>yol</td>
+<td>yul</td>
+<td>col</td>
+<td>yol</td>
+<td style="text-align: right;">0.878</td>
+</tr>
+<tr>
+<td>star</td>
+<td><strong>yuldız</strong></td>
+<td>*yulduŕ</td>
+<td>yıldız</td>
+<td>ulduz</td>
+<td>yulduz</td>
+<td>juldız</td>
+<td>yultuz</td>
+<td>yoldız</td>
+<td>cıldız</td>
+<td>yıldız</td>
+<td style="text-align: right;">0.727</td>
+</tr>
+<tr>
+<td>moon</td>
+<td><strong>ay</strong></td>
+<td></td>
+<td>ay</td>
+<td>ay</td>
+<td>oy</td>
+<td>ay</td>
+<td>ay</td>
+<td>ay</td>
+<td>ay</td>
+<td>ay</td>
+<td style="text-align: right;">0.951</td>
+</tr>
+<tr>
+<td>day</td>
+<td><strong>kün</strong></td>
+<td></td>
+<td>gün</td>
+<td>gün</td>
+<td>kun</td>
+<td>kün</td>
+<td>kün</td>
+<td>kön</td>
+<td>kün</td>
+<td>gün</td>
+<td style="text-align: right;">0.795</td>
+</tr>
+<tr>
+<td>night</td>
+<td><strong>keçe</strong></td>
+<td>*kēče</td>
+<td>gece</td>
+<td>gecə</td>
+<td>keça</td>
+<td>keşe</td>
+<td>keçə</td>
+<td>kiçə</td>
+<td>keçee</td>
+<td>gice</td>
+<td style="text-align: right;">0.648</td>
+</tr>
+<tr>
+<td>year</td>
+<td><strong>yıl</strong></td>
+<td>*yïl</td>
+<td>yıl</td>
+<td>il</td>
+<td>yil</td>
+<td>jıl</td>
+<td>yil</td>
+<td>yıl</td>
+<td>cıl</td>
+<td>yıl</td>
+<td style="text-align: right;">0.81</td>
+</tr>
+<tr>
+<td>new</td>
+<td><strong>yañı</strong></td>
+<td>*yaŋï</td>
+<td>yeni</td>
+<td>yeni</td>
+<td>yañi</td>
+<td>jaña</td>
+<td>yeñi</td>
+<td>yaña</td>
+<td>cañı</td>
+<td>yañı</td>
+<td style="text-align: right;">0.586</td>
+</tr>
+<tr>
+<td>black</td>
+<td><strong>qara</strong></td>
+<td>*kara</td>
+<td>qara</td>
+<td>qara</td>
+<td>qora</td>
+<td>qara</td>
+<td>qara</td>
+<td>qara</td>
+<td>qara</td>
+<td>gara</td>
+<td style="text-align: right;">0.948</td>
+</tr>
+<tr>
+<td>white</td>
+<td><strong>aq</strong></td>
+<td>*āk</td>
+<td>aq</td>
+<td>ağ</td>
+<td>oq</td>
+<td>aq</td>
+<td>aq</td>
+<td>aq</td>
+<td>aq</td>
+<td>aq</td>
+<td style="text-align: right;">0.885</td>
+</tr>
+<tr>
+<td>green</td>
+<td><strong>yaşıl</strong></td>
+<td>*yāĺïl</td>
+<td>yeşil</td>
+<td>yaşıl</td>
+<td>yaşil</td>
+<td>jasıl</td>
+<td>yeşil</td>
+<td>yəşel</td>
+<td>caşıl</td>
+<td>yaşıl</td>
+<td style="text-align: right;">0.761</td>
+</tr>
+<tr>
+<td>gold</td>
+<td><strong>altın</strong></td>
+<td>*altun</td>
+<td>altın</td>
+<td>altun</td>
+<td>oltin</td>
+<td>altın</td>
+<td>altun</td>
+<td>altın</td>
+<td>altın</td>
+<td>altın</td>
+<td style="text-align: right;">0.91</td>
+</tr>
+<tr>
+<td>iron</td>
+<td><strong>temir</strong></td>
+<td></td>
+<td>demir</td>
+<td>dəmir</td>
+<td>temir</td>
+<td>temir</td>
+<td>tömür</td>
+<td>timer</td>
+<td>temir</td>
+<td>demir</td>
+<td style="text-align: right;">0.807</td>
+</tr>
+<tr>
+<td>fish</td>
+<td><strong>balıq</strong></td>
+<td>*bālïk</td>
+<td>balıq</td>
+<td>balıq</td>
+<td>baliq</td>
+<td>balıq</td>
+<td>beliq</td>
+<td>balıq</td>
+<td>balıq</td>
+<td>balıq</td>
+<td style="text-align: right;">0.93</td>
+</tr>
+<tr>
+<td>bird</td>
+<td><strong>quş</strong></td>
+<td>*kuš</td>
+<td>quş</td>
+<td>quş</td>
+<td>quş</td>
+<td>qus</td>
+<td>quş</td>
+<td>qoş</td>
+<td>quş</td>
+<td>guş</td>
+<td style="text-align: right;">0.878</td>
+</tr>
+<tr>
+<td>horse</td>
+<td><strong>at</strong></td>
+<td>*at</td>
+<td>at</td>
+<td>at</td>
+<td>ot</td>
+<td>at</td>
+<td>at</td>
+<td>at</td>
+<td>at</td>
+<td>at</td>
+<td style="text-align: right;">0.979</td>
+</tr>
+<tr>
+<td>book</td>
+<td><strong>kitap</strong></td>
+<td></td>
+<td>kitap</td>
+<td>kitab</td>
+<td>kitob</td>
+<td>kitap</td>
+<td>kitab</td>
+<td>kitap</td>
+<td>kitep</td>
+<td>kitap</td>
+<td style="text-align: right;">0.905</td>
+</tr>
+<tr>
+<td>school</td>
+<td><strong>mektep</strong></td>
+<td></td>
+<td></td>
+<td>məktəb</td>
+<td>maktab</td>
+<td>mektep</td>
+<td>məktəp</td>
+<td>məktəp</td>
+<td>mektep</td>
+<td>mekdep</td>
+<td style="text-align: right;">0.737</td>
+</tr>
+<tr>
+<td>world</td>
+<td><strong>dünya</strong></td>
+<td></td>
+<td>dünya</td>
+<td>dünya</td>
+<td>dunyo</td>
+<td>dünie</td>
+<td>dunya</td>
+<td>dönyə</td>
+<td>düynö</td>
+<td>dünyə</td>
+<td style="text-align: right;">0.805</td>
+</tr>
+<tr>
+<td>city</td>
+<td><strong>şehər</strong></td>
+<td></td>
+<td>şehir</td>
+<td>şəhər</td>
+<td>şahar</td>
+<td>şahar</td>
+<td>şəhər</td>
+<td>şəhər</td>
+<td>şaar</td>
+<td>şəher</td>
+<td style="text-align: right;">0.684</td>
+</tr>
+<tr>
+<td>friend</td>
+<td><strong>dost</strong></td>
+<td></td>
+<td>dost</td>
+<td>dost</td>
+<td>döst</td>
+<td>dos</td>
+<td>dost</td>
+<td>dus</td>
+<td>dos</td>
+<td>dost</td>
+<td style="text-align: right;">0.87</td>
+</tr>
+<tr>
+<td>love</td>
+<td><strong>sevgi</strong></td>
+<td></td>
+<td>sevgi</td>
+<td>sevgi</td>
+<td>sevgi</td>
+<td>süyis</td>
+<td></td>
+<td></td>
+<td>süyüü</td>
+<td>söygi</td>
+<td style="text-align: right;">0.718</td>
+</tr>
+<tr>
+<td>freedom</td>
+<td><strong>azatlıq</strong></td>
+<td></td>
+<td>azatlıq</td>
+<td>azadlıq</td>
+<td>ozodlik</td>
+<td>erkindik</td>
+<td>ərkinlik</td>
+<td>azatlıq</td>
+<td>erkindik</td>
+<td>azatlıq</td>
+<td style="text-align: right;">0.671</td>
+</tr>
+<tr>
+<td>history</td>
+<td><strong>tarix</strong></td>
+<td></td>
+<td>tarih</td>
+<td>tarix</td>
+<td>tarix</td>
+<td>tarix</td>
+<td>tarix</td>
+<td>tarix</td>
+<td>tarıx</td>
+<td>tarıh</td>
+<td style="text-align: right;">0.873</td>
+</tr>
+<tr>
+<td>word</td>
+<td><strong>söz</strong></td>
+<td>*söŕ</td>
+<td>söz</td>
+<td>söz</td>
+<td>söz</td>
+<td>söz</td>
+<td>söz</td>
+<td>süz</td>
+<td>söz</td>
+<td>söz</td>
+<td style="text-align: right;">0.926</td>
+</tr>
+<tr>
+<td>to come</td>
+<td><strong>kel</strong></td>
+<td>*kel-</td>
+<td>gel</td>
+<td>gəl</td>
+<td>kel</td>
+<td>kel</td>
+<td>kəl</td>
+<td>kil</td>
+<td>kel</td>
+<td>gel</td>
+<td style="text-align: right;">0.79</td>
+</tr>
+<tr>
+<td>to give</td>
+<td><strong>ber</strong></td>
+<td>*bēr-</td>
+<td>ver</td>
+<td>ver</td>
+<td>ber</td>
+<td>ber</td>
+<td>bər</td>
+<td>bir</td>
+<td>ber</td>
+<td>ber</td>
+<td style="text-align: right;">0.832</td>
+</tr>
+<tr>
+<td>to see</td>
+<td><strong>kör</strong></td>
+<td>*kör-</td>
+<td>gör</td>
+<td>gör</td>
+<td>kör</td>
+<td>kör</td>
+<td>kör</td>
+<td>kür</td>
+<td>kör</td>
+<td>gör</td>
+<td style="text-align: right;">0.826</td>
+</tr>
+<tr>
+<td>to know</td>
+<td><strong>bil</strong></td>
+<td>*bil-</td>
+<td>bil</td>
+<td>bil</td>
+<td>bil</td>
+<td>bil</td>
+<td>bil</td>
+<td>bel</td>
+<td>bil</td>
+<td>bil</td>
+<td style="text-align: right;">0.939</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Covering every word of the dataset</h2>
+<ol>
+<li><strong>Vocabulary.</strong> All word forms of the 41 Turkic language–script columns of the Turkic Parallel Collection (public release): 7,771,615 forms, 205,795,758 running words.</li>
+<li><strong>Transliteration.</strong> Every form is rewritten in the Common Turkic Alphabet by per-language rules (<code>translit.py</code>): Cyrillic, Latin and Arabic script.</li>
+<li><strong>Parallel sentences.</strong> In multi-way rows of tier A, word forms of different languages that normalise to the same consonant frame are voted on with F2 and F3 (48,106 word-form pairs).</li>
+<li><strong>Model.</strong> A character-level bidirectional GRU tagger takes the language and the transliterated word and outputs the MST form. It is trained on 84,630 word–MST pairs from the lexicon and from step 3.</li>
+<li><strong>Lookup table.</strong> Each form gets its MST form in this order: (a) the lexicon, if the word is there; (b) a lexicon stem plus the model's output for the rest of the word, where the split is the one whose remainder occurs with the most other words of that language, the remainder is harmonised to the stem (R5, R6), o/ö in it become a/e, and plural and locative/ablative take their single MST form; (c) the model. <code>mst</code> is the MST form of the word itself; <code>mst_primary</code> is the primary MST word for its meaning when the lexicon knows it (Kazakh <em>үлкен</em> → <code>mst</code> ülken, <code>mst_primary</code> ulu).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th style="text-align: right;">Word forms</th>
+<th style="text-align: right;">Share of forms</th>
+<th style="text-align: right;">Share of running words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>the word is in the voted lexicon</td>
+<td style="text-align: right;">72,572</td>
+<td style="text-align: right;">0.9%</td>
+<td style="text-align: right;">27.5%</td>
+</tr>
+<tr>
+<td>B</td>
+<td>a lexicon stem plus suffixes converted by the model and brought under R5, R6 and section 5</td>
+<td style="text-align: right;">1,415,417</td>
+<td style="text-align: right;">18.2%</td>
+<td style="text-align: right;">30.6%</td>
+</tr>
+<tr>
+<td>C</td>
+<td>model output on which three or more languages converge, or which equals a lexicon headword</td>
+<td style="text-align: right;">1,136,272</td>
+<td style="text-align: right;">14.6%</td>
+<td style="text-align: right;">18.3%</td>
+</tr>
+<tr>
+<td>D</td>
+<td>model output only</td>
+<td style="text-align: right;">5,021,428</td>
+<td style="text-align: right;">64.6%</td>
+<td style="text-align: right;">23.3%</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Arabic-script abjad source: transliteration is approximate</td>
+<td style="text-align: right;">125,926</td>
+<td style="text-align: right;">1.6%</td>
+<td style="text-align: right;">0.3%</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Evaluation</h2>
+<ul>
+<li><strong>Cognate grouping</strong> against the expert classes of Savelyev &amp; Robbeets (254 concepts, 32 varieties): pairwise precision 0.946, recall 0.838 at the threshold used (0.36).</li>
+<li><strong>Model</strong> on 2,032 word–MST pairs of inherited stems it never saw in training: exact MST form for 55.9% (copying the transliteration unchanged gives 37.6%; before step 3 was added, 54.3%). Chuvash and Sakha are far below the average, the Kipchak and Oghuz languages above it. Classes C and D of the lookup table are therefore estimates, not dictionary entries.</li>
+<li><strong>Inherited stems:</strong> mean confidence 0.828; 100.0% harmonic.</li>
+<li>No native speaker or Turkologist has reviewed the entries.</li>
+</ul>
+<p>Voters and weights (first 34 by weight; full list in <code>MST_languages_weights.csv</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Language</th>
+<th style="text-align: right;">Speakers, million</th>
+<th style="text-align: center;">Historical</th>
+<th style="text-align: right;">Entries voted in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tur</code></td>
+<td>Turkish</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">13,266</td>
+</tr>
+<tr>
+<td><code>azj</code></td>
+<td>Azerbaijani</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">12,451</td>
+</tr>
+<tr>
+<td><code>uzn</code></td>
+<td>Uzbek</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">10,040</td>
+</tr>
+<tr>
+<td><code>kaz</code></td>
+<td>Kazakh</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">10,048</td>
+</tr>
+<tr>
+<td><code>uig</code></td>
+<td>Uyghur</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">5,801</td>
+</tr>
+<tr>
+<td><code>tuk</code></td>
+<td>Turkmen</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">5,743</td>
+</tr>
+<tr>
+<td><code>tat</code></td>
+<td>Tatar</td>
+<td style="text-align: right;">5.3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">5,599</td>
+</tr>
+<tr>
+<td><code>kir</code></td>
+<td>Kyrgyz</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">8,451</td>
+</tr>
+<tr>
+<td><code>bak</code></td>
+<td>Bashkir</td>
+<td style="text-align: right;">1.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">8,126</td>
+</tr>
+<tr>
+<td><code>chv</code></td>
+<td>Chuvash</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">3,697</td>
+</tr>
+<tr>
+<td><code>kaa</code></td>
+<td>Karakalpak</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">2,612</td>
+</tr>
+<tr>
+<td><code>sah</code></td>
+<td>Sakha</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">3,366</td>
+</tr>
+<tr>
+<td><code>kum</code></td>
+<td>Kumyk</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">1,292</td>
+</tr>
+<tr>
+<td><code>crh</code></td>
+<td>Crimean Tatar</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">3,747</td>
+</tr>
+<tr>
+<td><code>kmz</code></td>
+<td>Khorasani Turkic</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><code>nog</code></td>
+<td>Nogai</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">1,006</td>
+</tr>
+<tr>
+<td><code>krc</code></td>
+<td>Karachay-Balkar</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">769</td>
+</tr>
+<tr>
+<td><code>tyv</code></td>
+<td>Tuvan</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">2,538</td>
+</tr>
+<tr>
+<td><code>gag</code></td>
+<td>Gagauz</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">1,042</td>
+</tr>
+<tr>
+<td><code>kjh</code></td>
+<td>Khakas</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">855</td>
+</tr>
+<tr>
+<td><code>alt</code></td>
+<td>Southern Altai</td>
+<td style="text-align: right;">0.065</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">3,356</td>
+</tr>
+<tr>
+<td><code>uum</code></td>
+<td>Urum</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">183</td>
+</tr>
+<tr>
+<td><code>slr</code></td>
+<td>Salar</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">756</td>
+</tr>
+<tr>
+<td><code>sty</code></td>
+<td>Siberian Tatar</td>
+<td style="text-align: right;">0.009611</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">67</td>
+</tr>
+<tr>
+<td><code>cjs</code></td>
+<td>Shor</td>
+<td style="text-align: right;">0.008</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">675</td>
+</tr>
+<tr>
+<td><code>clw</code></td>
+<td>Chulym</td>
+<td style="text-align: right;">0.00656</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">80</td>
+</tr>
+<tr>
+<td><code>dlg</code></td>
+<td>Dolgan</td>
+<td style="text-align: right;">0.003425</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">525</td>
+</tr>
+<tr>
+<td><code>klj</code></td>
+<td>Khalaj</td>
+<td style="text-align: right;">0.002</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">548</td>
+</tr>
+<tr>
+<td><code>kim</code></td>
+<td>Tofa</td>
+<td style="text-align: right;">0.0003</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">313</td>
+</tr>
+<tr>
+<td><code>ybe</code></td>
+<td>Western Yugur</td>
+<td style="text-align: right;">0.0002</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">339</td>
+</tr>
+<tr>
+<td><code>kdr</code></td>
+<td>Karaim</td>
+<td style="text-align: right;">0.0001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">502</td>
+</tr>
+<tr>
+<td><code>jct</code></td>
+<td>Krymchak</td>
+<td style="text-align: right;">1e-05</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">59</td>
+</tr>
+<tr>
+<td><code>atv</code></td>
+<td>Northern Altai</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">1,036</td>
+</tr>
+<tr>
+<td><code>bgx</code></td>
+<td>Balkan Gagauz</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;"></td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<h2>9. Known limits of v0.1</h2>
+<ul>
+<li><strong>Inflected forms.</strong> Class B splits a word into a lexicon stem and a remainder without a morphological analyser. It can pick the wrong stem (Kyrgyz <em>балдар</em> 'children' is read as <em>bal</em> 'honey' + plural) and it cannot tell homonyms apart (Kazakh <em>бас</em> 'head' and 'press'). Of the suffix forms in section 5, only plural and locative/ablative are enforced.</li>
+<li><strong>Words outside inherited stems</strong> have no sound laws applied, so a few Oghuz-only words keep g- or d- (<em>güzel</em>).</li>
+<li><strong>Cognate grouping</strong> merges unrelated look-alikes in about one pair in twenty.</li>
+<li><strong>Arabic-script sources</strong> other than Uyghur do not write all vowels; their MST forms (class E) are approximate.</li>
+<li><strong>Speaker numbers</strong> are those of the Öztürk program and are dated; they are a parameter (<code>engine.py</code>, <code>SPK</code>).</li>
+<li><strong>Meaning.</strong> Glosses come from the source tables. Senses are not disambiguated, and multi-word expressions are not included.</li>
+<li><strong>Grammar.</strong> Section 5 lists suffix forms only. Syntax, the verb system and word formation rules are not specified yet.</li>
+</ul>
+<h2>10. Files</h2>
+<p>In the repository <code>overlordbyte/mst</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dictionary/v0.1/MST_lexicon.parquet</code></td>
+<td>all entries: <code>mst</code>, <code>pos</code>, <code>gloss_en</code>, <code>gloss_ru</code>, <code>proto_turkic</code>, <code>kind</code>, <code>rank</code>, <code>score_S</code>, <code>conf</code>, <code>n_lang</code>, <code>langs</code>, <code>harmonic</code>, <code>method</code>, <code>source</code>, <code>forms</code> (JSON: language → form in the Common Turkic Alphabet), <code>entry_id</code></td>
+</tr>
+<tr>
+<td><code>dictionary/v0.1/MST_lexicon_core.csv</code></td>
+<td>inherited stems and primary concept words decided by a vote (17,834 rows)</td>
+</tr>
+<tr>
+<td><code>dictionary/v0.1/MST_evidence.parquet</code></td>
+<td><code>lang</code>, <code>col</code>, <code>orig</code> (word in its own script), <code>cta</code>, <code>mst</code>, <code>entry_id</code>, <code>src</code></td>
+</tr>
+<tr>
+<td><code>dictionary/v0.1/lookup/&lt;lang&gt;_&lt;script&gt;.parquet</code></td>
+<td>every word form of the dataset, one file per language and script: <code>word</code>, <code>mst</code>, <code>conf_class</code>, <code>mst_primary</code>, <code>gloss_en</code>, <code>cta</code>, <code>src</code> (lexicon, stem, model), <code>freq</code>, <code>p_model</code>, <code>n_support</code></td>
+</tr>
+<tr>
+<td><code>standard/v0.1/</code></td>
+<td>this document and <code>MST_suffixes.csv</code>, <code>MST_sound_laws.csv</code>, <code>MST_correspondences.csv</code>, <code>MST_languages_weights.csv</code></td>
+</tr>
+<tr>
+<td><code>dictionary/scripts/</code></td>
+<td>the build pipeline; <code>README.md</code> there gives the order</td>
+</tr>
+</tbody>
+</table>
+<h2>References</h2>
+<ul>
+<li>B. R. Karimov, Sh. Sh. Mutalov. <em>Oʻrtaturk tili</em>. Tashkent, 1992; <em>Averaged Languages: An Attempt to Solve the World Language Problem</em>. Tashkent: Fan, 1993, 2nd ed. 2008.</li>
+<li>V. A. Mireev. <em>Öztürk Tili</em>. Shymkent, 2023. ISBN 978-601-7678-55-5. Program: https://github.com/AmbientLighter/Ortaturk</li>
+<li>Turkic Academy. <em>Declaration on Common Turkic Alphabet</em>. Baku, 11 September 2024.</li>
+<li>A. Savelyev, M. Robbeets. Bayesian phylolinguistics infers the internal structure and the time-depth of the Turkic language family. <em>Journal of Language Evolution</em> 5(1), 2020.</li>
+</ul>
+</main>
+<footer>Modern Standard Turkic · <a href="https://github.com/overlordbyte/mst">github.com/overlordbyte/mst</a></footer>
+</body>
+</html>

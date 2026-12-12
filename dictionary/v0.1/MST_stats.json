@@ -1,0 +1,53 @@
+{
+ "version": "0.1",
+ "date": "2026-12-12",
+ "entries": 63529,
+ "unique_mst": 41373,
+ "roots": 2303,
+ "concept_primary": 23338,
+ "concept_variant": 37634,
+ "voted": 25326,
+ "single": 38203,
+ "core": 17834,
+ "pairs": 152217,
+ "harmonic_roots": 1.0,
+ "mean_conf_roots": 0.828,
+ "laws_applied": 309,
+ "medoid": 19,
+ "tagger_acc": 0.559,
+ "tagger_acc_v0": 0.543,
+ "identity_acc": 0.376,
+ "tagger_test": 2032,
+ "tagger_train": 84630,
+ "boot_pairs": 48106,
+ "lookup_types": 7771615,
+ "lookup_tokens": 205795758,
+ "lookup": {
+  "A": {
+   "types": 72572,
+   "type_share": 0.0093,
+   "token_share": 0.2748
+  },
+  "B": {
+   "types": 1415417,
+   "type_share": 0.1821,
+   "token_share": 0.3062
+  },
+  "C": {
+   "types": 1136272,
+   "type_share": 0.1462,
+   "token_share": 0.183
+  },
+  "D": {
+   "types": 5021428,
+   "type_share": 0.6461,
+   "token_share": 0.2329
+  },
+  "E": {
+   "types": 125926,
+   "type_share": 0.0162,
+   "token_share": 0.0031
+  }
+ },
+ "languages_voting": 45
+}

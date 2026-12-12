@@ -1,0 +1,15 @@
+{
+ "latest": "0.1",
+ "versions": [
+  {
+   "version": "0.1",
+   "date": "2026-12-12",
+   "status": "first working draft",
+   "path": "v0.1/",
+   "standard": "../standard/v0.1/",
+   "entries": 63529,
+   "forms": 7771615,
+   "languages": 45
+  }
+ ]
+}

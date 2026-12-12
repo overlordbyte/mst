@@ -1,0 +1,30 @@
+name,function,mst_back,mst_front,conf,tur,azj,tuk,uzn,uig,kaz,kir,tat,bak,crh,kaa
+PL,plural,-lar,-ler,0.978,lar,lar,lar,lar,lar,lar,lar,lar,lar,lar,lar
+GEN,genitive,-nıñ,-niñ,0.674,ın,ın,ıñ,niñ,niñ,nıñ,nın,nıñ,nıñ,nıñ,nıñ
+DAT,dative,-ğa,-ge,0.75,a,a,a,ğa,ğa,ğa,ğa,ğa,ğa,ğa,ğa
+ACC,accusative,-nı,-ni,0.727,ı,ı,ı,ni,ni,nı,nı,nı,nı,nı,nı
+LOC,locative,-da,-de,0.967,da,da,da,da,da,da,da,da,da,da,da
+ABL,ablative,-dan,-den,0.952,dan,dan,dan,dan,din,dan,dan,dan,dan,dan,dan
+POSS.1SG,my,-ım,-im,0.944,ım,ım,ım,im,im,ım,ım,ım,ım,ım,ım
+POSS.2SG,your (sg.),-ıñ,-iñ,0.759,ın,ın,ıñ,iñ,iñ,ıñ,ıñ,ıñ,ıñ,ıñ,ıñ
+POSS.3,his/her/its (after consonant),-ı,-i,0.887,ı,ı,ı,i,i,ı,ı,ı,ı,ı,ı
+POSS.3V,his/her/its (after vowel),-sı,-si,0.919,sı,sı,sı,si,si,sı,sı,sı,hı,sı,sı
+POSS.1PL,our,-ımız,-imiz,0.9,ımız,ımız,ımız,imiz,imiz,ımız,ıbız,ıbız,ıbız,ımız,ımız
+POSS.2PL,your (pl.),-ıñız,-iñiz,0.766,ınız,ınız,ıñız,iñiz,iñlar,ıñız,ıñar,ığız,ığız,ıñız,ıñız
+INF,infinitive,-maq,-mek,0.679,maq,maq,maq,moq,maq,uv,uu,u,ıv,maq,ıv
+NEG,verbal negation,-ma,-me,0.936,ma,ma,ma,ma,ma,ma,ba,ma,ma,ma,ma
+PST,definite past,-dı,-di,0.944,dı,dı,dı,di,di,dı,dı,dı,dı,dı,dı
+PTCP.PST,past participle / perfect,-ğan,-gen,0.587,mış,mış,an,ğan,ğan,ğan,ğan,ğan,ğan,ğan,ğan
+AOR,aorist,-ar,-er,0.911,ar,ar,ar,ar,ar,ar,ar,ır,ır,ar,ar
+COND,conditional,-sa,-se,0.942,sa,sa,sa,sa,sa,sa,sa,sa,ha,sa,sa
+CVB,converb,-ıp,-ip,0.809,ıp,ıb,ıp,ib,ip,ıp,ıp,ıp,ıp,ıp,ıp
+AGENT,agent noun (-er),-çı,-çi,0.71,cı,çı,çı,çi,çi,şı,çı,çı,sı,cı,şı
+ABSTR,abstract noun (-ness),-lıq,-lik,0.918,lıq,lıq,lıq,lik,liq,lıq,lıq,lıq,lıq,lıq,lıq
+ADJ,"adjective ""with""",-lı,-li,0.913,lı,lı,lı,li,liq,lı,luu,lı,lı,lı,lı
+PRIV,"adjective ""without""",-sız,-siz,0.946,sız,sız,sız,siz,siz,sız,sız,sız,hız,sız,sız
+ORD,ordinal,-ıncı,-inci,0.814,ıncı,ıncı,ıncı,inçi,inçi,ınşı,ınçı,ınçı,ınsı,ıncı,ınşı
+Q,question particle,-mı,-mi,0.83,mı,mı,mı,mi,mu,ma,bı,mı,mı,mı,ma
+COMP,comparative,-raq,-rek,0.984,,raq,raq,roq,raq,ıraq,ıraaq,raq,raq,raq,raq
+1SG,1st person singular (predicate),-mın,-min,0.57,ım,am,ın,man,mən,mın,mın,mın,mın,ım,man
+2SG,2nd person singular (predicate),-sın,-sin,0.712,sın,san,sıñ,san,sən,sıñ,sıñ,sıñ,hıñ,sıñ,sañ
+1PL,1st person plural (predicate),-ız,-iz,0.843,ız,ıq,ıs,miz,miz,mız,bız,bız,bız,mız,mız

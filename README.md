@@ -1,7 +1,14 @@
 # MST
 
-Resources for Modern Standard Turkic (MST).
+Modern Standard Turkic (MST): an averaged Turkic language computed from the Turkic languages by a published formula, with its standard, dictionary and the data they are built from.
+
+**Site: https://overlordbyte.github.io/mst/**
 
 | Path | Contents |
 |---|---|
+| [`standard/`](standard/) | **MST Standard:** alphabet, formulas, sound laws, suffixes, evaluation. Current: [v0.1](standard/v0.1/MST_standard_v0.1.md) |
+| [`dictionary/`](dictionary/) | **MST Dictionary:** one folder per version with the lexicon, the lookup table for every word form of the dataset, the lookup page and the build scripts. Current: [v0.1](dictionary/v0.1/) · [open it](https://overlordbyte.github.io/mst/dictionary/v0.1/) |
 | [`datasets/turkic-parallel-collection/`](datasets/turkic-parallel-collection/) | **Turkic Parallel Collection (TPC):** multi-way parallel sentences and cross-Turkic word tables compiled from openly licensed sources, plus a character-level specification of the Common Turkic Alphabet |
+| `index.html`, `assets/` | the site served by GitHub Pages from the root of `main` |
+
+Status: v0.1 is a first working draft. Lexicon entries are decided by a vote of the languages; forms of other words are model estimates; no native speaker or Turkologist has reviewed them yet.
