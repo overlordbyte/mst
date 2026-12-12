@@ -80,6 +80,13 @@ def batches():
 
 # ---------------------------------------------------------------- training
 base = Net(V, A.d, A.layers, A.heads, A.max_len + 64).to(dev); model = nn.DataParallel(base) if ngpu > 1 else base
+if ngpu > 1:                                                   # dry run on several GPUs; fall back to one if it fails
+    try:
+        x = torch.randint(4, V, (8 * ngpu, 40), device=dev)
+        with torch.autocast(dev): l, n = model(x, x)
+        (l.sum() / n.sum()).backward(); base.zero_grad(set_to_none=True)
+    except Exception as e:
+        print('several GPUs failed, using one:', repr(e)[:200], flush=True); model = base; A.max_tokens //= ngpu; ngpu = 1
 print(f'device {dev} x{ngpu} | parameters {sum(p.numel() for p in base.parameters())/1e6:.1f}M', flush=True)
 opt = torch.optim.AdamW(base.parameters(), lr=1.0, betas=(0.9, 0.98), weight_decay=0.01); warm = 200 if A.tiny else 4000
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: A.peak_lr * min((s + 1) / warm, math.sqrt(warm / (s + 1))))
