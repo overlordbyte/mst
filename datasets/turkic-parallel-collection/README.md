@@ -74,13 +74,13 @@ Larger files are attached to the release [`tpc-v1.0.0`](https://github.com/overl
 
 | File | Rows | Size |
 |---|---:|---:|
-| [`TPC_sentences_D_mined_part1of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_sentences_D_mined_part1of2.parquet) | 3,110,912 | 267.1 MB |
-| [`TPC_sentences_D_mined_part2of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_sentences_D_mined_part2of2.parquet) | 2,933,860 | 252.7 MB |
-| [`TPC_sentences_F_bitext_pivot_part1of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_sentences_F_bitext_pivot_part1of3.parquet) | 2,308,096 | 265.9 MB |
-| [`TPC_sentences_F_bitext_pivot_part2of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_sentences_F_bitext_pivot_part2of3.parquet) | 2,308,096 | 253.0 MB |
-| [`TPC_sentences_F_bitext_pivot_part3of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_sentences_F_bitext_pivot_part3of3.parquet) | 2,285,626 | 391.5 MB |
-| [`TurkicParallel_Core.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TurkicParallel_Core.xlsx) | — | 48.2 MB |
-| [`TurkicParallel_Extended.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TurkicParallel_Extended.xlsx) | — | 87.0 MB |
+| [`TPC_v1.0.0_sentences_D_mined_part1of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_D_mined_part1of2.parquet) | 3,010,560 | 258.4 MB |
+| [`TPC_v1.0.0_sentences_D_mined_part2of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_D_mined_part2of2.parquet) | 3,034,212 | 261.3 MB |
+| [`TPC_v1.0.0_sentences_F_bitext_pivot_part1of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part1of3.parquet) | 2,809,856 | 296.7 MB |
+| [`TPC_v1.0.0_sentences_F_bitext_pivot_part2of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part2of3.parquet) | 2,306,048 | 307.8 MB |
+| [`TPC_v1.0.0_sentences_F_bitext_pivot_part3of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part3of3.parquet) | 1,785,914 | 305.9 MB |
+| [`TPC_v1.0.0_TurkicParallel_Core.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_TurkicParallel_Core.xlsx) | — | 48.2 MB |
+| [`TPC_v1.0.0_TurkicParallel_Extended.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_TurkicParallel_Extended.xlsx) | — | 87.0 MB |
 
 Files named `_partXofY` are slices of one table and can be read together.
 

@@ -34,18 +34,25 @@ def place(src, rel_name, asset_name):
     elif size <= PART_MAX or not src.endswith('.parquet'):
         shutil.copyfile(src, f'{ASSETS}/{asset_name}'); manifest.append({'file': asset_name, 'where': 'release', 'bytes': size, 'rows': pq.ParquetFile(src).metadata.num_rows if src.endswith('.parquet') else None})
     else:
-        pf = pq.ParquetFile(src); ng = pf.num_row_groups; k = math.ceil(size / PART_MAX); per = math.ceil(ng / k)
-        for p in range(k):
+        # qismlarga bo'lish: row group'larning siqilgan hajmi bo'yicha teng taqsimlanadi (har bir qism <= PART_MAX)
+        pf = pq.ParquetFile(src); md = pf.metadata; ng = pf.num_row_groups
+        gsz = [sum(md.row_group(g).column(c).total_compressed_size for c in range(md.num_columns)) for g in range(ng)]
+        k = math.ceil(sum(gsz) * 1.03 / PART_MAX); target = sum(gsz) / k; parts, cur, acc = [], [], 0
+        for g in range(ng):
+            if cur and acc + gsz[g] / 2 > target * (len(parts) + 1) and len(parts) < k - 1: parts.append(cur); cur = []
+            cur.append(g); acc += gsz[g]
+        parts.append(cur); k = len(parts)
+        for p, groups in enumerate(parts):
             fn = asset_name.replace('.parquet', f'_part{p+1}of{k}.parquet'); w = pq.ParquetWriter(f'{ASSETS}/{fn}', pf.schema_arrow, compression='zstd'); rows = 0
-            for g in range(p * per, min((p + 1) * per, ng)):
+            for g in groups:
                 t = pf.read_row_group(g); w.write_table(t); rows += t.num_rows
             w.close(); manifest.append({'file': fn, 'where': 'release', 'bytes': os.path.getsize(f'{ASSETS}/{fn}'), 'rows': rows})
 for f in sorted(glob.glob(f'{OUT}/parquet/sentences/*.parquet')):
-    b = os.path.basename(f); place(f, f'data/sentences/{b}', f'TPC_sentences_{b}')
+    b = os.path.basename(f); place(f, f'data/sentences/{b}', f'TPC_v{VERSION}_sentences_{b}')
 for f in sorted(glob.glob(f'{OUT}/parquet/words/*.parquet')):
-    b = os.path.basename(f); place(f, f'data/words/{b}', f'TPC_words_{b}')
+    b = os.path.basename(f); place(f, f'data/words/{b}', f'TPC_v{VERSION}_words_{b}')
 for f in sorted(glob.glob(f'{OUT}/excel/*.xlsx')):
-    b = os.path.basename(f); shutil.copyfile(f, f'{ASSETS}/{b}'); manifest.append({'file': b, 'where': 'release', 'bytes': os.path.getsize(f), 'rows': None})
+    b = f'TPC_v{VERSION}_' + os.path.basename(f); shutil.copyfile(f, f'{ASSETS}/{b}'); manifest.append({'file': b, 'where': 'release', 'bytes': os.path.getsize(f), 'rows': None})
 for f in ('sources', 'languages', 'tiers', 'nway_curve', 'pair_cooccurrence_human'):
     shutil.copyfile(f'{OUT}/{f}.csv', f'{DEST}/docs/{f}.csv')
 shutil.copyfile(f'{ROOT}/out/docs/common-turkic-alphabet.md', f'{DEST}/docs/common-turkic-alphabet.md')
@@ -403,5 +410,17 @@ This is what turns separate Bashkir–Russian, Chuvash–Russian, Tuvan–Russia
 Benchmark rows: {n(ov.get('A_gold_nway', (0, 0))[0])} in tier A. Rows flagged `benchmark_overlap` across all tiers: {n(sum(v[1] for v in ov.values()))}.
 """
 open(f'{DEST}/docs/methodology.md', 'w', encoding='utf-8').write(METH)
+CHANGELOG = f"""# Changelog
+
+## v{VERSION} · {BUILT}
+
+First public release.
+
+- {n(total)} rows in six quality tiers; {niso} Turkic languages in {len(tcols)} language–script columns; English and Russian pivots.
+- Tiers A, B, C and E and four word tables in the repository; tiers D and F and two Excel workbooks attached to release `{TAG}`.
+- Built only from sources whose publishers allow redistribution; see `LICENSES.md` for the list and for what was left out.
+- Character-level specification of the Common Turkic Alphabet in `docs/common-turkic-alphabet.md`.
+"""
+open(f'{DEST}/CHANGELOG.md', 'w', encoding='utf-8').write(CHANGELOG)
 print('repo fayllari:', sum(1 for x in manifest if x['where'] == 'repo'), '| reliz aktivlari:', sum(1 for x in manifest if x['where'] == 'release'))
 for x in manifest: print(f"  {x['where']:8s} {mb(x['bytes']):>10s} {x['rows'] or '':>10} {x['file']}")

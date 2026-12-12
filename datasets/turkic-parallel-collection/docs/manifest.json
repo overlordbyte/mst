@@ -18,16 +18,16 @@
   "rows": 84951
  },
  {
-  "file": "TPC_sentences_D_mined_part1of2.parquet",
+  "file": "TPC_v1.0.0_sentences_D_mined_part1of2.parquet",
   "where": "release",
-  "bytes": 280041770,
-  "rows": 3110912
+  "bytes": 271003515,
+  "rows": 3010560
  },
  {
-  "file": "TPC_sentences_D_mined_part2of2.parquet",
+  "file": "TPC_v1.0.0_sentences_D_mined_part2of2.parquet",
   "where": "release",
-  "bytes": 264984388,
-  "rows": 2933860
+  "bytes": 274022643,
+  "rows": 3034212
  },
  {
   "file": "data/sentences/E_noisy_or_unverified.parquet",
@@ -36,22 +36,22 @@
   "rows": 206180
  },
  {
-  "file": "TPC_sentences_F_bitext_pivot_part1of3.parquet",
+  "file": "TPC_v1.0.0_sentences_F_bitext_pivot_part1of3.parquet",
   "where": "release",
-  "bytes": 278839141,
-  "rows": 2308096
+  "bytes": 311152517,
+  "rows": 2809856
  },
  {
-  "file": "TPC_sentences_F_bitext_pivot_part2of3.parquet",
+  "file": "TPC_v1.0.0_sentences_F_bitext_pivot_part2of3.parquet",
   "where": "release",
-  "bytes": 265317638,
-  "rows": 2308096
+  "bytes": 322776697,
+  "rows": 2306048
  },
  {
-  "file": "TPC_sentences_F_bitext_pivot_part3of3.parquet",
+  "file": "TPC_v1.0.0_sentences_F_bitext_pivot_part3of3.parquet",
   "where": "release",
-  "bytes": 410564194,
-  "rows": 2285626
+  "bytes": 320792076,
+  "rows": 1785914
  },
  {
   "file": "data/words/cognates_savelyev_transcription.parquet",
@@ -78,13 +78,13 @@
   "rows": 389228
  },
  {
-  "file": "TurkicParallel_Core.xlsx",
+  "file": "TPC_v1.0.0_TurkicParallel_Core.xlsx",
   "where": "release",
   "bytes": 50583480,
   "rows": null
  },
  {
-  "file": "TurkicParallel_Extended.xlsx",
+  "file": "TPC_v1.0.0_TurkicParallel_Extended.xlsx",
   "where": "release",
   "bytes": 91273646,
   "rows": null
