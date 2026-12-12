@@ -9,11 +9,14 @@ Plan and targets: [`../ROADMAP.md`](../ROADMAP.md). This folder holds the workin
 | transliteration only | 23.4 |
 | dictionary v0.1 lookup, word by word | 29.58 |
 | teacher v0 | 31.29 |
-| teacher v1 (this folder) | **31.50** |
+| teacher v1 | 31.50 |
+| teacher v2 (this folder) | **31.65** |
 
 Convergence is the mean pairwise chrF between the MST outputs of the same sentence from ten languages (2,009 FLORES-200 sentences). In the teacher v1 run, 11.1% of running words came from the function-word table, 18.4% from the lexicon, 51.8% from morphological analysis (MST stem plus MST suffixes), 0.1% from lexical transfer and 18.6% fell back to the v0.1 lookup. Result file: [`eval/convergence_teacher_v1.json`](eval/convergence_teacher_v1.json).
 
 What changed from v0 to v1: more tags have an MST form (evidential, ability, participles, verbal nouns, copula and question clitics); a lemma missing from the lexicon gets its stem from the neural normaliser instead of sending the whole word to the lookup; a strict lexical transfer table (542 words) replaces a word by the primary MST word of its meaning. A looser transfer table reached 32.01 but replaced words wrongly (Tatar `da`, Uyghur `bar`), so it was rejected.
+
+What changed from v1 to v2 (2026-12-13, after the audit): case forms of the personal pronouns for eleven languages are in the function-word table, voted cell by cell and then levelled into one paradigm (`meniñ, maña, meni; seniñ, saña; onıñ, oña; bizniñ, bizge …`); when the best analysis contains a tag without an MST form, the next analysis is tried before falling back; the Turkish analyser puts the person of a verb into a copula clitic, and that person now goes onto the verb (`gidiyorum` → `ketemin`, was `ketedimin`); the Uzbek counting suffix is dropped (`ikkita` → `iki`, was `ikide`); converb readings win over whole-word readings (`boʻlib` → `bolıp`); Uzbek Cyrillic words take the result of their Latin spelling (`мактабга` → `mektepke`, was `maqtabğa`). In the word table the share of running words that fall back to the v0.1 lookup went from 24.6% to 23.8%. Result file: [`eval/convergence_teacher_v2.json`](eval/convergence_teacher_v2.json).
 
 ## How the teacher converts a word
 

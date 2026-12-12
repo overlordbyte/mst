@@ -10,7 +10,7 @@ A program that takes text in any Turkic language, in any script, without being t
 |---|---|---|---:|---:|
 | T1 | Rule compliance | share of output words that use only the 34 letters and obey the harmony rules | 100% (lookup v0.1) | 100% |
 | T2 | Lexicon consistency | a lexicon word always comes out in its lexicon form | not measured | ≥ 99% |
-| T3 | Convergence | the same sentence translated from different languages gives the same MST sentence (mean pairwise chrF, 2,009 FLORES-200 sentences, 10 languages) | 31.5 (teacher v1; lookup v0.1: 29.6; transliteration alone: 23.4) | ≥ 40 |
+| T3 | Convergence | the same sentence translated from different languages gives the same MST sentence (mean pairwise chrF, 2,009 FLORES-200 sentences, 10 languages) | 31.65 (teacher v2; lookup v0.1: 29.6; transliteration alone: 23.4) | ≥ 40 |
 | T4 | Comprehension | speakers of five different Turkic languages understand MST text without training | not measured | ≥ 80% of test questions |
 | T5 | Coverage | every input word gets an output; no language tag needed | lookup only | all 41 language–script varieties |
 
@@ -26,7 +26,7 @@ No text exists in MST, so a neural model has nothing to learn from. The plan the
 |---|---|---|---|---|
 | M0 | Dictionary v0.1 | lexicon, lookup for 7.77 million word forms, standard v0.1, site | published | **done** |
 | M1 | Grammar v0.2 | function words (pronouns, postpositions, conjunctions, numerals), noun and verb morphology, each form chosen by the double-majority vote; a table from Apertium morphological tags to MST suffixes | `standard/v0.2/` published; every tag that covers ≥ 0.1% of running words has an MST form | **draft** in [`translator/`](translator/README.md) |
-| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | **v1 draft**: T3 = 31.50 |
+| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | **v2 draft**: T3 = 31.65 |
 | M3 | Synthetic corpus v1 | every sentence of the Turkic Parallel Collection paired with its MST version; multi-way rows share one MST sentence chosen by vote | ≥ 10 million pairs; sample of 500 pairs read | **first pass**: word table for tiers A, B, C, E (1.62 million word forms) |
 | M4 | Student v1 | byte-level sequence model trained on Kaggle GPUs; weights under an open licence | T1, T2, T3, T5 measured on held-out FLORES devtest; better than the teacher on unknown words | **v0 trained** (2026-12-12): agreement with the teacher 93.8 chrF, T3 32.30 against the teacher's 32.15 on the same 400 held-out rows, T1 99.999%; files in [`translator/student/v0/`](translator/student/v0) |
 | M5 | Translator v1.0 | reviewed with native speakers (T4); translator page on the site running in the browser | all five targets met for the ten largest languages | **experimental page online**: [translator](https://overlordbyte.github.io/mst/translator/) runs student v0 in the browser |

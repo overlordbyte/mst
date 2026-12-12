@@ -15,7 +15,7 @@ Modern Standard Turkic (MST) is a written standard meant to be readable by speak
 | MST Standard (alphabet, sound laws, spelling rules) | v0.1 | [`standard/v0.1/`](../standard/v0.1/) | published |
 | MST Dictionary (lexicon + lookup for 7,771,615 word forms) | v0.1 | [`dictionary/v0.1/`](../dictionary/v0.1/) and the site | published |
 | Grammar (function words, suffixes) | v0.2 draft | [`translator/grammar_v0.2_draft.json`](../translator/grammar_v0.2_draft.json), [`translator/README.md`](../translator/README.md) | draft, not a published standard yet |
-| Teacher (rule-based converter) | v1 draft | [`translator/teacher/`](../translator/teacher/) | convergence T3 = 31.50 |
+| Teacher (rule-based converter) | v2 draft | [`translator/teacher/`](../translator/teacher/) | convergence T3 = 31.65 |
 | Student (neural translator) | v0 | [`translator/student/v0/`](../translator/student/v0/) | trained 2026-12-12; agreement with the teacher 93.8 chrF |
 | Translator page | experimental | [`translator/index.html`](../translator/index.html), <https://overlordbyte.github.io/mst/translator/> | student v0 in the browser |
 | Site | | <https://overlordbyte.github.io/mst/> | GitHub Pages, served from the root of `main` |
@@ -102,7 +102,7 @@ Python 3.10+. Packages: `pandas pyarrow duckdb regex torch xlsxwriter`; for the 
 ```bash
 python3 translator/setup_workdir.py work          # links repository files into the layout the scripts expect
 export TPC_ROOT=$PWD/work
-python3 translator/teacher/teacher.py              # converts FLORES with the teacher, prints T3 (expected: 31.5)
+python3 translator/teacher/teacher.py              # converts FLORES with the teacher, prints T3 (expected: 31.65)
 python3 translator/teacher/grammar.py              # rewrites the grammar JSON from the vote tables inside the file
 python3 translator/teacher/build_words.py          # teacher output for every word form -> translator/data/words/
 python3 translator/teacher/analyse.py 50000        # only when new word forms need analyses; downloads the analysers
@@ -154,6 +154,7 @@ T3 is the one measured so far: the same FLORES-200 sentence (2,009 sentences) is
 | 2026-12-12 | dictionary v0.1 lookup | 29.58 | `eval/convergence_v0.1.json` |
 | 2026-12-12 | teacher v0 | 31.29 | `eval/convergence_teacher_v0.json` |
 | 2026-12-12 | teacher v1 | 31.50 | `eval/convergence_teacher_v1.json` |
+| 2026-12-13 | teacher v2 | 31.65 | `eval/convergence_teacher_v2.json` |
 | 2026-12-12 | student v0, on 400 held-out rows only (teacher on the same rows: 32.15) | 32.30 | `student/v0/eval.json` |
 
 The target of 40 is provisional: independent translations choose different words, and the closest pair (Bashkir–Tatar) reaches about 45. Add a row for every new converter or model.
@@ -172,7 +173,7 @@ Then rerun `teacher.py` (T3 must not fall), `build_words.py`, and retrain the st
 
 **Add a language or a script.** Transliteration table in `translit.py`; speaker number in `SPK` of `engine.py`; analyser code in the list `L` of `analyse.py` if Apertium has one; the dataset must contain a column `<ISO 639-3>_<ISO 15924>`.
 
-**Retrain the student.** Push the new word table, then repeat section 6.4 with a new notebook version. To continue from an existing model instead of starting from zero, attach the previous notebook output as input and load it before training (not implemented yet in `train.py`).
+**Retrain the student.** Push the new word table, then repeat section 6.4 with a new notebook version. To continue from an existing model instead of starting from zero, add `--init /tmp/mst/translator/student/v0 --peak_lr 3e-4` to the training command; the character list of that model is kept, so characters it does not know stay unknown.
 
 **Release a version.** Update `CHANGELOG.md`, the tables in section 1 and section 7, `ROADMAP.md`; add the version folder; push. GitHub releases and tags are created by the owner in the GitHub interface.
 
