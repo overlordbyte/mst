@@ -3,6 +3,7 @@
 All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
 
 ## 2026-12-13
+- Experiment: word replacements mined from multi-way rows (`translator/teacher/mine_transfer.py`, `translator/data/transfer_mined.json`); not applied, see decision 23. The word table has a new column `stem`.
 - Student v1 training started on Kaggle (notebook version 381950642): continues from v0 for two hours on the teacher v2 word table.
 - **Teacher v2** (T3 31.65): pronoun case paradigm, next-analysis retry, Turkish person clitics, Uzbek counting suffix and Cyrillic, converbs. Word table rebuilt. `train.py` can continue from an earlier model (`--init`) and adds MST → MST copies so that MST text stays unchanged.
 - **Translator audit**: 82 inputs through the page, findings in `docs/audits/`, regression script `translator/eval/audit.py`. Page fixed: theme colours (dark mode was unreadable), copy and clear, translation while typing, language labels. Input handling fixed: links, e-mail addresses and emoji are kept, Arabic punctuation and capitals, sentence splitting. Eleven translation defects recorded in `docs/KNOWN_ISSUES.md` (B13–B22 and more evidence for B2, B5, B9, B12).

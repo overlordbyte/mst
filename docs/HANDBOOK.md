@@ -53,7 +53,8 @@ translator/
   teacher/                                analyse.py, grammar.py, teacher.py, build_words.py
   student/                                model.py, train.py, translate.py
   eval/                                   convergence.py (T3), coverage.py, result files
-  data/words/                             teacher output for 1,620,624 word forms (word, mst, src)
+  data/words/                             teacher output for 1,620,624 word forms (word, mst, src, stem)
+  data/transfer_mined.json                experiment: word replacements mined from multi-way rows; not applied (decision 23)
   data/an/                                morphological analyses of those word forms
   data/gold/                              gold_entries.parquet, gold_pairs.parquet: the voted lexicon with its evidence, as the scripts read it
   setup_workdir.py                        rebuilds the working directory of the scripts from repository files

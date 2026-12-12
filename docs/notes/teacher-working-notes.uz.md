@@ -91,3 +91,11 @@ Keyingi ish tartibi (KNOWN_ISSUES): B3 (-ta va boshqa qo'shimchalar), B12 (turkc
 - Ochiq qolganlar: yasa -> yasqa, оқиды -> oqruydı, кітапхана -> kitüpxana (o'zak neyron taxmini), Annem.
 - train.py: --init (oldingi modeldan davom), 6% MST -> MST nusxa.
 - Kaggle: mst-student-v0 daftari, Version 2 (scriptVersionId=381950642), --init v0 --hours 2.0 --peak_lr 3e-4, commit 83ff8b9. Tugagach: natija -> translator/student/v1/, export_onnx --int8, audit.py --model v1, sahifada standart versiyani v1 ga o'tkazish (index.html: Q.get('v') || 'v0').
+
+## 2026-12-13 · B1 bo'yicha birinchi tajriba (so'z almashtirishlarini parallel matndan topish)
+
+- mine_transfer.py: >=3 tilli qatorlar (59,059), pivot + LCS langarlar, ustunlarda qo'sh ko'pchilik ovozi. Tilga xos 68 almashtirish: T3 31.70; tilsiz 118 ta: 31.81; asos 31.65. Xatolar bor (izle->iste, uig aral->ata, tur qapat->yap) -> qo'llanilmaydi (MINED=1 bilan yoqiladi).
+- Birinchi urinish (2 tilli qatorlarda almashinuvlarni sanash + chastota bo'yicha til vazni) yomon chiqdi: şehər->qala (omograflar).
+- Xulosa: ko'p tilli ma'lumot kam; keyingi g'oya — lug'atdagi variant->asosiy almashtirishni faqat parallel matnda bir-birining o'rnida ko'rilgan bo'lsa qabul qilish; avval omonimlar (yap) hal qilinsin.
+- So'z jadvaliga `stem` ustuni qo'shildi. O'qituvchining standart natijasi o'zgarmagan (T3 31.65).
+- Kaggle Version 2 natijasi tekshirilmadi: foydalanuvchining Windows brauzeri oflayn (faqat macOS brauzeri ulangan, u tanlanmagan). Yuklab olishga ruxsat ham hali berilmagan.

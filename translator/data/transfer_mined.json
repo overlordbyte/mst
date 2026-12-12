@@ -1,0 +1,593 @@
+{
+"method": "see mine_transfer.py",
+"params": {
+"SIM": 0.62,
+"MIN_N": 4,
+"MIN_SHARE": 0.5
+},
+"rows": 59059,
+"columns": 22664,
+"table": {
+"krc:qayırlan": {
+"to": "qullan",
+"n": 54,
+"share": 0.77,
+"wins_of_target": 414,
+"gloss": null
+},
+"crh:sahife": {
+"to": "sayfa",
+"n": 51,
+"share": 0.98,
+"wins_of_target": 247,
+"gloss": null
+},
+"krc:bet": {
+"to": "sayfa",
+"n": 39,
+"share": 0.74,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"tat:bet": {
+"to": "sayfa",
+"n": 34,
+"share": 0.76,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"crh:mail": {
+"to": "poçta",
+"n": 30,
+"share": 0.94,
+"wins_of_target": 406,
+"gloss": null
+},
+"bak:bet": {
+"to": "sayfa",
+"n": 29,
+"share": 0.62,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"kaz:mekencey": {
+"to": "adres",
+"n": 25,
+"share": 1.0,
+"wins_of_target": 795,
+"gloss": null
+},
+"uzn:aral": {
+"to": "ada",
+"n": 19,
+"share": 0.73,
+"wins_of_target": 34,
+"gloss": [
+"island"
+]
+},
+"kir:varaq": {
+"to": "sayfa",
+"n": 19,
+"share": 0.95,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"kaz:bet": {
+"to": "sayfa",
+"n": 18,
+"share": 0.64,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"krc:tip": {
+"to": "tür",
+"n": 18,
+"share": 0.9,
+"wins_of_target": 351,
+"gloss": [
+"type"
+]
+},
+"uig:tip": {
+"to": "tür",
+"n": 15,
+"share": 0.94,
+"wins_of_target": 351,
+"gloss": [
+"type"
+]
+},
+"kaz:aral": {
+"to": "ada",
+"n": 14,
+"share": 0.61,
+"wins_of_target": 34,
+"gloss": [
+"island"
+]
+},
+"kir:qoldonvcu": {
+"to": "qullanıcı",
+"n": 14,
+"share": 1.0,
+"wins_of_target": 116,
+"gloss": null
+},
+"uzn:manzil": {
+"to": "adres",
+"n": 14,
+"share": 1.0,
+"wins_of_target": 795,
+"gloss": [
+"address"
+]
+},
+"uig:ıraq": {
+"to": "uzaq",
+"n": 14,
+"share": 0.93,
+"wins_of_target": 40,
+"gloss": [
+"far"
+]
+},
+"krc:sayla": {
+"to": "seç",
+"n": 14,
+"share": 0.82,
+"wins_of_target": 56,
+"gloss": [
+"choose",
+"elect",
+"select"
+]
+},
+"bak:tasuirlama": {
+"to": "açıqlama",
+"n": 14,
+"share": 0.93,
+"wins_of_target": 29,
+"gloss": null
+},
+"kir:aral": {
+"to": "ada",
+"n": 13,
+"share": 0.59,
+"wins_of_target": 34,
+"gloss": [
+"island"
+]
+},
+"kaa:bet": {
+"to": "sayfa",
+"n": 13,
+"share": 0.59,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"krc:san": {
+"to": "sayı",
+"n": 11,
+"share": 0.79,
+"wins_of_target": 78,
+"gloss": [
+"count",
+"number",
+"numeral"
+]
+},
+"kir:ökmet": {
+"to": "hükümet",
+"n": 10,
+"share": 0.67,
+"wins_of_target": 53,
+"gloss": null
+},
+"tur:baba": {
+"to": "ata",
+"n": 10,
+"share": 0.91,
+"wins_of_target": 155,
+"gloss": [
+"father",
+"grandfather",
+"n"
+]
+},
+"kum:sahife": {
+"to": "sayfa",
+"n": 10,
+"share": 0.91,
+"wins_of_target": 247,
+"gloss": null
+},
+"tur:dosya": {
+"to": "fayl",
+"n": 10,
+"share": 1.0,
+"wins_of_target": 98,
+"gloss": [
+"file"
+]
+},
+"uzn:türküm": {
+"to": "kategoriya",
+"n": 9,
+"share": 1.0,
+"wins_of_target": 699,
+"gloss": [
+"category"
+]
+},
+"uig:tur": {
+"to": "yaşa",
+"n": 8,
+"share": 0.67,
+"wins_of_target": 117,
+"gloss": [
+"live",
+"reside",
+"v"
+]
+},
+"tat:tile": {
+"to": "iste",
+"n": 8,
+"share": 1.0,
+"wins_of_target": 58,
+"gloss": [
+"wish"
+]
+},
+"krc:qıseb": {
+"to": "hesap",
+"n": 8,
+"share": 1.0,
+"wins_of_target": 153,
+"gloss": null
+},
+"uzn:şəhri": {
+"to": "şehər",
+"n": 7,
+"share": 1.0,
+"wins_of_target": 103,
+"gloss": null
+},
+"tur:bekle": {
+"to": "küy",
+"n": 7,
+"share": 0.64,
+"wins_of_target": 14,
+"gloss": [
+"wait"
+]
+},
+"bak:onot": {
+"to": "unut",
+"n": 7,
+"share": 1.0,
+"wins_of_target": 64,
+"gloss": null
+},
+"tuk:san": {
+"to": "sayı",
+"n": 7,
+"share": 0.58,
+"wins_of_target": 78,
+"gloss": [
+"count",
+"number",
+"numeral"
+]
+},
+"kaz:ayaqla": {
+"to": "tamamla",
+"n": 7,
+"share": 0.7,
+"wins_of_target": 76,
+"gloss": null
+},
+"kaz:tereze": {
+"to": "pencere",
+"n": 7,
+"share": 0.88,
+"wins_of_target": 28,
+"gloss": [
+"window"
+]
+},
+"tur:qapat": {
+"to": "yap",
+"n": 7,
+"share": 0.7,
+"wins_of_target": 76,
+"gloss": [
+"close",
+"shut"
+]
+},
+"tur:tıqla": {
+"to": "bas",
+"n": 7,
+"share": 1.0,
+"wins_of_target": 118,
+"gloss": null
+},
+"tat:tüve": {
+"to": "yükle",
+"n": 7,
+"share": 1.0,
+"wins_of_target": 417,
+"gloss": null
+},
+"uzn:işlət": {
+"to": "qullan",
+"n": 6,
+"share": 0.67,
+"wins_of_target": 414,
+"gloss": [
+"use"
+]
+},
+"uzn:oğlu": {
+"to": "oğul",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 52,
+"gloss": null
+},
+"uzn:sarlevha": {
+"to": "başlıq",
+"n": 6,
+"share": 0.86,
+"wins_of_target": 42,
+"gloss": null
+},
+"uzn:tügallan": {
+"to": "tamamla",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 76,
+"gloss": null
+},
+"tur:qaydat": {
+"to": "saqla",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 137,
+"gloss": null
+},
+"tyv:arın": {
+"to": "sayfa",
+"n": 6,
+"share": 0.86,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"tat:türküm": {
+"to": "kategoriya",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 699,
+"gloss": [
+"category"
+]
+},
+"uzn:təvsif": {
+"to": "açıqlama",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 29,
+"gloss": null
+},
+"tat:tüvev": {
+"to": "yükle",
+"n": 6,
+"share": 0.6,
+"wins_of_target": 417,
+"gloss": null
+},
+"krc:ciber": {
+"to": "könler",
+"n": 6,
+"share": 0.6,
+"wins_of_target": 23,
+"gloss": null
+},
+"azj:tip": {
+"to": "tür",
+"n": 6,
+"share": 0.86,
+"wins_of_target": 351,
+"gloss": [
+"type"
+]
+},
+"kir:qotormo": {
+"to": "tercüme",
+"n": 6,
+"share": 1.0,
+"wins_of_target": 252,
+"gloss": null
+},
+"uzn:ğar": {
+"to": "mağara",
+"n": 5,
+"share": 1.0,
+"wins_of_target": 10,
+"gloss": [
+"cave"
+]
+},
+"kaz:alem": {
+"to": "dünya",
+"n": 5,
+"share": 1.0,
+"wins_of_target": 165,
+"gloss": [
+"world"
+]
+},
+"tat:orun": {
+"to": "yer",
+"n": 5,
+"share": 0.62,
+"wins_of_target": 208,
+"gloss": [
+"place"
+]
+},
+"crh:kelime": {
+"to": "söz",
+"n": 5,
+"share": 1.0,
+"wins_of_target": 310,
+"gloss": [
+"word"
+]
+},
+"nog:bet": {
+"to": "sayfa",
+"n": 5,
+"share": 0.83,
+"wins_of_target": 247,
+"gloss": [
+"sheet"
+]
+},
+"uzn:yaşır": {
+"to": "gizle",
+"n": 5,
+"share": 1.0,
+"wins_of_target": 57,
+"gloss": [
+"hide"
+]
+},
+"kaz:yoy": {
+"to": "sil",
+"n": 5,
+"share": 1.0,
+"wins_of_target": 40,
+"gloss": [
+"wipe"
+]
+},
+"kir:januvar": {
+"to": "hayvan",
+"n": 4,
+"share": 1.0,
+"wins_of_target": 24,
+"gloss": [
+"animal"
+]
+},
+"uzn:adam": {
+"to": "insan",
+"n": 4,
+"share": 0.57,
+"wins_of_target": 29,
+"gloss": [
+"being",
+"human",
+"man"
+]
+},
+"tur:qadın": {
+"to": "ayal",
+"n": 4,
+"share": 0.57,
+"wins_of_target": 18,
+"gloss": [
+"woman"
+]
+},
+"uig:aral": {
+"to": "ata",
+"n": 4,
+"share": 0.8,
+"wins_of_target": 155,
+"gloss": [
+"island"
+]
+},
+"bak:tile": {
+"to": "iste",
+"n": 4,
+"share": 1.0,
+"wins_of_target": 58,
+"gloss": [
+"wish"
+]
+},
+"tat:nigez": {
+"to": "negiz",
+"n": 4,
+"share": 1.0,
+"wins_of_target": 8,
+"gloss": [
+"foundation"
+]
+},
+"uig:işlət": {
+"to": "qullan",
+"n": 4,
+"share": 0.5,
+"wins_of_target": 414,
+"gloss": [
+"use"
+]
+},
+"uzn:ayna": {
+"to": "pencere",
+"n": 4,
+"share": 1.0,
+"wins_of_target": 28,
+"gloss": [
+"window"
+]
+},
+"kaa:paydalanuvşı": {
+"to": "qullanıcı",
+"n": 4,
+"share": 1.0,
+"wins_of_target": 116,
+"gloss": [
+"user"
+]
+},
+"azj:jurnal": {
+"to": "künlik",
+"n": 4,
+"share": 0.5,
+"wins_of_target": 53,
+"gloss": [
+"diary"
+]
+},
+"krc:yaşır": {
+"to": "gizle",
+"n": 4,
+"share": 0.8,
+"wins_of_target": 57,
+"gloss": [
+"hide"
+]
+}
+}
+}

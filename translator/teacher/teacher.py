@@ -14,6 +14,10 @@ OUT = TT + '/mst_out'; AN_DIR = TT + '/teacher/an'
 OGHUZ = {'tur', 'azj', 'tuk', 'gag'}; KIP = {'kaz', 'kir', 'tat', 'bak', 'kaa', 'nog', 'kum', 'krc', 'crh'}
 IGN = set('cl n np adj adv num prn pers dem itg ind qnt ref recip det post postadv cnjcoo cnjsub cnjadv ij v tv iv vaux top ant cog al m f mf org abbr nom subst attr sg err_orth mistake ltr sp cop frm'.split())
 CLOSED = set('prn post postadv cnjcoo cnjsub cnjadv det adv num'.split())
+def load_mined():
+    """(til, o'zak) -> umumturkiy o'zak: translator/data/transfer_mined.json (mine_transfer.py yozadi). Tajriba: sukut bo'yicha O'CHIQ, MINED=1 bilan yoqiladi (T3 31.70, o'chiq holda 31.65; jadvalda xatolar bor, docs/DECISIONS.md 23-band)."""
+    f = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'data', 'transfer_mined.json')
+    return {k: v['to'] for k, v in json.load(open(f, encoding='utf-8'))['table'].items()} if _os.path.exists(f) else {}
 class Unmapped(Exception): pass
 WHOLE = float(_os.environ.get('WHOLE', '0'))      # so'zning o'zi lemma bo'lgan o'qilishga ustunlik: 1.5 bilan sinaldi, T3 31.61 (0 bilan 31.65), shuning uchun o'chiq
 def cta(w, col): return translit(w, col).replace(' ', '').replace('-', '')
@@ -49,7 +53,7 @@ def load_transfer(min_lang=4, min_score=1.0):
 
 class Teacher:
     def __init__(s, cols, words=None, transfer=True, neural=True):
-        s.gold = load_gold(); s.an = {}; s.freq = {}; s.lk = {}; s.stats = collections.Counter(); s.tr = load_transfer() if transfer else {}; s.nn = {}; missing = collections.defaultdict(set)
+        s.gold = load_gold(); s.an = {}; s.freq = {}; s.lk = {}; s.stats = collections.Counter(); s.tr = load_transfer() if transfer else {}; s.tr2 = load_mined() if (transfer and _os.environ.get('MINED', '0') == '1') else {}; s.last_stem = None; s.nn = {}; missing = collections.defaultdict(set)
         for c in cols:
             t = pq.read_table(f'{AN_DIR}/{c}.parquet').to_pandas(); s.an[c] = dict(zip(t.word, t.an)); s.freq[c] = dict(zip(t.word, t.freq))
             need = set(words[c]) if words else set(t.word); lem = set()
@@ -109,6 +113,7 @@ class Teacher:
             raise Unmapped('cop')
         stem = FW.get((lang, lc)) or s.tr.get((lang, lc)) or s.gold.get((lang, lc)) or s.lk[col].get(lemma.lower()) or s.nn.get((lang, lc))
         if not stem: raise Unmapped('stem')
+        stem = s.tr2.get(lang + ':' + stem, stem); s.last_stem = stem                 # ikkinchi bosqich: parallel matndan topilgan o'zak almashtirishlari (mine_transfer.py)
         w = stem; prev = None; i = 0; seen_person = False
         while i < len(tags):
             t = tags[i]; i += 1
@@ -197,7 +202,7 @@ class Teacher:
         lang = unit(col[:3]); c = cta(word, col)
         if (lang, c) in FW: s.stats['fw'] += 1; return FW[(lang, c)]
         if (lang, c) in s.tr: s.stats['transfer'] += 1; return s.tr[(lang, c)]
-        if (lang, c) in s.gold: s.stats['lexicon'] += 1; return s.gold[(lang, c)]
+        if (lang, c) in s.gold: s.stats['lexicon'] += 1; return s.tr2.get(lang + ':' + s.gold[(lang, c)], s.gold[(lang, c)])
         an = s.an[col].get(word)
         if an:
             first = True

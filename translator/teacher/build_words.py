@@ -38,15 +38,16 @@ def uz_lat(w):                                                   # o'zbek kirill
     return ''.join('ye' if (ch == 'е' and (i == 0 or w[i - 1] in 'аеёиоуэюяўъь')) else UZ.get(ch, ch) for i, ch in enumerate(w)).replace('_', '')
 T = teacher.Teacher(tcols, {c: set(v) for c, v in vocab.items()}); tot = collections.Counter(); n = 0; res = {}
 for c in sorted(tcols, key=lambda c: c == 'uzn_Cyrl'):
-    ws = sorted(vocab[c]); T.stats = collections.Counter(); out = []; src = []
+    ws = sorted(vocab[c]); T.stats = collections.Counter(); out = []; src = []; stem = []
     for w in ws:
-        before = dict(T.stats); m = T.convert(c, w); out.append(m)
+        before = dict(T.stats); T.last_stem = None; m = T.convert(c, w); out.append(m)
         src.append(next((k.rstrip('2') for k in ('fw', 'transfer', 'lexicon', 'analysed', 'analysed2', 'fallback') if T.stats.get(k, 0) > before.get(k, 0)), 'fallback'))
+        stem.append(T.last_stem if (src[-1] == 'analysed' and T.last_stem) else m)
     if c == 'uzn_Cyrl' and 'uzn_Latn' in res:                    # kirillcha so'z lotincha jadvalda bo'lsa, o'sha natija olinadi
         for i, w in enumerate(ws):
             h = res['uzn_Latn'].get(uz_lat(w))
-            if h: out[i], src[i] = h
-    res[c] = dict(zip(ws, zip(out, src)))
-    pq.write_table(pa.table({'word': ws, 'mst': out, 'src': src}), f'{O}/{c}.parquet', compression='zstd'); n += len(ws)
+            if h: out[i], src[i], stem[i] = h
+    res[c] = dict(zip(ws, zip(out, src, stem)))
+    pq.write_table(pa.table({'word': ws, 'mst': out, 'src': src, 'stem': stem}), f'{O}/{c}.parquet', compression='zstd'); n += len(ws)
     for s_, w in zip(src, ws): tot[s_] += vocab[c][w]
 K = sum(tot.values()); print(f'jadval: {n:,} so\'z shakli | matndagi ulushlar:', {k: f'{v/K:.1%}' for k, v in tot.items()}, '| hajm MB:', round(sum(os.path.getsize(f) for f in glob.glob(O + '/*.parquet')) / 1e6, 1), f'{time.time()-t0:.0f}s')
