@@ -4,7 +4,7 @@
 Input: a sentence in any Turkic language and script, no language tag.  Output: the sentence in MST.
 Training pairs are built here from the repository itself: sentences of tiers A, B, C, E of the Turkic Parallel Collection, each converted
 word by word with the teacher's word table (translator/data/words), plus the word table itself as one-word examples.
-FLORES-200 rows are held out for evaluation.
+FLORES-200 rows are held out for evaluation, and so are the words that occur only in them.
 
   python3 train.py --hours 2.5 --out /kaggle/working            (GPU; on Kaggle)
   python3 train.py --tiny --out /tmp/student_test                (CPU smoke test)
@@ -29,11 +29,11 @@ DOT = {'tur', 'azj', 'crh', 'gag', 'tat', 'ota'}
 def low(w, col): return (w.replace('İ', 'i').replace('I', 'ı') if (col[:3] in DOT and col.endswith('Latn')) else w).lower()
 def up(w): return w.replace('i', 'İ').replace('ı', 'I').upper()
 WORDS = {os.path.basename(f)[:-8]: (lambda t: dict(zip(t['word'], t['mst'])))(pq.read_table(f, columns=['word', 'mst']).to_pydict()) for f in glob.glob(os.path.join(REPO, 'translator', 'data', 'words', '*.parquet'))}
-hit = collections.Counter()
+hit = collections.Counter(); seen_words = collections.defaultdict(set); cur_words = []
 def to_mst(text, col):
     tb = WORDS.get(col, {})
     def rep(m):
-        w = m.group(); lw = low(w, col); o = tb.get(lw); hit[o is not None] += 1
+        w = m.group(); lw = low(w, col); o = tb.get(lw); hit[o is not None] += 1; cur_words.append(lw)
         if not o: o = translit(lw, col).replace(' ', '') or lw
         if w[:1] != lw[:1]: o = up(o) if (len(w) > 1 and w == w.upper() and w != w.lower()) else up(o[:1]) + o[1:]
         return o
@@ -47,15 +47,15 @@ for f in files:
     for c in cols:
         for i, x in enumerate(t.column(c).to_pylist()[:len(ids_)]):
             if not x or len(x) < 2 or len(x) > A.max_len: continue
-            y = to_mst(x, c)
+            cur_words.clear(); y = to_mst(x, c); ws = list(cur_words)
             if len(y) > A.max_len: continue
-            if 'FLORES' in (src[i] or '') or (A.tiny and i < 8 and f == files[0]): test.append((ids_[i], c, x, y))
-            elif (c, x) not in seen: seen.add((c, x)); train.append((x, y))
+            if 'FLORES' in (src[i] or '') or (A.tiny and i < 8 and f == files[0]): test.append((ids_[i], c, x, y, ws))
+            elif (c, x) not in seen: seen.add((c, x)); train.append((x, y)); seen_words[c].update(ws)
 nsent = len(train); del seen
 for c, tb in WORDS.items():                                   # the word table itself: one-word examples, some capitalised
     for k, (w, m) in enumerate(tb.items()):
         if A.tiny and k > 300: break
-        if m and 2 <= len(w) <= 40:
+        if m and 2 <= len(w) <= 40 and w in seen_words[c]:        # words that occur only in the held-out sentences stay unseen
             train.append((w, m))
             if random.random() < 0.12: train.append((up(w[:1]) + w[1:] if c[:3] in DOT and c.endswith('Latn') else w.capitalize(), up(m[:1]) + m[1:]))
 print(f'pairs: {nsent:,} sentences + {len(train)-nsent:,} words, held-out FLORES {len(test):,} | words found in the teacher table {hit[True]/max(sum(hit.values()),1):.3f} | {time.time()-t0:.0f}s', flush=True)
@@ -107,7 +107,10 @@ def chrf(a, b, N=6, beta=2.0):
         x, y = ngr(a, n), ngr(b, n); m = sum((x & y).values()); p = m / max(sum(x.values()), 1); r = m / max(sum(y.values()), 1); f.append((1 + beta ** 2) * p * r / (beta ** 2 * p + r) if p + r else 0.0)
     return 100 * sum(f) / N
 rows = collections.defaultdict(dict)
-for i, c, x, y in test: rows[i][c] = (x, y)
+unseen = collections.Counter()
+for i, c, x, y, ws in test:
+    rows[i][c] = (x, y)
+    for w in ws: unseen[w not in seen_words[c]] += 1
 keys = sorted(rows)[:A.eval_rows]; items = [(i, c) + rows[i][c] for i in keys for c in rows[i]]
 hyp = translate(base, [x for _, _, x, _ in items], stoi, itos, dev, maxlen=A.max_len); out = collections.defaultdict(dict); ref = collections.defaultdict(dict)
 for (i, c, x, y), h in zip(items, hyp): out[i][c] = norm(h); ref[i][c] = norm(y)
@@ -121,7 +124,7 @@ letters = [ch for h in hyp for ch in h if ch.isalpha()]; per = collections.defau
 for (i, c, x, y), h in zip(items, hyp): per[c].append(chrf(norm(h), norm(y)))
 E = dict(train_sentences=nsent, train_examples=len(train), eval_sentences=len(items), steps=step, epochs=ep, minutes=round((time.time() - t0) / 60, 1), params_million=round(sum(p.numel() for p in base.parameters()) / 1e6, 1), vocabulary=V,
          T1_letters_in_alphabet=round(sum(ch in MST_LETTERS for ch in letters) / max(len(letters), 1), 5), agreement_with_teacher_chrF=round(sum(sum(v) for v in per.values()) / max(len(items), 1), 2),
-         exact_match_with_teacher=round(sum(h == y for (_, _, _, y), h in zip(items, hyp)) / max(len(items), 1), 4), T3_convergence_student=conv(out), T3_convergence_teacher=conv(ref),
+         exact_match_with_teacher=round(sum(h == y for (_, _, _, y), h in zip(items, hyp)) / max(len(items), 1), 4), T3_convergence_student=conv(out), T3_convergence_teacher=conv(ref), heldout_words_unseen_in_training=round(unseen[True] / max(sum(unseen.values()), 1), 4),
          agreement_by_language={c: round(sum(v) / len(v), 1) for c, v in sorted(per.items())}, loss_log=log[-60:])
 json.dump(E, open(os.path.join(A.out, 'eval.json'), 'w'), indent=1); print(json.dumps({k: v for k, v in E.items() if k not in ('loss_log', 'agreement_by_language')}), flush=True)
 with open(os.path.join(A.out, 'samples.txt'), 'w', encoding='utf-8') as f:
