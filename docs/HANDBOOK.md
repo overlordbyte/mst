@@ -173,7 +173,7 @@ Then rerun `teacher.py` (T3 must not fall), `build_words.py`, and retrain the st
 
 ## 9. Verified facts (2026-12-13)
 
-- Lexicon: 63,529 entries (2,303 roots, 23,592 primary words of a concept, 37,634 variants). 25,307 entries were decided by a vote of several languages (308 of them with sound laws applied), 19 are medoids, and 38,203 rest on a single language, where no vote is possible. No form contains a letter outside the alphabet; none contains `ū`.
+- Lexicon: 63,529 entries (2,303 roots, 23,592 primary words of a concept, 37,634 variants; the published v0.1 statistics say 23,338 primary words because they leave out 254 that come from the Savelyev–Robbeets lists). 25,307 entries were decided by a vote of several languages (308 of them with sound laws applied), 19 are medoids, and 38,203 rest on a single language, where no vote is possible. No form contains a letter outside the alphabet; none contains `ū`.
 - Lookup: 7,771,615 rows, no empty form and no form outside the alphabet.
 - Site: home page, version list, redirect, standard page and lookups in eight languages were tested in a headless browser; 34 of 34 range requests returned status 206.
 - `setup_workdir.py` followed by `teacher.py` reproduces T3 from repository files alone (see the changelog entry of 2026-12-13 for the result).
