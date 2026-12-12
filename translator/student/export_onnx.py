@@ -58,7 +58,7 @@ if __name__ == '__main__':
         from onnxruntime.quantization import quantize_dynamic, QuantType
         for n in ('encoder', 'decoder'): quantize_dynamic(P(n + '.onnx'), P(n + '.int8.onnx'), weight_type=QuantType.QUInt8)
         names.append(('encoder.int8.onnx', 'decoder.int8.onnx'))
-    tests = ["Mening ikkita paypog'im bor.", 'Bugün hava çok güzel, dışarı çıkalım mı?', 'Мен бүгін кітапханаға бардым.', 'Бүгүн аба ырайы абдан жакшы.', 'بۈگۈن ھاۋا بەك ياخشى.', 'Син кайда яшисең?', 'Salam, necəsən?']
+    tests = ["Kitob — bilim bulog'i.", 'Bugün hava çok güzel, dışarı çıkalım mı?', 'Мен бүгін кітапханаға бардым.', 'Бүгүн аба ырайы абдан жакшы.', 'بۈگۈن ھاۋا بەك ياخشى.', 'Син кайда яшисең?', 'Salam, necəsən?']
     f = os.path.join(a.model, 'samples.txt')
     if os.path.exists(f): tests += [l[6:].strip() for l in open(f, encoding='utf-8') if l.startswith('SRC ')][:60]
     ref = [translate(m, [t], stoi, itos)[0] for t in tests]; so = ort.SessionOptions(); so.intra_op_num_threads = 1

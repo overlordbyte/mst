@@ -7,6 +7,7 @@
 | [`DECISIONS.md`](DECISIONS.md) | Why each important choice was made and what was rejected |
 | [`../ROADMAP.md`](../ROADMAP.md) | Goal, measures T1–T5, milestones |
 | [`../CHANGELOG.md`](../CHANGELOG.md) | What changed and when |
+| [`audits/`](audits/) | Audits of the translator: what was tested, what was found, every input and output |
 | [`notes/teacher-working-notes.uz.md`](notes/teacher-working-notes.uz.md) | Working notes of the translator stage (Uzbek, unedited) |
 
 Product documentation lives next to each product: [dataset](../datasets/turkic-parallel-collection/README.md), [standard](../standard/v0.1/), [dictionary](../dictionary/README.md), [translator](../translator/README.md).

@@ -7,16 +7,29 @@
 <meta name="description" content="Translate text from any Turkic language, in any script, into Modern Standard Turkic. The model runs in your browser.">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-textarea{width:100%;min-height:9rem;font:inherit;padding:.7rem .8rem;border:1px solid #c9c9c9;border-radius:8px;box-sizing:border-box;resize:vertical;background:#fff;color:inherit}
-.io{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:760px){.io{grid-template-columns:1fr}}
-.out{min-height:9rem;padding:.7rem .8rem;border:1px solid #c9c9c9;border-radius:8px;background:#f7f7f4;white-space:pre-wrap;overflow-wrap:anywhere}
-button{font:inherit;padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:#222;color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:default}
-button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;margin:.15rem .2rem .15rem 0;font-size:.9rem}
-.lab{font-size:.85rem;color:#666;margin:0 0 .3rem}#status{font-size:.9rem;color:#555;margin:.6rem 0}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.io{grid-template-columns:1fr}}
+.pane{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pane-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:.82rem;color:var(--muted)}
+.pane-head label,.pane-head .lab{font-weight:600;color:var(--muted)}
+textarea,.out{width:100%;min-height:11rem;font:inherit;font-size:1.05rem;line-height:1.6;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+textarea{resize:vertical;display:block}textarea::placeholder{color:var(--muted);opacity:.8}
+textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.out{white-space:pre-wrap;overflow-wrap:anywhere;border-color:var(--accent);background:var(--accent-soft)}
+.out:empty::before{content:attr(data-empty);color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:9px 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+button.small{padding:3px 10px;font-size:.82rem}
+#status{font-size:.9rem;color:var(--muted)}
+#ex{display:flex;flex-wrap:wrap;gap:8px}
+button.ex{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px;text-align:left;max-width:100%}
+button.ex small{font-family:var(--mono);font-size:.7rem;color:var(--accent);letter-spacing:.03em}
+.auto{display:flex;align-items:center;gap:6px;font-size:.88rem;color:var(--muted)}.auto input{width:auto;padding:0}
 </style>
 </head>
 <body>
-<header class="site"><nav><a class="brand" href="../">Modern Standard Turkic</a><a href="../dictionary/">Dictionary</a><a href="../standard/v0.1/">Standard v0.1</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
+<header class="site"><nav><a class="brand" href="../">Modern Standard Turkic</a><a href="./" aria-current="page">Translator</a><a href="../dictionary/">Dictionary</a><a href="../standard/v0.1/">Standard v0.1</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
 <main>
 <section>
   <div class="kicker">MST TRANSLATOR · <span id="ver">student v0</span> · experimental</div>
@@ -26,11 +39,17 @@ button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;m
 </section>
 <section>
   <div class="io">
-    <div><p class="lab">Text in a Turkic language</p><textarea id="src" spellcheck="false" placeholder="Mening ikkita paypogʻim bor."></textarea></div>
-    <div><p class="lab">Modern Standard Turkic</p><div class="out" id="out" aria-live="polite"></div></div>
+    <div class="pane">
+      <div class="pane-head"><label for="src">Text in a Turkic language</label><span><span id="count">0</span> characters · <button class="small" id="clear" type="button">Clear</button></span></div>
+      <textarea id="src" dir="auto" spellcheck="false" autocomplete="off" placeholder="Kitob — bilim bulogʻi."></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-head"><span class="lab" id="outlab">Modern Standard Turkic</span><span><button class="small" id="copy" type="button" disabled>Copy</button></span></div>
+      <div class="out" id="out" lang="tr" dir="ltr" role="region" aria-labelledby="outlab" aria-live="polite" data-empty="The translation appears here."></div>
+    </div>
   </div>
-  <p><button id="go" disabled>Translate</button> <span id="status">Loading…</span></p>
-  <p class="lab">Examples</p><div id="ex"></div>
+  <div class="row"><button id="go" class="primary" type="button" disabled>Translate</button><label class="auto"><input type="checkbox" id="auto" checked> translate while typing</label><span id="status" role="status">Loading…</span></div>
+  <h2 style="font-size:1rem;font-family:var(--body)">Examples</h2><div id="ex"></div>
 </section>
 <section>
   <h2>How it works</h2>
@@ -43,8 +62,9 @@ button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;m
 (async () => {
   const $ = id => document.getElementById(id), st = $('status'), Q = new URLSearchParams(location.search);
   const DIR = 'student/' + (Q.get('v') || 'v0') + '/', SUF = Q.get('model') === 'full' ? '' : '.int8';
-  const EX = ['Mening ikkita paypogʻim bor.', 'Bugün hava çok güzel, dışarı çıkalım mı?', 'Мен бүгін кітапханаға бардым.', 'Бүгүн аба ырайы абдан жакшы.', 'Син кайда яшисең?', 'بۈگۈن ھاۋا بەك ياخشى.', 'Salam, necəsən?', 'Men kitap okamagy gowy görýärin.'];
-  for (const e of EX) { const b = document.createElement('button'); b.className = 'ex'; b.textContent = e; b.onclick = () => { $('src').value = e; if (!$('go').disabled) run(); }; $('ex').appendChild(b); }
+  const EX = [['Uzbek', 'Kitob — bilim bulogʻi.'], ['Turkish', 'Bugün hava çok güzel, dışarı çıkalım mı?'], ['Kazakh', 'Мен бүгін кітапханаға бардым.'], ['Kyrgyz', 'Бүгүн аба ырайы абдан жакшы.'], ['Tatar', 'Син кайда яшисең?'], ['Uyghur', 'بۈگۈن ھاۋا بەك ياخشى.'], ['Azerbaijani', 'Salam, necəsən?'], ['Turkmen', 'Men kitap okamagy gowy görýärin.']];
+  for (const [lang, e] of EX) { const b = document.createElement('button'); b.className = 'ex'; b.type = 'button'; const sm = document.createElement('small'); sm.textContent = lang.toUpperCase(); const tx = document.createElement('span'); tx.textContent = e; tx.dir = 'auto'; b.append(sm, tx); b.onclick = () => { $('src').value = e; count(); if (!$('go').disabled || busy) run(); }; $('ex').appendChild(b); }
+  const count = () => { $('count').textContent = Array.from($('src').value).length; };
   let cfg, itos, stoi, enc, dec, L, H, dh, busy = false;
   async function fetchBytes(url, label, done, total) {
     const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status);
@@ -59,7 +79,7 @@ button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;m
     const eb = await fetchBytes(DIR + 'encoder' + SUF + '.onnx', 'encoder', 0, total), db = await fetchBytes(DIR + 'decoder' + SUF + '.onnx', 'decoder', eb.length, total);
     st.textContent = 'Starting the model…'; enc = await ort.InferenceSession.create(eb); dec = await ort.InferenceSession.create(db);
     if (cfg.version) $('ver').textContent = cfg.version;
-    st.textContent = 'Ready.'; $('go').disabled = false; window.mstReady = true;
+    st.textContent = 'Ready.'; $('go').disabled = false; window.mstReady = true; if ($('src').value.trim()) { count(); run(); }
   } catch (e) { st.textContent = 'The model could not be loaded: ' + e.message; return; }
   async function one(text) {
     const cs = Array.from(text.replace(/(?<=[oOgG])['’‘`ʼ]/g, 'ʻ')).slice(0, cfg.max_len), ids = BigInt64Array.from(cs.length ? cs.map(c => BigInt(stoi.get(c) ?? 3)) : [3n]);
@@ -73,25 +93,56 @@ button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;m
     }
     return out;
   }
-  function segments(text) {                       // sentences of at most 200 characters, with the white space between them kept
-    const res = [];
-    for (const m of text.matchAll(/(\s*)([^\s](?:[^.!?…۔؟\n]*[.!?…۔؟]*)?)/gu)) {
-      let s = m[2].replace(/\s+$/u, ''), tail = m[2].slice(s.length), lead = m[1];
-      while (Array.from(s).length > 200) { const a = Array.from(s); let cut = a.slice(0, 200).join('').lastIndexOf(' '); if (cut < 40) cut = a.slice(0, 200).join('').length; res.push([lead, s.slice(0, cut)]); lead = ''; s = s.slice(cut); if (s.startsWith(' ')) { lead = ' '; s = s.slice(1); } }
+  function segments(text) {                       // sentences of at most 200 characters, with the white space between them kept; a full stop inside a link or a number does not end a sentence
+    const res = []; let end = 0;
+    for (const m of text.matchAll(/(\s*)(\S[^\n]*?(?:[.!?…۔؟]+(?=\s|$)|(?=\n|$)))/gu)) {
+      let s = m[2].replace(/\s+$/u, ''), tail = m[2].slice(s.length), lead = m[1]; end = m.index + m[0].length;
+      while (Array.from(s).length > 200) { const a = Array.from(s); const head = a.slice(0, 200).join(''); let cut = Math.max(head.lastIndexOf(', '), head.lastIndexOf('; '), head.lastIndexOf(': ')); if (cut >= 60) cut += 1; else cut = head.lastIndexOf(' '); if (cut < 40) cut = head.length; res.push([lead, s.slice(0, cut)]); lead = ''; s = s.slice(cut); if (s.startsWith(' ')) { lead = ' '; s = s.slice(1); } }
       if (s) res.push([lead, s]); if (tail) res.push([tail, '']);
+    }
+    if (end < text.length) res.push([text.slice(end), '']);
+    return res;
+  }
+  const PROT = /(https?:\/\/[^\s]+|www\.[^\s]+|[^\s@]+@[^\s@]+\.[^\s@]+)/gu, APUNCT = { '؟': '?', '،': ',', '؛': ';' };
+  function pieces(seg) {                          // [text, keep]: links, e-mail addresses and characters the model does not know are kept as they are
+    const res = []; let last = 0;
+    for (const m of seg.matchAll(PROT)) { if (m.index > last) res.push([seg.slice(last, m.index), false]); res.push([m[0], true]); last = m.index + m[0].length; }
+    if (last < seg.length) res.push([seg.slice(last), false]);
+    const out = [];
+    for (const [t, keep] of res) {
+      if (keep) { out.push([t, true]); continue; }
+      let buf = ''; for (const ch of Array.from(t)) { if (stoi.has(ch) || /\s/u.test(ch) || /['’‘`ʼ]/.test(ch)) buf += ch; else { if (buf) out.push([buf, false]); out.push([ch, true]); buf = ''; } }
+      if (buf) out.push([buf, false]);
+    }
+    return out;
+  }
+  async function sentence(s) {                    // one sentence: translate the parts that are text, keep the rest
+    let res = '', first = true;
+    for (const [t, keep] of pieces(s)) {
+      if (keep || !/\p{L}/u.test(t)) { res += t; continue; }
+      const lead = t.match(/^\s*/u)[0], tail = t.match(/\s*$/u)[0], core = t.slice(lead.length, t.length - tail.length);
+      let o = (await one(core)).replace(/[؟،؛]/g, c => APUNCT[c]);
+      if (first && core.toLowerCase() === core.toUpperCase()) o = o.replace(/^(\P{L}*)(\p{L})/u, (m, a, c) => a + (c === 'i' ? 'İ' : c === 'ı' ? 'I' : c.toUpperCase()));   // a script without capitals: start the sentence with one
+      first = false; res += lead + o + tail;
     }
     return res;
   }
+  let again = false, timer = 0;
   async function run() {
-    if (busy) return; const text = $('src').value; if (!text.trim()) { $('out').textContent = ''; return; }
-    busy = true; $('go').disabled = true; $('out').textContent = ''; const t0 = performance.now(); let n = 0, acc = '';
-    try { for (const [lead, s] of segments(text)) { acc += lead; if (s) { const o = await one(s); acc += o; n += Array.from(o).length; } $('out').textContent = acc; st.textContent = 'Translating…'; await new Promise(r => setTimeout(r)); }
-      st.textContent = `${n} characters in ${((performance.now() - t0) / 1000).toFixed(1)} s`; }
+    if (busy) { again = true; return; }
+    const text = $('src').value; if (!text.trim()) { $('out').textContent = ''; $('copy').disabled = true; st.textContent = 'Ready.'; window.mstLast = ''; return; }
+    busy = true; again = false; $('go').disabled = true; const t0 = performance.now(); let n = 0, acc = ''; st.textContent = 'Translating…';
+    try { for (const [lead, s] of segments(text)) { acc += lead; if (s) { const o = await sentence(s); acc += o; n += Array.from(o).length; } $('out').textContent = acc; await new Promise(r => setTimeout(r)); if (again) break; }
+      if (!again) st.textContent = `${n} characters in ${((performance.now() - t0) / 1000).toFixed(1)} s`; }
     catch (e) { st.textContent = 'Error: ' + e.message; }
-    busy = false; $('go').disabled = false; window.mstLast = acc;
+    busy = false; $('go').disabled = false; $('copy').disabled = !acc; window.mstLast = acc;
+    if (again) return run();
   }
   $('go').onclick = run; $('src').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
-  window.mstTranslate = async t => { $('src').value = t; await run(); return window.mstLast; };
+  $('src').addEventListener('input', () => { count(); clearTimeout(timer); if ($('auto').checked && enc) timer = setTimeout(run, 700); });
+  $('clear').onclick = () => { $('src').value = ''; count(); run(); $('src').focus(); };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('out').textContent); $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy'; }, 1200); } catch (e) { st.textContent = 'Copying is not allowed in this browser.'; } };
+  window.mstTranslate = async t => { $('src').value = t; count(); await run(); while (busy) await new Promise(r => setTimeout(r, 20)); return window.mstLast; };
 })();
 </script>
 </body>

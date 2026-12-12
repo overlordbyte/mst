@@ -140,7 +140,7 @@ The student reproduces the teacher and is slightly more convergent than it. Its 
 
 [`index.html`](index.html) is the translator page of the site: <https://overlordbyte.github.io/mst/translator/>. `student/export_onnx.py` turns the model into two ONNX files (an encoder, and a decoder that is called once per character and reuses its earlier work) and checks that decoding with them gives the same text as PyTorch. The page uses the 8-bit version (27 MB instead of 106 MB; 66 of 67 test sentences identical to the full model) with ONNX Runtime Web, which is vendored in `assets/vendor/onnxruntime-web/`. Measured in a headless browser on a two-core machine: 212 characters in 1.2 seconds.
 
-Input written with a plain apostrophe (`paypog'im`) is rewritten to the letter used in the training text (`paypogʻim`) before translation; without that the model translates Uzbek noticeably worse.
+Input written with a plain apostrophe (`bog'lari`) is rewritten to the letter used in the training text (`bogʻlari`) before translation; without that the model translates Uzbek noticeably worse (`O'zbekiston bog'lari juda go'zal` → `Özbekiston boğlari yuda közel` instead of `Özbekistan bağları çoq közel`).
 
 ## Not done yet
 

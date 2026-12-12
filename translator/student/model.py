@@ -44,6 +44,47 @@ def translate(model, texts, stoi, itos, dev='cpu', bs=96, maxlen=256):
             if done.all(): break
         for j, i in enumerate(ix): res[i] = ''.join(itos[t] for t in out[j, 1:].tolist() if t > UNK)
     return res
+_SEG = _re.compile(r"(\s*)(\S[^\n]*?(?:[.!?…۔؟]+(?=\s|\Z)|(?=\n|\Z)))"); _PROT = _re.compile(r"(https?://\S+|www\.\S+|[^\s@]+@[^\s@]+\.[^\s@]+)"); _APUNCT = {'؟': '?', '،': ',', '؛': ';'}
+def translate_text(model, text, stoi, itos, dev='cpu', seg_len=200):
+    """A whole text, as the translator page does it: sentence by sentence (at most seg_len characters at a time); links, e-mail addresses
+    and characters the model does not know are kept as they are; Arabic punctuation becomes Latin; a sentence from a script without capitals starts with one."""
+    def pieces(seg):
+        res = []; last = 0
+        for m in _PROT.finditer(seg):
+            if m.start() > last: res.append((seg[last:m.start()], False))
+            res.append((m.group(), True)); last = m.end()
+        if last < len(seg): res.append((seg[last:], False))
+        out = []
+        for t, keep in res:
+            if keep: out.append((t, True)); continue
+            buf = ''
+            for ch in t:
+                if ch in stoi or ch.isspace() or ch in "'’‘`ʼ": buf += ch
+                else:
+                    if buf: out.append((buf, False))
+                    out.append((ch, True)); buf = ''
+            if buf: out.append((buf, False))
+        return out
+    def sentence(s):
+        res = ''; first = True
+        for t, keep in pieces(s):
+            if keep or not any(c.isalpha() for c in t): res += t; continue
+            core = t.strip(); lead = t[:len(t) - len(t.lstrip())]; tail = t[len(t.rstrip()):]
+            o = ''.join(_APUNCT.get(c, c) for c in translate(model, [core], stoi, itos, dev)[0])
+            if first and core.lower() == core.upper():
+                for i, c in enumerate(o):
+                    if c.isalpha(): o = o[:i] + ('İ' if c == 'i' else 'I' if c == 'ı' else c.upper()) + o[i + 1:]; break
+            first = False; res += lead + o + tail
+        return res
+    acc = ''; end = 0
+    for m in _SEG.finditer(text):
+        lead, body = m.group(1), m.group(2); s = body.rstrip(); tail = body[len(s):]
+        while len(s) > seg_len:
+            head = s[:seg_len]; cut = max(head.rfind(', '), head.rfind('; '), head.rfind(': ')); cut = cut + 1 if cut >= 60 else head.rfind(' '); cut = cut if cut >= 40 else seg_len; acc += lead + sentence(s[:cut]); lead = ''; s = s[cut:]
+            if s.startswith(' '): lead = ' '; s = s[1:]
+        if s: acc += lead + sentence(s)
+        acc += tail; end = m.end()
+    return acc + text[end:]
 def load(path, dev='cpu'):
     """path: folder with mst_student.pt and config.json -> (model, stoi, itos)"""
     import json, os

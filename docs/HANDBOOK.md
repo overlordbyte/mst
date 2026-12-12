@@ -132,7 +132,7 @@ What `train.py` does: builds training pairs from the repository alone (every sen
 ### 6.5 Using a trained model
 The files of a model live in `translator/student/<version>/`: `mst_student.pt` (weights), `config.json` (character list, sizes), `eval.json`, `samples.txt`, and the browser files `encoder.int8.onnx`, `decoder.int8.onnx`. Kaggle's download of `mst_student.pt` may arrive named `.zip` (a PyTorch file is a zip archive); rename it, do not unpack it. To use a model:
 ```bash
-python translator/student/translate.py "Mening ikkita paypog'im bor"
+python translator/student/translate.py "Kitob — bilim bulog'i"
 python translator/student/translate.py            # interactive
 ```
 **Browser files.** `python translator/student/export_onnx.py --model translator/student/v0 --int8` writes the ONNX files and prints three checks: the largest difference from the PyTorch logits, how many test sentences come out identical, and the time per character. Commit only the `.int8.onnx` files (27 MB); the full-precision files (106 MB) can be rebuilt at any time. Then add `version` and `onnx_bytes` to `config.json` as in `v0`. The page `translator/index.html` loads `student/v0/` by default and another version with `?v=<folder>`.

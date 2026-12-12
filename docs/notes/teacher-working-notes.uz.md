@@ -70,7 +70,7 @@ Keyingi qadamlar: (1) Kaggle natijasini tekshirish: o'qituvchi bilan moslik (chr
 - Til bo'yicha moslik: uzn 97.4, tat 97.1, tur 96.9, azj 96.4, kaz 95.9, bak 95.6, kir 94.1, crh 92.3, tuk 91.0, uig 89.2, azb_Arab 86.1.
 - Model repoda: translator/student/v0/ (mst_student.pt, config.json, eval.json, samples.txt, encoder.int8.onnx, decoder.int8.onnx). config.json sha256 (Kaggle'dagi asl): fa2bcbcd...9d94; keyin unga version/onnx_bytes/trained maydonlari qo'shildi.
 - ONNX: to'liq 106 MB (logit farqi 1e-5, 67/67 bir xil), int8 27 MB (66/67 bir xil, 2.4 ms/belgi). Saytda int8. Jonli sahifa tekshirildi: https://overlordbyte.github.io/mst/translator/
-- Apostrof: kirishda [oOgG]dan keyingi ' ’ ‘ ` ʼ -> ʻ (model.py normalise(), sahifada ham). Usiz "paypog'im bor" -> "paypogim bor".
+- Apostrof: kirishda [oOgG]dan keyingi ' ’ ‘ ` ʼ -> ʻ (model.py normalise(), sahifada ham). Usiz "O'zbekiston bog'lari juda go'zal" -> "Özbekiston boğlari yuda közel".
 - D va F qatlamlari: `data` tarmog'i, tpc-v1.0.0/ (36 parquet bo'lagi, 12,946,590 qator, manifest sha256; yangi klon bilan tekshirildi) + 2 ta Excel.
 - Hujjatlar: docs/HANDBOOK.md, KNOWN_ISSUES.md, DECISIONS.md, CHANGELOG.md. translator/setup_workdir.py bilan o'qituvchi repodan qayta tiklanadi (T3 31.5 tasdiqlandi).
 

@@ -3,6 +3,7 @@
 All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
 
 ## 2026-12-13
+- **Translator audit**: 82 inputs through the page, findings in `docs/audits/`, regression script `translator/eval/audit.py`. Page fixed: theme colours (dark mode was unreadable), copy and clear, translation while typing, language labels. Input handling fixed: links, e-mail addresses and emoji are kept, Arabic punctuation and capitals, sentence splitting. Eleven translation defects recorded in `docs/KNOWN_ISSUES.md` (B13–B22 and more evidence for B2, B5, B9, B12).
 - **Student v0 trained and published**: `translator/student/v0/`. Agreement with the teacher 93.82 chrF, T3 32.30 (teacher 32.15 on the same rows).
 - **Translator page** on the site (`translator/index.html`): the model runs in the browser (ONNX Runtime Web, 8-bit weights, 27 MB).
 - **Tiers D and F of the dataset are in the repository**, on the `data` branch (`tpc-v1.0.0/`): 36 Parquet parts, 12,946,590 rows, with a manifest of checksums; also the two Excel workbooks.

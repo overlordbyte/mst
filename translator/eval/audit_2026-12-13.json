@@ -1,0 +1,498 @@
+{
+"date": "2026-12-13",
+"model": "student v0, 8-bit, through translator/index.html",
+"cases": [
+{
+"cat": "everyday",
+"lang": "uzn_Latn",
+"src": "Men bugun maktabga bordim.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "uzn_Latn",
+"src": "Onam uyda non yopyapti.",
+"out": "Anam öyde nan yapadı."
+},
+{
+"cat": "everyday",
+"lang": "uzn_Latn",
+"src": "Sizning ismingiz nima?",
+"out": "Sizniñ isimiñiz ne?"
+},
+{
+"cat": "everyday",
+"lang": "uzn_Latn",
+"src": "Toshkent — Oʻzbekistonning poytaxti.",
+"out": "Taşkent — Özbekistannıñ paytaxtı."
+},
+{
+"cat": "everyday",
+"lang": "uzn_Latn",
+"src": "Kecha doʻstim bilan bozorga borib, 3 kilo olma oldik.",
+"out": "Keçe dostım belen bazarğa barıp, 3 kilo alma aldıq."
+},
+{
+"cat": "everyday",
+"lang": "uzn_Cyrl",
+"src": "Мен бугун мактабга бордим.",
+"out": "Men bügün maqtabğa bardım."
+},
+{
+"cat": "everyday",
+"lang": "uzn_Cyrl",
+"src": "Ўзбекистон — менинг ватаним.",
+"out": "Özbekistan — meniñ vatanım."
+},
+{
+"cat": "everyday",
+"lang": "tur_Latn",
+"src": "Ben bugün okula gittim.",
+"out": "Men bügün oqulğa kettim."
+},
+{
+"cat": "everyday",
+"lang": "tur_Latn",
+"src": "Annem evde ekmek pişiriyor.",
+"out": "Annem öyde ekmek pişiredi."
+},
+{
+"cat": "everyday",
+"lang": "tur_Latn",
+"src": "Adınız ne?",
+"out": "Atıñız ne?"
+},
+{
+"cat": "everyday",
+"lang": "tur_Latn",
+"src": "İstanbul'da üç yıl yaşadım.",
+"out": "İstanbulda üç yıl yaşadım."
+},
+{
+"cat": "everyday",
+"lang": "tur_Latn",
+"src": "Kitabı okuyorum ama çok zor.",
+"out": "Kitapnı oquydımın amma çoq zor."
+},
+{
+"cat": "everyday",
+"lang": "azj_Latn",
+"src": "Mən bu gün məktəbə getdim.",
+"out": "Men bu kün mektepe kettim."
+},
+{
+"cat": "everyday",
+"lang": "azj_Latn",
+"src": "Sənin adın nədir?",
+"out": "Senin atnıñ nədir?"
+},
+{
+"cat": "everyday",
+"lang": "azj_Latn",
+"src": "Bakı Azərbaycanın paytaxtıdır.",
+"out": "Baku Azerbaycanın paytaxtıdır."
+},
+{
+"cat": "everyday",
+"lang": "kaz_Cyrl",
+"src": "Мен бүгін мектепке бардым.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "kaz_Cyrl",
+"src": "Сенің атың кім?",
+"out": "Senniñ atıñ kim?"
+},
+{
+"cat": "everyday",
+"lang": "kaz_Cyrl",
+"src": "Алматы — Қазақстанның ең үлкен қаласы.",
+"out": "Almatı — Qazaxstannıñ eñ ülken qalası."
+},
+{
+"cat": "everyday",
+"lang": "kir_Cyrl",
+"src": "Мен бүгүн мектепке бардым.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "kir_Cyrl",
+"src": "Сенин атың ким?",
+"out": "Senini atıñ kim?"
+},
+{
+"cat": "everyday",
+"lang": "kir_Cyrl",
+"src": "Бишкек — Кыргызстандын борбору.",
+"out": "Bişkek — Qırğızıstannıñ borborı."
+},
+{
+"cat": "everyday",
+"lang": "tat_Cyrl",
+"src": "Мин бүген мәктәпкә бардым.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "tat_Cyrl",
+"src": "Синең исемең ничек?",
+"out": "Senin isimiñ qanday?"
+},
+{
+"cat": "everyday",
+"lang": "tat_Cyrl",
+"src": "Казан — Татарстанның башкаласы.",
+"out": "Qazan — Tatarıstannıñ başqalası."
+},
+{
+"cat": "everyday",
+"lang": "bak_Cyrl",
+"src": "Мин бөгөн мәктәпкә барҙым.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "bak_Cyrl",
+"src": "Һинең исемең нисек?",
+"out": "Siniñ isimiñ qanday?"
+},
+{
+"cat": "everyday",
+"lang": "tuk_Latn",
+"src": "Men şu gün mekdebe gitdim.",
+"out": "Men şu kün mektepke kettim."
+},
+{
+"cat": "everyday",
+"lang": "tuk_Latn",
+"src": "Seniň adyň näme?",
+"out": "Senniñ adıñ ne?"
+},
+{
+"cat": "everyday",
+"lang": "tuk_Latn",
+"src": "Aşgabat Türkmenistanyň paýtagtydyr.",
+"out": "Aşqabad Türkmenistannıñ paytaxtıdır."
+},
+{
+"cat": "everyday",
+"lang": "uig_Arab",
+"src": "مەن بۈگۈن مەكتەپكە باردىم.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "uig_Arab",
+"src": "سىزنىڭ ئىسمىڭىز نېمە؟",
+"out": "Sizniñ isimiñiz ne?"
+},
+{
+"cat": "everyday",
+"lang": "crh_Latn",
+"src": "Men bugün mektepke bardım.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "crh_Latn",
+"src": "Seniñ adıñ ne?",
+"out": "Senniñ atıñ ne?"
+},
+{
+"cat": "everyday",
+"lang": "kaa_Latn",
+"src": "Men búgin mektepke bardım.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "everyday",
+"lang": "chv_Cyrl",
+"src": "Эпӗ паян шкула кайрӑм.",
+"out": "Min bayan şkulğa ketkenmin."
+},
+{
+"cat": "everyday",
+"lang": "sah_Cyrl",
+"src": "Мин бүгүн оскуолаҕа бардым.",
+"out": "Men bügün oskolağa bardım."
+},
+{
+"cat": "everyday",
+"lang": "tyv_Cyrl",
+"src": "Мен бөгүн школаже бардым.",
+"out": "Men bügün şkolace bardım."
+},
+{
+"cat": "everyday",
+"lang": "gag_Latn",
+"src": "Bän büün şkolaya gittim.",
+"out": "Men büün şkolaya kettim."
+},
+{
+"cat": "everyday",
+"lang": "kum_Cyrl",
+"src": "Мен бугюн школагъа бардым.",
+"out": "Men bügün şqolağa bardım."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "Men Python dasturlash tilini oʻrganyapman va GitHub'dan foydalanaman.",
+"out": "Men Pithon dasturlaş tilini ögrenemin ve Githubdan faydalanamın."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "Email: test@example.com, sayt: https://example.com/page?id=5",
+"out": "Email: test@example.com, sayt: https://example.com/page?id=5"
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "SALOM DUNYO! BU KATTA HARFLAR BILAN YOZILGAN MATN.",
+"out": "SALAM DÜNYA! BU KATTA HARFLAR BELEN YAZILĞAN MATN."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "Narxi 15 000 soʻm, chegirma 20%.",
+"out": "Narxı 15 000 som, çekirme 20%."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "😀 Bugun bayram! 🎉",
+"out": "😀 Bügün bayram! 🎉"
+},
+{
+"cat": "robustness",
+"lang": "-",
+"src": "a",
+"out": "a"
+},
+{
+"cat": "robustness",
+"lang": "-",
+"src": "?",
+"out": "?"
+},
+{
+"cat": "robustness",
+"lang": "-",
+"src": "   ",
+"out": ""
+},
+{
+"cat": "robustness",
+"lang": "eng",
+"src": "Hello, how are you today?",
+"out": "Hello, hov are you today?"
+},
+{
+"cat": "robustness",
+"lang": "rus",
+"src": "Привет, как дела?",
+"out": "Privet, qak dela?"
+},
+{
+"cat": "robustness",
+"lang": "kaz_Cyrl",
+"src": "Абай Құнанбайұлы — қазақтың ұлы ақыны.",
+"out": "Habay Qunanbayul — qazaqnıñ ulu aqını."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "Alisher Navoiy 1441-yilda Hirotda tugʻilgan.",
+"out": "Alişer Navai 1441-yılda Hiratta doğılğan."
+},
+{
+"cat": "robustness",
+"lang": "kir_Cyrl",
+"src": "«Китеп» (2020) — \"жакшы\" [1].",
+"out": "«Ketip» (2020) — \"yaxşı\" [1]."
+},
+{
+"cat": "robustness",
+"lang": "mixed",
+"src": "Men бүгін مەكتەپكە bardım.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "robustness",
+"lang": "kaz_Cyrl",
+"src": "Мен компьютерде жұмыс істеймін, ал інім университетте оқиды.",
+"out": "Men kompyüterde yumuş işteymin, al inim universitette oqruydı."
+},
+{
+"cat": "robustness",
+"lang": "tur_Latn",
+"src": "TBMM'de yeni yasa kabul edildi.",
+"out": "Tbmmde yañı yasqa qabul etildi."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "1) Birinchi band; 2) ikkinchi band.",
+"out": "1) Birinçi band; 2) ikinçi band."
+},
+{
+"cat": "robustness",
+"lang": "uzn_Latn",
+"src": "Soat 14:30 da uchrashamiz, +998 90 123-45-67.",
+"out": "Saat 14:30 de uçreşemiz, +998 90 123-45-67."
+},
+{
+"cat": "idempotence",
+"lang": "mst",
+"src": "Bügün hava çoq yaxşı.",
+"out": "Bügün hava çoq yaxşı."
+},
+{
+"cat": "idempotence",
+"lang": "mst",
+"src": "Kitap — bilim bulağı.",
+"out": "Kitap — bilim bolağı."
+},
+{
+"cat": "idempotence",
+"lang": "mst",
+"src": "Men bügün mektepke bardım.",
+"out": "Men bügün mektepke bardım."
+},
+{
+"cat": "long",
+"lang": "uzn_Latn",
+"src": "Oʻzbekiston Markaziy Osiyoda joylashgan davlat boʻlib, uning poytaxti Toshkent shahridir. Mamlakat aholisi oʻttiz besh milliondan ortiq. Oʻzbek tili davlat tili hisoblanadi. Samarqand, Buxoro va Xiva kabi qadimiy shaharlar butun dunyoga mashhur.\n\nHar yili minglab sayyohlar bu shaharlarni koʻrish uchun keladi. Bahorda Navroʻz bayrami keng nishonlanadi.",
+"out": "Özbekistan Merkezi Asiyada yaylaşqan dövlet bolıb, onıñ paytaxtı Taşkent şəhridir. Memleket əhalisi otuz beş milliondan artuq. Özbek tili dövlet tili hesaplanadı. Samarqand, Buxara ve Xive kibi qadim şehərler bütün dünyağa meşhur.\n\nHər yılı miñleb seyyahlar bu şehərlerni görüş üçün keledi. Baharda Navruz bayramı keñ nişanlaydı."
+},
+{
+"cat": "long",
+"lang": "tur_Latn",
+"src": "Türkiye, Avrupa ile Asya arasında yer alan bir ülkedir ve başkenti Ankara'dır; en büyük şehri ise İstanbul'dur, burada yaklaşık on altı milyon insan yaşamaktadır ve şehir tarih boyunca pek çok medeniyete ev sahipliği yapmıştır, bu yüzden her yıl milyonlarca turist tarafından ziyaret edilmektedir.",
+"out": "Türkiyə, Avropa belen Asiya arasında yer alañ bir ülkedir ve başkantnı Anqaradır; eñ büyük şehərni ise İstanbuldır, burada yaqlaşıq on altı milyen insan yaşamaqtadır ve şehər tarix boyunca bek çoq medeniyetke öy sahiblikni yapqandır, bu yüzden hər yıl milyenlerdey turist tarafından ziyarat etilmektedir."
+},
+{
+"cat": "parallel1",
+"lang": "tur_Latn",
+"src": "Kapsül gökyüzünde ilerlerken büyük ölçüde kayan bir yıldıza benzeyecek.",
+"out": "Qapsül köküzüñde ilerlerken büyük ölçüde qayañ bir yuldızğa menzeyecek."
+},
+{
+"cat": "parallel1",
+"lang": "azj_Latn",
+"src": "Bu kapsula daha çox səmanı yarıb keçən ulduzu xatırladır.",
+"out": "Bu kapsula tağı çoq semanı yarıb keçen yuldızu xatırladır."
+},
+{
+"cat": "parallel1",
+"lang": "uzn_Latn",
+"src": "Kapsula osmonda uchayotgan yulduzga juda ham oʻxshaydi.",
+"out": "Kapsula asmanda uçayatan yuldızğa çoq da oxşaydı."
+},
+{
+"cat": "parallel1",
+"lang": "kaz_Cyrl",
+"src": "Капсула аспанда өтетін аққан жұлдыз сияқты көрінеді.",
+"out": "Kapsula asmanda ötetin aqqan yuldız kibi köriledi."
+},
+{
+"cat": "parallel1",
+"lang": "kir_Cyrl",
+"src": "Капсула асмандагы учуп бараткан метеорду элестетет.",
+"out": "Kapsula asmandağı uçıp baratxan meteornı elestetet."
+},
+{
+"cat": "parallel1",
+"lang": "tat_Cyrl",
+"src": "Капсула күбрәк күктән очып төшкән йолдызга охшаячак.",
+"out": "Kapsula köprek kökten uçıp tüşken yuldızğa oxşayacaq."
+},
+{
+"cat": "parallel1",
+"lang": "bak_Cyrl",
+"src": "Капсула күк йөҙөнән осоп барған атылған йондоҙға бик оҡшаш буласаҡ.",
+"out": "Kapsula kök yüzinden uçp barğan atılğan yuldızğa çoq uqşaş bolacaq."
+},
+{
+"cat": "parallel1",
+"lang": "uig_Arab",
+"src": "بۇ كاپسۇل ئاسماندا ئۇچۇۋاتقان ئاقار يۇلتۇزغىلا ئوخشايدۇ.",
+"out": "Bu kapsul asmanda uçuvatan aqar yuldızğala oxşaydı."
+},
+{
+"cat": "parallel1",
+"lang": "tuk_Latn",
+"src": "Kapsula asmandan geçip barýan süýnýän ýyldyza gaty çalymdaş bolar.",
+"out": "Kapsula asmandan keçip barğan sünyan yuldıza qatı çalımdaş bolar."
+},
+{
+"cat": "parallel1",
+"lang": "crh_Latn",
+"src": "Kapsula kök yüzü boylâp uçıp tüşeyatqan bir yıldızğa beñzeycek.",
+"out": "Kapsula kök yüzi boylap uçıp tüşeyətken bir sıldızğa beñzeycek."
+},
+{
+"cat": "parallel2",
+"lang": "tur_Latn",
+"src": "Kurulduğundan beri eBay'in yaptığı en büyük şirket satın alımı bu.",
+"out": "Qurılğanıñdan beri ebayin yapqannı eñ büyük şirket satnıñ alımnı bu."
+},
+{
+"cat": "parallel2",
+"lang": "azj_Latn",
+"src": "Bu, eBay-ın tarix boyu əldə etdiyi ən böyük mənfəət idi.",
+"out": "Bu, ebay-in tarix boynı elde ettiyi eñ büyük menfəət idi."
+},
+{
+"cat": "parallel2",
+"lang": "uzn_Latn",
+"src": "Bu eBay tarixidagi eng yirik xariddir.",
+"out": "Bu ebey tarixindegi eñ iri xəriddir."
+},
+{
+"cat": "parallel2",
+"lang": "kaz_Cyrl",
+"src": "Бұл eBay тарихындағы ең үлкен сатып алу.",
+"out": "Bu ebay tarixindegi eñ ülken satıp alma."
+},
+{
+"cat": "parallel2",
+"lang": "kir_Cyrl",
+"src": "eBay аркылуу сатылгандардын ичинен бул эң чоң нерсе болуп эсептелет.",
+"out": "ebay arqılı satılğanlarnıñ içinden bu eñ yoñ nərse bolıp eseptelet."
+},
+{
+"cat": "parallel2",
+"lang": "tat_Cyrl",
+"src": "Бу eBay тарихында иң зур сатып алу.",
+"out": "Bu ebay tarixinde eñ zor satıp al."
+},
+{
+"cat": "parallel2",
+"lang": "bak_Cyrl",
+"src": "Был “eBay” тарихында иң ҙур һатып алыу.",
+"out": "Bu “ebay” tarixinde eñ zor satıp alma."
+},
+{
+"cat": "parallel2",
+"lang": "uig_Arab",
+"src": "بۇ eBay تارىخىدىكى ئەڭ چوڭ ئۆتكۈزۈۋېلىش ھېسابلىنىدۇ.",
+"out": "bu ebay tarixindegi eñ çoñ ötküzeveliş hesaplanadı."
+},
+{
+"cat": "parallel2",
+"lang": "tuk_Latn",
+"src": "Ol \"eBay\" kompaniýasynyň taryhyndaky iň uly satyn alyşdyr.",
+"out": "O \"ebaı\" kompaniyasınıñ tarixindegi eñ ulu satın alıştır."
+},
+{
+"cat": "parallel2",
+"lang": "crh_Latn",
+"src": "Bu eBay tarihındaki satın alınğan eñ büyük şeydir.",
+"out": "Bu ebay tarixiñdegi satını alınğan eñ büyük şeydir."
+}
+]
+}
