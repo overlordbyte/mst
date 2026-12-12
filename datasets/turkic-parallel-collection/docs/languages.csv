@@ -1,0 +1,44 @@
+column,language,til,branch,A_gold_nway,B_multiway_human,C_localization,D_mined,E_noisy_or_unverified,F_bitext_pivot,total
+eng_Latn,English (pivot),Ingliz (tayanch),pivot,17249,54988,72402,0,21694,3004548,3170881
+rus_Cyrl,Russian (pivot),Rus (tayanch),pivot,9491,87392,30653,0,42337,4133336,4303209
+tur_Latn,Turkish,Turk,Oghuz,8854,41543,72278,2093416,84217,1503695,3804003
+azj_Latn,"Azerbaijani (North, Latin)",Ozarbayjon (lotin),Oghuz,8866,23295,34050,1751817,38716,92218,1948962
+azj_Cyrl,"Azerbaijani (North, Cyrillic)",Ozarbayjon (kirill),Oghuz,31,15,7,8,204,2100,2365
+azb_Arab,"Azerbaijani (South, Arabic)",Janubiy ozarbayjon (arab),Oghuz,2009,0,5473,0,1359,1131,9972
+tuk_Latn,Turkmen (Latin),Turkman (lotin),Oghuz,4035,3380,8135,8498,1236,4008,29292
+tuk_Cyrl,Turkmen (Cyrillic),Turkman (kirill),Oghuz,31,4,0,0,0,6,41
+gag_Latn,Gagauz,Gagauz,Oghuz,31,49,458,0,127,22,687
+ota_Arab,Ottoman Turkish (Arabic),Usmonli turk (arab),Oghuz,0,1003,0,0,0,37,1040
+ota_Latn,Ottoman Turkish (Latin),Usmonli turk (lotin),Oghuz,0,629,0,0,0,28,657
+slr_Latn,Salar,Salar,Oghuz,31,0,0,0,0,0,31
+qxq_Arab,Qashqai,Qashqai,Oghuz,0,17,0,0,0,0,17
+uzn_Latn,Uzbek (Latin),O'zbek (lotin),Karluk,9145,128738,22320,1617425,98807,1500659,3377094
+uzn_Cyrl,Uzbek (Cyrillic),O'zbek (kirill),Karluk,30,159,1997,170016,692,23427,196321
+uzs_Arab,Southern Uzbek (Arabic),Janubiy o'zbek (arab),Karluk,0,36816,0,1580,2,2576,40974
+uig_Arab,Uyghur (Arabic),Uyg'ur (arab),Karluk,4036,5224,15690,629497,75,31802,686324
+uig_Latn,Uyghur (Latin),Uyg'ur (lotin),Karluk,30,3,177,0,0,30252,30462
+uig_Cyrl,Uyghur (Cyrillic),Uyg'ur (kirill),Karluk,0,5,0,0,0,29431,29436
+chg_Arab,Chagatai,Chig'atoy,Karluk,0,8,0,0,0,0,8
+kaz_Cyrl,Kazakh (Cyrillic),Qozoq (kirill),Kipchak,9178,2052,43769,386400,22883,67205,531487
+kaz_Latn,Kazakh (Latin),Qozoq (lotin),Kipchak,2,77,2032,0,0,10,2121
+kaz_Arab,Kazakh (Arabic),Qozoq (arab),Kipchak,0,0,1536,0,15,1,1552
+kir_Cyrl,Kyrgyz,Qirg'iz,Kipchak,15034,523,10144,1524757,3424,12280,1566162
+kaa_Latn,Karakalpak (Latin),Qoraqalpoq (lotin),Kipchak,0,99474,5134,0,17419,186281,308308
+kaa_Cyrl,Karakalpak (Cyrillic),Qoraqalpoq (kirill),Kipchak,330,3,0,0,32,28,393
+tat_Cyrl,Tatar (Cyrillic),Tatar (kirill),Kipchak,4161,9791,8581,2245038,67871,108131,2443573
+tat_Latn,Tatar (Latin),Tatar (lotin),Kipchak,0,8566,1295,0,0,8543,18404
+bak_Cyrl,Bashkir,Boshqird,Kipchak,5127,38126,12623,979300,77567,1588785,2701528
+crh_Latn,Crimean Tatar (Latin),Qrim-tatar (lotin),Kipchak,8228,638,15597,681792,161,929,707345
+crh_Cyrl,Crimean Tatar (Cyrillic),Qrim-tatar (kirill),Kipchak,0,25,1078,0,29,10,1142
+nog_Cyrl,Nogai,No'g'oy,Kipchak,0,261,374,0,0,8,643
+kum_Cyrl,Kumyk,Qumiq,Kipchak,0,128,1385,0,0,13,1526
+krc_Cyrl,Karachay-Balkar,Qorachoy-bolqor,Kipchak,0,133,15255,0,17,246,15651
+sty_Cyrl,Siberian Tatar,Sibir tatar,Kipchak,0,0,570,0,0,0,570
+sah_Cyrl,Sakha (Yakut),Saxa (yakut),Siberian,455,938,7057,0,1245,6144,15839
+tyv_Cyrl,Tuvan,Tuva,Siberian,1718,21757,3622,0,1578,191812,220487
+kjh_Cyrl,Khakas,Xakas,Siberian,1743,8509,3344,0,0,202820,216416
+alt_Cyrl,Southern Altai,Oltoy,Siberian,154,444,3743,0,12,1066,5419
+cjs_Cyrl,Shor,Shor,Siberian,31,0,0,0,0,0,31
+dlg_Cyrl,Dolgan,Dolgan,Siberian,0,0,550,0,0,0,550
+chv_Cyrl,Chuvash,Chuvash,Oghur,144,39709,4993,0,133,1371106,1416085
+otk_Latn,Old Turkic (translit.),Qadimgi turkiy,Historical,0,3,0,0,0,0,3

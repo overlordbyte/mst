@@ -1,0 +1,92 @@
+[
+ {
+  "file": "data/sentences/A_gold_nway.parquet",
+  "where": "repo",
+  "bytes": 5553974,
+  "rows": 17373
+ },
+ {
+  "file": "data/sentences/B_multiway_human.parquet",
+  "where": "repo",
+  "bytes": 22995551,
+  "rows": 228505
+ },
+ {
+  "file": "data/sentences/C_localization.parquet",
+  "where": "repo",
+  "bytes": 9202233,
+  "rows": 84951
+ },
+ {
+  "file": "TPC_sentences_D_mined_part1of2.parquet",
+  "where": "release",
+  "bytes": 280041770,
+  "rows": 3110912
+ },
+ {
+  "file": "TPC_sentences_D_mined_part2of2.parquet",
+  "where": "release",
+  "bytes": 264984388,
+  "rows": 2933860
+ },
+ {
+  "file": "data/sentences/E_noisy_or_unverified.parquet",
+  "where": "repo",
+  "bytes": 30084771,
+  "rows": 206180
+ },
+ {
+  "file": "TPC_sentences_F_bitext_pivot_part1of3.parquet",
+  "where": "release",
+  "bytes": 278839141,
+  "rows": 2308096
+ },
+ {
+  "file": "TPC_sentences_F_bitext_pivot_part2of3.parquet",
+  "where": "release",
+  "bytes": 265317638,
+  "rows": 2308096
+ },
+ {
+  "file": "TPC_sentences_F_bitext_pivot_part3of3.parquet",
+  "where": "release",
+  "bytes": 410564194,
+  "rows": 2285626
+ },
+ {
+  "file": "data/words/cognates_savelyev_transcription.parquet",
+  "where": "repo",
+  "bytes": 92426,
+  "rows": 660
+ },
+ {
+  "file": "data/words/cognates_wiktionary.parquet",
+  "where": "repo",
+  "bytes": 297559,
+  "rows": 2313
+ },
+ {
+  "file": "data/words/concepts.parquet",
+  "where": "repo",
+  "bytes": 2141753,
+  "rows": 26125
+ },
+ {
+  "file": "data/words/wiki_titles.parquet",
+  "where": "repo",
+  "bytes": 24305552,
+  "rows": 389228
+ },
+ {
+  "file": "TurkicParallel_Core.xlsx",
+  "where": "release",
+  "bytes": 50583480,
+  "rows": null
+ },
+ {
+  "file": "TurkicParallel_Extended.xlsx",
+  "where": "release",
+  "bytes": 91273646,
+  "rows": null
+ }
+]

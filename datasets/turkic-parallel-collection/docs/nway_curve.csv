@@ -1,0 +1,110 @@
+scope,k_langs,complete_rows,langs
+A (oltin N-way),1,15034,kir
+A (oltin N-way),2,8930,uzn kaz
+A (oltin N-way),3,8736,azj kaz kir
+A (oltin N-way),4,8704,azj uzn kaz kir
+A (oltin N-way),5,8533,tur azj uzn kaz kir
+A (oltin N-way),6,4402,tur azj uzn kaz kir bak
+A (oltin N-way),7,4035,azj tuk uzn uig kaz kir tat
+A (oltin N-way),8,4034,tur azj tuk uzn uig kaz kir tat
+A (oltin N-way),9,4004,tur azj tuk uzn uig kaz kir tat bak
+A (oltin N-way),10,2009,tur azj azb tuk uzn uig kaz kir tat bak
+A (oltin N-way),11,2009,tur azj azb tuk uzn uig kaz kir tat bak crh
+A (oltin N-way),12,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh
+A (oltin N-way),13,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah
+A (oltin N-way),14,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv
+A (oltin N-way),15,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh
+A (oltin N-way),16,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt
+A (oltin N-way),17,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt cjs
+A (oltin N-way),18,19,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt cjs chv
+A+B (inson tarjimasi),1,138011,uzn
+A+B (inson tarjimasi),2,92133,uzn kaa
+A+B (inson tarjimasi),3,8843,uzn kaz kir
+A+B (inson tarjimasi),4,8790,azj uzn kaz kir
+A+B (inson tarjimasi),5,8606,tur azj uzn kaz kir
+A+B (inson tarjimasi),6,4450,tur azj uzn kaz kir bak
+A+B (inson tarjimasi),7,4096,tur azj tuk uzn kaz kir tat
+A+B (inson tarjimasi),8,4082,tur azj tuk uzn uig kaz kir tat
+A+B (inson tarjimasi),9,4042,tur azj tuk uzn uig kaz kir tat bak
+A+B (inson tarjimasi),10,2017,tur azj tuk uzn uig kaz kir tat bak crh
+A+B (inson tarjimasi),11,2009,tur azj azb tuk uzn uig kaz kir tat bak crh
+A+B (inson tarjimasi),12,36,tur azj tuk gag uzn uig kaz kir kaa tat sah tyv
+A+B (inson tarjimasi),13,35,tur azj tuk gag uzn uig kaz kir kaa tat crh sah tyv
+A+B (inson tarjimasi),14,35,tur azj tuk gag uzn uig kaz kir kaa tat crh sah tyv kjh
+A+B (inson tarjimasi),15,35,tur azj tuk gag uzn uig kaz kir kaa tat crh sah tyv kjh alt
+A+B (inson tarjimasi),16,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt
+A+B (inson tarjimasi),17,30,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt cjs
+A+B (inson tarjimasi),18,19,tur azj tuk gag slr uzn uig kaz kir kaa tat crh sah tyv kjh alt cjs chv
+A+B (inson tarjimasi),19,5,tur azj tuk gag uzn uig kaz kir kaa tat bak crh nog kum sah tyv kjh alt chv
+A+B (inson tarjimasi),20,5,tur azj tuk gag uzn uig kaz kir kaa tat bak crh nog kum krc sah tyv kjh alt chv
+A+B (inson tarjimasi),21,2,tur azj tuk gag ota uzn uig kaz kir kaa tat bak crh nog kum krc sah tyv kjh alt chv
+A+B (inson tarjimasi),22,1,tur azj tuk gag ota uzn uig chg kaz kir kaa tat bak crh nog kum krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),1,161867,uzn
+A+B+C (+lokalizatsiya),2,94869,uzn kaa
+A+B+C (+lokalizatsiya),3,21767,tur uzn kaz
+A+B+C (+lokalizatsiya),4,12645,tur azj uzn kaz
+A+B+C (+lokalizatsiya),5,10725,tur azj uzn kaz kir
+A+B+C (+lokalizatsiya),6,6825,tur azj tuk kaz tat bak
+A+B+C (+lokalizatsiya),7,5949,tur azj tuk uig kaz tat bak
+A+B+C (+lokalizatsiya),8,5183,tur azj tuk uzn uig kaz tat bak
+A+B+C (+lokalizatsiya),9,4889,tur azj tuk uzn uig kaz kir tat bak
+A+B+C (+lokalizatsiya),10,2781,tur azj azb tuk uzn uig kaz kir tat bak
+A+B+C (+lokalizatsiya),11,2636,tur azj azb tuk uzn uig kaz kir tat bak crh
+A+B+C (+lokalizatsiya),12,1358,tur azj azb tuk uig kaz tat bak krc sah tyv chv
+A+B+C (+lokalizatsiya),13,1327,tur azj azb tuk uig kaz tat bak krc tyv kjh alt chv
+A+B+C (+lokalizatsiya),14,1300,tur azj azb tuk uig kaz tat bak krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),15,948,tur azj azb tuk uig kaz kaa tat bak krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),16,696,tur azj azb tuk uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),17,559,tur azj azb tuk uzn uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),18,463,tur azj azb tuk uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),19,224,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),20,193,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt chv
+A+B+C (+lokalizatsiya),21,136,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt dlg chv
+A+B+C (+lokalizatsiya),22,102,tur azj azb tuk uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
+A+B+C (+lokalizatsiya),23,55,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
+A+B+C+E (+shovqinli),1,261286,uzn
+A+B+C+E (+shovqinli),2,111139,uzn kaa
+A+B+C+E (+shovqinli),3,21984,tur uzn kaz
+A+B+C+E (+shovqinli),4,12740,tur azj uzn kaz
+A+B+C+E (+shovqinli),5,10772,tur azj uzn kaz kir
+A+B+C+E (+shovqinli),6,6834,tur azj tuk kaz tat bak
+A+B+C+E (+shovqinli),7,5954,tur azj tuk uig kaz tat bak
+A+B+C+E (+shovqinli),8,5188,tur azj tuk uzn uig kaz tat bak
+A+B+C+E (+shovqinli),9,4894,tur azj tuk uzn uig kaz kir tat bak
+A+B+C+E (+shovqinli),10,2786,tur azj azb tuk uzn uig kaz kir tat bak
+A+B+C+E (+shovqinli),11,2640,tur azj azb tuk uzn uig kaz kir tat bak crh
+A+B+C+E (+shovqinli),12,1359,tur azj azb tuk uig kaz tat bak krc sah tyv chv
+A+B+C+E (+shovqinli),13,1327,tur azj azb tuk uig kaz tat bak krc tyv kjh alt chv
+A+B+C+E (+shovqinli),14,1300,tur azj azb tuk uig kaz tat bak krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),15,948,tur azj azb tuk uig kaz kaa tat bak krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),16,696,tur azj azb tuk uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),17,559,tur azj azb tuk uzn uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),18,463,tur azj azb tuk uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),19,224,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+A+B+C+E (+shovqinli),20,193,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt chv
+A+B+C+E (+shovqinli),21,136,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt dlg chv
+A+B+C+E (+shovqinli),22,102,tur azj azb tuk uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
+A+B+C+E (+shovqinli),23,55,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
+hammasi (+mined),1,2341706,tat
+hammasi (+mined),2,1614272,tur azj
+hammasi (+mined),3,21984,tur uzn kaz
+hammasi (+mined),4,12740,tur azj uzn kaz
+hammasi (+mined),5,10772,tur azj uzn kaz kir
+hammasi (+mined),6,6834,tur azj tuk kaz tat bak
+hammasi (+mined),7,5954,tur azj tuk uig kaz tat bak
+hammasi (+mined),8,5188,tur azj tuk uzn uig kaz tat bak
+hammasi (+mined),9,4894,tur azj tuk uzn uig kaz kir tat bak
+hammasi (+mined),10,2786,tur azj azb tuk uzn uig kaz kir tat bak
+hammasi (+mined),11,2640,tur azj azb tuk uzn uig kaz kir tat bak crh
+hammasi (+mined),12,1359,tur azj azb tuk uig kaz tat bak krc sah tyv chv
+hammasi (+mined),13,1327,tur azj azb tuk uig kaz tat bak krc tyv kjh alt chv
+hammasi (+mined),14,1300,tur azj azb tuk uig kaz tat bak krc sah tyv kjh alt chv
+hammasi (+mined),15,948,tur azj azb tuk uig kaz kaa tat bak krc sah tyv kjh alt chv
+hammasi (+mined),16,696,tur azj azb tuk uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+hammasi (+mined),17,559,tur azj azb tuk uzn uig kaz kaa tat bak crh krc sah tyv kjh alt chv
+hammasi (+mined),18,463,tur azj azb tuk uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+hammasi (+mined),19,224,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh krc sah tyv kjh alt chv
+hammasi (+mined),20,193,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt chv
+hammasi (+mined),21,136,tur azj azb tuk uzn uig kaz kir kaa tat bak crh kum krc sty sah tyv kjh alt dlg chv
+hammasi (+mined),22,102,tur azj azb tuk uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
+hammasi (+mined),23,55,tur azj azb tuk gag uzn uig kaz kir kaa tat bak crh nog kum krc sty sah tyv kjh alt dlg chv
