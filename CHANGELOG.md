@@ -1,0 +1,17 @@
+# Changelog
+
+All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
+
+## 2026-12-13
+- Documentation for maintainers: [`docs/HANDBOOK.md`](docs/HANDBOOK.md), [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md), [`docs/DECISIONS.md`](docs/DECISIONS.md).
+- The teacher can be rebuilt from the repository alone: `translator/setup_workdir.py`, `translator/data/gold/`, `translator/data/an/`. Checked: `teacher.py` in a rebuilt working directory gives T3 = 31.5 with 542 transfer entries, the same as the original run.
+- Command-line translator `translator/student/translate.py`.
+
+## 2026-12-12
+- **Translator stage started.** Roadmap with five measures (T1–T5) and baselines: transliteration 23.4, dictionary v0.1 lookup 29.58.
+- Grammar v0.2 draft: 38 function-word concepts and 29 suffixes chosen by vote.
+- Teacher v0 (T3 = 31.29) and teacher v1 (T3 = 31.50): more tag mappings, neural stem fallback, strict lexical transfer.
+- Teacher word table for 1,620,624 word forms (`translator/data/words/`).
+- Student v0: character-level Transformer, training script, first run on Kaggle (two T4 GPUs, three hours).
+- **MST Standard v0.1 and Dictionary v0.1** with the versioned site: 63,529 lexicon entries, lookup for 7,771,615 word forms in 41 language–script columns.
+- **Turkic Parallel Collection v1.0.0**: 13,483,599 rows, 30 languages, 41 columns; tiers A, B, C, E in the repository.
