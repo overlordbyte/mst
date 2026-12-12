@@ -3,6 +3,7 @@
 All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
 
 ## 2026-12-13
+- **Tiers D and F of the dataset are in the repository**, on the `data` branch (`tpc-v1.0.0/`): 36 Parquet parts, 12,946,590 rows, with a manifest of checksums; also the two Excel workbooks.
 - Documentation for maintainers: [`docs/HANDBOOK.md`](docs/HANDBOOK.md), [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md), [`docs/DECISIONS.md`](docs/DECISIONS.md).
 - The teacher can be rebuilt from the repository alone: `translator/setup_workdir.py`, `translator/data/gold/`, `translator/data/an/`. Checked: `teacher.py` in a rebuilt working directory gives T3 = 31.5 with 542 transfer entries, the same as the original run.
 - Command-line translator `translator/student/translate.py`.

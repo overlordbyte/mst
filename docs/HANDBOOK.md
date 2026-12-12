@@ -11,7 +11,7 @@ Modern Standard Turkic (MST) is a written standard meant to be readable by speak
 
 | Product | Version | Where | State |
 |---|---|---|---|
-| Turkic Parallel Collection (dataset) | v1.0.0 | [`datasets/turkic-parallel-collection/`](../datasets/turkic-parallel-collection/) | tiers A, B, C, E in the repository; tiers D, F wait for the release `tpc-v1.0.0` |
+| Turkic Parallel Collection (dataset) | v1.0.0 | [`datasets/turkic-parallel-collection/`](../datasets/turkic-parallel-collection/) | tiers A, B, C, E on `main`; tiers D, F on the [`data` branch](https://github.com/overlordbyte/mst/tree/data/tpc-v1.0.0) |
 | MST Standard (alphabet, sound laws, spelling rules) | v0.1 | [`standard/v0.1/`](../standard/v0.1/) | published |
 | MST Dictionary (lexicon + lookup for 7,771,615 word forms) | v0.1 | [`dictionary/v0.1/`](../dictionary/v0.1/) and the site | published |
 | Grammar (function words, suffixes) | v0.2 draft | [`translator/grammar_v0.2_draft.json`](../translator/grammar_v0.2_draft.json), [`translator/README.md`](../translator/README.md) | draft, not a published standard yet |
@@ -37,7 +37,7 @@ README.md, ROADMAP.md, CHANGELOG.md     project entry points
 index.html, assets/, .nojekyll          the site (static; no build step)
 docs/                                   this documentation
 datasets/turkic-parallel-collection/    the dataset v1.0.0
-  data/sentences/*.parquet                tiers A, B, C, E (537,009 rows)
+  data/sentences/*.parquet                tiers A, B, C, E (537,009 rows); tiers D and F are on the `data` branch
   data/words/                             word-level tables
   docs/                                   methodology, alphabet, sources, statistics
   scripts/                                the full build pipeline (see its README)
@@ -64,14 +64,16 @@ Code comments are mostly in Uzbek; documentation is in English.
 
 | What | Size | Where it is | How to get it back |
 |---|---:|---|---|
-| Dataset tier D (6,044,772 mined pairs) and tier F (6,901,818 bilingual rows) | 7 files | prepared as release assets `TPC_v1.0.0_*`; the release `tpc-v1.0.0` **has not been created yet** | the owner creates the release and uploads the files; or rebuild with `datasets/.../scripts` |
+| Dataset tier D (6,044,772 mined pairs), tier F (6,901,818 bilingual rows), the two Excel workbooks | 1.4 GB | **in the repository, on the `data` branch** (`tpc-v1.0.0/`), not on `main` | `git clone --depth 1 --single-branch --branch data https://github.com/overlordbyte/mst.git` |
 | Raw downloads of all sources | 12 GB | build machine only | `dl_small.py`, `dl_opus.py`, `dl_big.sh` download them again |
 | Full private build, including sources that may not be redistributed | 3.2 GB | build machine only | rerun the dataset pipeline without the public filter |
 | Word lists per language (`mst_out/vocab`, `vocab_cta`) | 174 MB | build machine only | `dictionary/scripts/vocab.py`, `apply_translit.py` |
 | Kaggle notebook `mst-student-v0` | | private in the owner's Kaggle account | section 6.4 gives its complete content |
 | Trained student weights | about 50 MB | Kaggle output of the notebook version | section 6.5 |
 
-The build machine was a temporary cloud workspace. Treat everything in this table as lost unless it is in the release or can be rebuilt. **Creating the release `tpc-v1.0.0` is the single most important open safety step.**
+The build machine was a temporary cloud workspace. Treat everything in this table that is marked "build machine only" as lost; all of it can be rebuilt with the scripts.
+
+**Why a separate branch.** GitHub Pages publishes the whole `main` branch as the site and allows 1 GB; `main` is about 385 MB. Large data therefore goes to the `data` branch, in files of at most 45 MB (GitHub refuses files over 100 MB). Never merge `data` into `main`.
 
 ## 5. How MST forms are made
 

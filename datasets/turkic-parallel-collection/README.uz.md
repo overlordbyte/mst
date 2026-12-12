@@ -44,7 +44,7 @@ Inson tarjimasidan iborat, barcha tillarda to'liq katta N-way turkiy korpus mavj
 
 ## Fayllar
 
-Kichik fayllar shu papkada (`data/`), kattalari [`tpc-v1.0.0`](https://github.com/overlordbyte/mst/releases/tag/tpc-v1.0.0) reliziga biriktirilgan. To'liq ro'yxat va foydalanish misollari: [`README.md`](README.md).
+Kichik fayllar shu papkada (`data/`), kattalari (D va F qatlamlari, Excel fayllari) shu reponing [`data` tarmog'ida](https://github.com/overlordbyte/mst/tree/data/tpc-v1.0.0) turadi. To'liq ro'yxat va foydalanish misollari: [`README.md`](README.md).
 
 ## Litsenziya
 

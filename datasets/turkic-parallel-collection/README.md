@@ -13,9 +13,9 @@ Every row holds the same sentence, phrase or word in as many Turkic languages as
 | **A** | Gold N-way | 17,373 | Human translation, natively aligned by id: FLORES-200, NTREX-128, X-WMT, Belebele, UDHR, SMOL, OLDI Seed, SUMI prompts. Mostly evaluation benchmarks. | repo |
 | **B** | Human, multi-way | 228,505 | Human translation with at least two Turkic languages: Tatoeba links, MASSIVE, Dilmash (Karakalpak–Uzbek), Lutfiy (Uzbek Latin–Arabic script), and Bashkir, Chuvash, Khakas, Tuvan and Karakalpak bitexts joined on identical Russian or English sentences. | repo |
 | **C** | Software localization | 84,951 | Interface strings from GNOME, KDE, Ubuntu, translatewiki and tldr-pages: short, volunteer-translated, up to 20+ languages per row. | repo |
-| **D** | Mined pairs | 6,044,772 | Turkic–Turkic sentence pairs mined automatically from the web and Wikipedia (NLLB, WikiMatrix). Not translations of each other; filter on `score`. | release |
+| **D** | Mined pairs | 6,044,772 | Turkic–Turkic sentence pairs mined automatically from the web and Wikipedia (NLLB, WikiMatrix). Not translations of each other; filter on `score`. | `data` branch |
 | **E** | Noisy alignment | 206,180 | Wikipedia Content Translation (OPUS wikimedia): human edits over machine drafts, sentence alignment is loose. | repo |
-| **F** | Bilingual | 6,901,818 | One Turkic language plus English or Russian. Most of the volume for Bashkir, Chuvash, Khakas, Tuvan and Karakalpak is here. | release |
+| **F** | Bilingual | 6,901,818 | One Turkic language plus English or Russian. Most of the volume for Bashkir, Chuvash, Khakas, Tuvan and Karakalpak is here. | `data` branch |
 
 - Rows with at least two Turkic languages: **6,581,781**; of these, human-translated (tiers A–C): **330,829**.
 - Word tables: **2,313** Proto-Turkic cognate sets, **26,125** concepts, **389,228** Wikipedia titles, **660** expert-coded cognate classes in transcription.
@@ -70,19 +70,20 @@ Files in this folder:
 | `data/words/concepts.parquet` | 26,125 | 2.0 MB |
 | `data/words/wiki_titles.parquet` | 389,228 | 23.2 MB |
 
-Larger files are attached to the release [`tpc-v1.0.0`](https://github.com/overlordbyte/mst/releases/tag/tpc-v1.0.0):
+Larger files are on the [`data` branch](https://github.com/overlordbyte/mst/tree/data/tpc-v1.0.0) of this repository (the `main` branch is also the project site and must stay small):
 
-| File | Rows | Size |
+| Files | Rows | Size |
 |---|---:|---:|
-| [`TPC_v1.0.0_sentences_D_mined_part1of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_D_mined_part1of2.parquet) | 3,010,560 | 258.4 MB |
-| [`TPC_v1.0.0_sentences_D_mined_part2of2.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_D_mined_part2of2.parquet) | 3,034,212 | 261.3 MB |
-| [`TPC_v1.0.0_sentences_F_bitext_pivot_part1of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part1of3.parquet) | 2,809,856 | 296.7 MB |
-| [`TPC_v1.0.0_sentences_F_bitext_pivot_part2of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part2of3.parquet) | 2,306,048 | 307.8 MB |
-| [`TPC_v1.0.0_sentences_F_bitext_pivot_part3of3.parquet`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_sentences_F_bitext_pivot_part3of3.parquet) | 1,785,914 | 305.9 MB |
-| [`TPC_v1.0.0_TurkicParallel_Core.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_TurkicParallel_Core.xlsx) | — | 48.2 MB |
-| [`TPC_v1.0.0_TurkicParallel_Extended.xlsx`](https://github.com/overlordbyte/mst/releases/download/tpc-v1.0.0/TPC_v1.0.0_TurkicParallel_Extended.xlsx) | — | 87.0 MB |
+| `tpc-v1.0.0/sentences/D_mined.part-01-of-12.parquet` … `part-12-of-12` | 6,044,772 | 466 MB |
+| `tpc-v1.0.0/sentences/F_bitext_pivot.part-01-of-24.parquet` … `part-24-of-24` | 6,901,818 | 792 MB |
+| `tpc-v1.0.0/excel/TurkicParallel_Core.xlsx` | — | 50.6 MB |
+| `tpc-v1.0.0/excel/TurkicParallel_Extended.xlsx` | — | 91.3 MB |
 
-Files named `_partXofY` are slices of one table and can be read together.
+```bash
+git clone --depth 1 --single-branch --branch data https://github.com/overlordbyte/mst.git mst-data
+```
+
+The parts of a tier are slices of one table, each a complete Parquet file, and can be read together (`read_parquet('…/D_mined.part-*.parquet')`). `manifest.json` on that branch lists rows, bytes and SHA-256 of every part.
 
 ```python
 import pandas as pd
