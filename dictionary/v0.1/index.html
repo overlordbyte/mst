@@ -133,7 +133,7 @@ fetch('lookup/index.json').then(r => r.json()).then(I => {
   st.idx = I; for (const l of I.langs) st.by[l.col] = l;
   $('#lang').innerHTML = I.langs.map(l => `<option value="${l.col}">${esc(l.name)} · ${nf.format(l.rows)} forms</option>`).join('');
   if (st.by.kaz_Cyrl) $('#lang').value = 'kaz_Cyrl';
-  const p = new URLSearchParams(location.search); if (p.get('lang') && st.by[p.get('lang')]) $('#lang').value = p.get('lang'); if (p.get('w')) { $('#word').value = p.get('w'); lookup(); }
+  const p = new URLSearchParams(location.search); if (p.get('lang') && st.by[p.get('lang')]) $('#lang').value = p.get('lang'); if (p.get('w')) $('#word').value = p.get('w'); if ($('#word').value.trim()) lookup();
 }).catch(() => { $('#res').innerHTML = '<span class="muted">The lookup index could not be loaded.</span>'; });
 fetch('data/lex.json').then(r => r.json()).then(L => {
   st.lex = L; for (const r of L.rows) if (!st.byMst.has(r[0])) st.byMst.set(r[0], r);
