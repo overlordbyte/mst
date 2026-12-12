@@ -75,3 +75,11 @@ Keyingi qadamlar: (1) Kaggle natijasini tekshirish: o'qituvchi bilan moslik (chr
 - Hujjatlar: docs/HANDBOOK.md, KNOWN_ISSUES.md, DECISIONS.md, CHANGELOG.md. translator/setup_workdir.py bilan o'qituvchi repodan qayta tiklanadi (T3 31.5 tasdiqlandi).
 
 Keyingi ish tartibi (KNOWN_ISSUES): B3 (-ta va boshqa qo'shimchalar), B12 (turkcha -iyor), B4 (teglar), B7 (o'qitishda apostrof shovqini), keyin B1 (ko'p tilli qatorlar uchun yagona MST gap) va B11 (D/F so'z jadvali) bilan student v1.
+
+## 2026-12-13 · tarjimon auditi
+
+- Sahifa: qorong'i rejimda ranglar o'qib bo'lmas edi (qattiq yozilgan ranglar) -> sayt o'zgaruvchilari; Copy/Clear, hisoblagich, yozish paytida tarjima, misollarda til nomi. Foydalanuvchining Chrome'ida (qorong'i rejim) tekshirildi.
+- Kirish ishlovi (sahifa va model.py translate_text bir xil): havola/email/emoji saqlanadi, arabcha tinish belgilari, bosh harf, gap bo'lish (nuqta havola ichida gapni tugatmaydi), uzun gap vergulda kesiladi.
+- 82 ta holat: translator/eval/audit_2026-12-13.json, qayta ishga tushirish: translator/eval/audit.py. Hisobot: docs/audits/.
+- Yangi kamchiliklar KNOWN_ISSUES ga yozildi: B13 (olmoshlar), B14 (ikki yozuv), B18 (MST barqaror emas), B19 (oddiy so'z xatolari), B20 (kichik tillar), B21 (qirg'izcha 3-shaxs), B22 (turkiy bo'lmagan matn); B2, B5, B9, B12 ga dalillar qo'shildi.
+- Foydalanuvchi "paypoq" misolini olib tashlashni so'radi: sahifa va hujjatlarda "Kitob — bilim bulogʻi." ga almashtirildi.
