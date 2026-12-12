@@ -83,3 +83,11 @@ Keyingi ish tartibi (KNOWN_ISSUES): B3 (-ta va boshqa qo'shimchalar), B12 (turkc
 - 82 ta holat: translator/eval/audit_2026-12-13.json, qayta ishga tushirish: translator/eval/audit.py. Hisobot: docs/audits/.
 - Yangi kamchiliklar KNOWN_ISSUES ga yozildi: B13 (olmoshlar), B14 (ikki yozuv), B18 (MST barqaror emas), B19 (oddiy so'z xatolari), B20 (kichik tillar), B21 (qirg'izcha 3-shaxs), B22 (turkiy bo'lmagan matn); B2, B5, B9, B12 ga dalillar qo'shildi.
 - Foydalanuvchi "paypoq" misolini olib tashlashni so'radi: sahifa va hujjatlarda "Kitob — bilim bulogʻi." ga almashtirildi.
+
+## 2026-12-13 · teacher v2, student v1 ishga tushdi
+
+- teacher v2: T3 31.65 (v1 31.50). Olmosh paradigmasi (FW ga 30 qator, 11 til, ovoz + tekislash), xaritalanmagan tegda keyingi tahlil, turkcha shaxs klitikasi, -ta sanoq qo'shimchasi, ravishdosh ustunligi, o'zbek kirill -> lotin jadvali, oxirgi b -> p (uzn/uig). So'z jadvali: fallback 23.8%.
+- Sinab rad etilgan: so'zning o'zi lemma bo'lgan o'qilishga +1.5 (T3 31.61).
+- Ochiq qolganlar: yasa -> yasqa, оқиды -> oqruydı, кітапхана -> kitüpxana (o'zak neyron taxmini), Annem.
+- train.py: --init (oldingi modeldan davom), 6% MST -> MST nusxa.
+- Kaggle: mst-student-v0 daftari, Version 2 (scriptVersionId=381950642), --init v0 --hours 2.0 --peak_lr 3e-4, commit 83ff8b9. Tugagach: natija -> translator/student/v1/, export_onnx --int8, audit.py --model v1, sahifada standart versiyani v1 ga o'tkazish (index.html: Q.get('v') || 'v0').
