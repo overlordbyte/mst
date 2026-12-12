@@ -25,8 +25,8 @@ No text exists in MST, so a neural model has nothing to learn from. The plan the
 | | Milestone | Deliverable | Done when | Status |
 |---|---|---|---|---|
 | M0 | Dictionary v0.1 | lexicon, lookup for 7.77 million word forms, standard v0.1, site | published | **done** |
-| M1 | Grammar v0.2 | function words (pronouns, postpositions, conjunctions, numerals), noun and verb morphology, each form chosen by the double-majority vote; a table from Apertium morphological tags to MST suffixes | `standard/v0.2/` published; every tag that covers ≥ 0.1% of running words has an MST form | next |
-| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | planned |
+| M1 | Grammar v0.2 | function words (pronouns, postpositions, conjunctions, numerals), noun and verb morphology, each form chosen by the double-majority vote; a table from Apertium morphological tags to MST suffixes | `standard/v0.2/` published; every tag that covers ≥ 0.1% of running words has an MST form | **draft** in [`translator/`](translator/README.md) |
+| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | **v0**: T3 = 31.29 |
 | M3 | Synthetic corpus v1 | every sentence of the Turkic Parallel Collection paired with its MST version; multi-way rows share one MST sentence chosen by vote | ≥ 10 million pairs; sample of 500 pairs read | planned |
 | M4 | Student v1 | byte-level sequence model trained on Kaggle GPUs; weights under an open licence | T1, T2, T3, T5 measured on held-out FLORES devtest; better than the teacher on unknown words | planned |
 | M5 | Translator v1.0 | reviewed with native speakers (T4); translator page on the site running in the browser | all five targets met for the ten largest languages | planned |
