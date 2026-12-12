@@ -27,6 +27,10 @@ t = ds.dataset('mst-data/tpc-v1.0.0/sentences', format='parquet')     # both tie
 
 To use them with the project scripts, copy or link the part files into `datasets/turkic-parallel-collection/data/sentences/` of a checkout of `main`. The scripts choose tiers by the first letter of the file name.
 
+## Excel workbooks
+
+`excel/TurkicParallel_Core.xlsx` (50.6 MB) and `excel/TurkicParallel_Extended.xlsx` (91.3 MB) hold the human-translated tiers and the word tables as spreadsheets, for people who do not use Parquet. They are derived from the same build.
+
 ## Licence
 
 Every row keeps the licence of its source, named in the column `source`; the list is in [`LICENSES.md`](https://github.com/overlordbyte/mst/blob/main/datasets/turkic-parallel-collection/LICENSES.md) on `main`. Only sources that allow redistribution are included.
