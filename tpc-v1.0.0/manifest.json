@@ -1,0 +1,254 @@
+[
+ {
+  "file": "D_mined.part-01-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38626353,
+  "sha256": "e6683242b8ef1b8cfcc0a5cca1f0edb50a1a11b13548b823d022f40861d3c8af"
+ },
+ {
+  "file": "D_mined.part-02-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38687063,
+  "sha256": "694d23b22532baefdef66751b02e4aba400bc568ecbf64219fdfcea4295d010c"
+ },
+ {
+  "file": "D_mined.part-03-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38605253,
+  "sha256": "d78ef615a7d7f482715b0e7839c938959b933a8bb54ee44da10f7455f3a5fda3"
+ },
+ {
+  "file": "D_mined.part-04-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38650738,
+  "sha256": "593e597c995802407205b2be879ba79c2feb018914f8393055c17faa361ce70d"
+ },
+ {
+  "file": "D_mined.part-05-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38671617,
+  "sha256": "d0c4c3ce6fcd2d0a1705f9270787b2eaa3e6364fbd5c894d14d07231516497e4"
+ },
+ {
+  "file": "D_mined.part-06-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38652993,
+  "sha256": "db894e7decbed2ddd379aba3f0638dce90a011d5848319f19bcf66acf88cbaab"
+ },
+ {
+  "file": "D_mined.part-07-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38659271,
+  "sha256": "4a49340528e4743121f66f8ab5ad504c378f5128d27fb3df72d2057ca165f3e0"
+ },
+ {
+  "file": "D_mined.part-08-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38716589,
+  "sha256": "6e08e237537907ce3a1f15604005a511cea668b32294b9168c3e3c93cfcf9ee6"
+ },
+ {
+  "file": "D_mined.part-09-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38713833,
+  "sha256": "66fa86bccd90ab28e4ae4c55dd5095e8d55c91cf74807b2125abca861b5c6a45"
+ },
+ {
+  "file": "D_mined.part-10-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38719156,
+  "sha256": "3673c04ff2f4096292cab1b51fc87426a9110a8c0fb46a0ca7ef615f43b8b8b7"
+ },
+ {
+  "file": "D_mined.part-11-of-12.parquet",
+  "tier": "D",
+  "rows": 501760,
+  "bytes": 38643803,
+  "sha256": "85f26db2b9e8e720f4be0071d157d78182f7f84caa13588e0f312afa00c72e56"
+ },
+ {
+  "file": "D_mined.part-12-of-12.parquet",
+  "tier": "D",
+  "rows": 525412,
+  "bytes": 40761991,
+  "sha256": "bf800d659f873e50156f7e7e9fc36ae6cb4324b170a1327e84c3a83acaae0e66"
+ },
+ {
+  "file": "F_bitext_pivot.part-01-of-24.parquet",
+  "tier": "F",
+  "rows": 401408,
+  "bytes": 37899262,
+  "sha256": "3aca7bfcf5ccfb21b6808474ef19b5e7b85b8b287d2b208e9ee69a90aefdb30b"
+ },
+ {
+  "file": "F_bitext_pivot.part-02-of-24.parquet",
+  "tier": "F",
+  "rows": 301056,
+  "bytes": 33435054,
+  "sha256": "299be3ca5c2753f25a5100251f965ea51b5c20d36c6bf05c472e72fad2038e9e"
+ },
+ {
+  "file": "F_bitext_pivot.part-03-of-24.parquet",
+  "tier": "F",
+  "rows": 301056,
+  "bytes": 33375380,
+  "sha256": "e68eec2d0ffa1a88d871ad3d9643286a70d301920caa106026eeefb22b020b68"
+ },
+ {
+  "file": "F_bitext_pivot.part-04-of-24.parquet",
+  "tier": "F",
+  "rows": 301056,
+  "bytes": 33436965,
+  "sha256": "0a2cc0bd274774e846dac8fff13667dbc95294a437ee2b9e668f8d5b62e0bec7"
+ },
+ {
+  "file": "F_bitext_pivot.part-05-of-24.parquet",
+  "tier": "F",
+  "rows": 301056,
+  "bytes": 36351327,
+  "sha256": "4bc335bd129b77610df32f05038434b1bd69facbe3abb8b4b84248cea23b439a"
+ },
+ {
+  "file": "F_bitext_pivot.part-06-of-24.parquet",
+  "tier": "F",
+  "rows": 401408,
+  "bytes": 35938649,
+  "sha256": "b418ea58b41cb75278dccd2915b53ab57cb489dc64713537e41010b2ed292928"
+ },
+ {
+  "file": "F_bitext_pivot.part-07-of-24.parquet",
+  "tier": "F",
+  "rows": 501760,
+  "bytes": 42108025,
+  "sha256": "90ede9f1ebaa8523f1c4690b88cd9a88324179b074c208a007bc5f3f7a893967"
+ },
+ {
+  "file": "F_bitext_pivot.part-08-of-24.parquet",
+  "tier": "F",
+  "rows": 802816,
+  "bytes": 42443379,
+  "sha256": "845a7195333074ae1f066116b01674ec10168690096548468966f7409aeccbc7"
+ },
+ {
+  "file": "F_bitext_pivot.part-09-of-24.parquet",
+  "tier": "F",
+  "rows": 401408,
+  "bytes": 36442798,
+  "sha256": "1ff79351adc60d11eb3af8afdd8efd74c406c37be11dbd57b32e859774ba267b"
+ },
+ {
+  "file": "F_bitext_pivot.part-10-of-24.parquet",
+  "tier": "F",
+  "rows": 301056,
+  "bytes": 38941167,
+  "sha256": "230c8b3e68377586ee15a378bad08e03da6b99e64567897a57a9557e6a66b952"
+ },
+ {
+  "file": "F_bitext_pivot.part-11-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29295407,
+  "sha256": "6049eba771e8efa7a7f70ba9b4877e5d8927807aec6e3ea33e4ab2fb09cecf3a"
+ },
+ {
+  "file": "F_bitext_pivot.part-12-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29215219,
+  "sha256": "fa990d661978903b14a440717155c74ea4e9f71287e157262680701b4a50a8f8"
+ },
+ {
+  "file": "F_bitext_pivot.part-13-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29288829,
+  "sha256": "7d94e27da8ff930014b7df72c28dbae883b54fe34a19603b55f8fb7f542969a9"
+ },
+ {
+  "file": "F_bitext_pivot.part-14-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29274113,
+  "sha256": "998df348f2774ecad21fa80ab437ac6ec4fb337d47c072f2879b7839382f84a8"
+ },
+ {
+  "file": "F_bitext_pivot.part-15-of-24.parquet",
+  "tier": "F",
+  "rows": 198656,
+  "bytes": 29065565,
+  "sha256": "cedc2f04ad229c63d94002f97181397a30f5c244ccb9ddc694df18110deca48c"
+ },
+ {
+  "file": "F_bitext_pivot.part-16-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29332370,
+  "sha256": "6cb6212ff0f51998d49657b51ea572f117255c05596235ba82ed9719f6b41a23"
+ },
+ {
+  "file": "F_bitext_pivot.part-17-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29287649,
+  "sha256": "0d4d9ba6acefeed18510675921c1fd1bed7c64f24c6c16742d821560813e79bd"
+ },
+ {
+  "file": "F_bitext_pivot.part-18-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29289023,
+  "sha256": "7456600c5f52fe95c3cf085bf3cd1f65aca40a3d388502530920a17cc77b805a"
+ },
+ {
+  "file": "F_bitext_pivot.part-19-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29264434,
+  "sha256": "46287cd56e175f6d0ff82785659ac3db031e32e357e291416593a6112d026df1"
+ },
+ {
+  "file": "F_bitext_pivot.part-20-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29312930,
+  "sha256": "e92350d0eb8d89a0e236a0127ef62eec7c3ec11c5aec6038e257628a6ecb47ad"
+ },
+ {
+  "file": "F_bitext_pivot.part-21-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29346820,
+  "sha256": "5daa89133bb238cc76b8e5269bff3674999b6febc8440f3ca42c6131ab2f3ded"
+ },
+ {
+  "file": "F_bitext_pivot.part-22-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29302654,
+  "sha256": "5871ffe54840b1e73fafbc541e64be9bc5957eecd5de8f3400b3c92adf7aef85"
+ },
+ {
+  "file": "F_bitext_pivot.part-23-of-24.parquet",
+  "tier": "F",
+  "rows": 200704,
+  "bytes": 29333237,
+  "sha256": "106c3ecf9b21bbe398989e5fc9d6ee9f371e50969f0b4f4d476ecd26484efbc4"
+ },
+ {
+  "file": "F_bitext_pivot.part-24-of-24.parquet",
+  "tier": "F",
+  "rows": 280634,
+  "bytes": 41083291,
+  "sha256": "200c5efe1c2e253289ec651c18bdb7724e968aca255b0105e2ea06fc82be3188"
+ }
+]
