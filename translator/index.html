@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MST Translator — Modern Standard Turkic</title>
+<meta name="description" content="Translate text from any Turkic language, in any script, into Modern Standard Turkic. The model runs in your browser.">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+textarea{width:100%;min-height:9rem;font:inherit;padding:.7rem .8rem;border:1px solid #c9c9c9;border-radius:8px;box-sizing:border-box;resize:vertical;background:#fff;color:inherit}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:760px){.io{grid-template-columns:1fr}}
+.out{min-height:9rem;padding:.7rem .8rem;border:1px solid #c9c9c9;border-radius:8px;background:#f7f7f4;white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;padding:.5rem 1rem;border-radius:8px;border:1px solid #333;background:#222;color:#fff;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.ex{background:#fff;color:#222;border-color:#c9c9c9;padding:.25rem .6rem;margin:.15rem .2rem .15rem 0;font-size:.9rem}
+.lab{font-size:.85rem;color:#666;margin:0 0 .3rem}#status{font-size:.9rem;color:#555;margin:.6rem 0}
+</style>
+</head>
+<body>
+<header class="site"><nav><a class="brand" href="../">Modern Standard Turkic</a><a href="../dictionary/">Dictionary</a><a href="../standard/v0.1/">Standard v0.1</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
+<main>
+<section>
+  <div class="kicker">MST TRANSLATOR · <span id="ver">student v0</span> · experimental</div>
+  <h1>MST Translator</h1>
+  <p>Type or paste text in any Turkic language, in Latin, Cyrillic or Arabic script. You do not have to say which language it is. The model runs in your browser; your text is not sent anywhere.</p>
+  <p class="note">This is the first model. It has learned from a rule-based converter that works word by word, so it respells and regularises words well but does not yet replace a word by the common Turkic word for the same meaning, and it repeats the converter's mistakes. The list of known problems is in <a href="https://github.com/overlordbyte/mst/blob/main/docs/KNOWN_ISSUES.md">KNOWN_ISSUES.md</a>.</p>
+</section>
+<section>
+  <div class="io">
+    <div><p class="lab">Text in a Turkic language</p><textarea id="src" spellcheck="false" placeholder="Mening ikkita paypogʻim bor."></textarea></div>
+    <div><p class="lab">Modern Standard Turkic</p><div class="out" id="out" aria-live="polite"></div></div>
+  </div>
+  <p><button id="go" disabled>Translate</button> <span id="status">Loading…</span></p>
+  <p class="lab">Examples</p><div id="ex"></div>
+</section>
+<section>
+  <h2>How it works</h2>
+  <p>A character-level Transformer (<span id="size">about 25 million parameters</span>) reads the text letter by letter and writes it in MST, using only the 34 letters of the Common Turkic Alphabet. It was trained on text produced by the MST teacher from the Turkic Parallel Collection. The first visit downloads the model once; after that the browser keeps it. Speed depends on your device. Source and training details: <a href="https://github.com/overlordbyte/mst/tree/main/translator">translator/</a>, plan: <a href="https://github.com/overlordbyte/mst/blob/main/ROADMAP.md">ROADMAP.md</a>.</p>
+</section>
+</main>
+<footer>Modern Standard Turkic · <a href="https://github.com/overlordbyte/mst">github.com/overlordbyte/mst</a></footer>
+<script src="../assets/vendor/onnxruntime-web/ort.wasm.min.js"></script>
+<script>
+(async () => {
+  const $ = id => document.getElementById(id), st = $('status'), Q = new URLSearchParams(location.search);
+  const DIR = 'student/' + (Q.get('v') || 'v0') + '/', SUF = Q.get('model') === 'full' ? '' : '.int8';
+  const EX = ['Mening ikkita paypogʻim bor.', 'Bugün hava çok güzel, dışarı çıkalım mı?', 'Мен бүгін кітапханаға бардым.', 'Бүгүн аба ырайы абдан жакшы.', 'Син кайда яшисең?', 'بۈگۈن ھاۋا بەك ياخشى.', 'Salam, necəsən?', 'Men kitap okamagy gowy görýärin.'];
+  for (const e of EX) { const b = document.createElement('button'); b.className = 'ex'; b.textContent = e; b.onclick = () => { $('src').value = e; if (!$('go').disabled) run(); }; $('ex').appendChild(b); }
+  let cfg, itos, stoi, enc, dec, L, H, dh, busy = false;
+  async function fetchBytes(url, label, done, total) {
+    const r = await fetch(url); if (!r.ok) throw new Error(url + ': ' + r.status);
+    const rd = r.body.getReader(), parts = []; let n = 0;
+    for (;;) { const { done: d, value } = await rd.read(); if (d) break; parts.push(value); n += value.length; st.textContent = `Loading the model: ${((done + n) / 1e6).toFixed(1)}${total ? ' of ' + (total / 1e6).toFixed(1) : ''} MB`; }
+    const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+  }
+  try {
+    ort.env.wasm.wasmPaths = new URL('../assets/vendor/onnxruntime-web/', location.href).href; ort.env.wasm.numThreads = 1;
+    cfg = await (await fetch(DIR + 'config.json')).json(); itos = ['', '', '', ''].concat(cfg.chars); stoi = new Map(); itos.forEach((c, i) => { if (i > 3) stoi.set(c, i); });
+    L = cfg.layers; H = cfg.heads; dh = cfg.d / H; const total = cfg.onnx_bytes ? cfg.onnx_bytes[SUF ? 'int8' : 'full'] : 0;
+    const eb = await fetchBytes(DIR + 'encoder' + SUF + '.onnx', 'encoder', 0, total), db = await fetchBytes(DIR + 'decoder' + SUF + '.onnx', 'decoder', eb.length, total);
+    st.textContent = 'Starting the model…'; enc = await ort.InferenceSession.create(eb); dec = await ort.InferenceSession.create(db);
+    if (cfg.version) $('ver').textContent = cfg.version;
+    st.textContent = 'Ready.'; $('go').disabled = false; window.mstReady = true;
+  } catch (e) { st.textContent = 'The model could not be loaded: ' + e.message; return; }
+  async function one(text) {
+    const cs = Array.from(text.replace(/(?<=[oOgG])['’‘`ʼ]/g, 'ʻ')).slice(0, cfg.max_len), ids = BigInt64Array.from(cs.length ? cs.map(c => BigInt(stoi.get(c) ?? 3)) : [3n]);
+    const { ck, cv } = await enc.run({ src: new ort.Tensor('int64', ids, [1, ids.length]) });
+    let sk = new ort.Tensor('float32', new Float32Array(0), [L, 1, H, 0, dh]), sv = new ort.Tensor('float32', new Float32Array(0), [L, 1, H, 0, dh]), tok = 1n, out = '';
+    const lim = Math.min(Math.floor(ids.length * 1.4) + 12, cfg.maxpos - 2);
+    for (let t = 0; t < lim; t++) {
+      const r = await dec.run({ tok: new ort.Tensor('int64', BigInt64Array.from([tok]), [1, 1]), pos: new ort.Tensor('int64', BigInt64Array.from([BigInt(t)]), [1]), ck, cv, sk, sv });
+      const lg = r.logits.data; let b = 0; for (let i = 1; i < lg.length; i++) if (lg[i] > lg[b]) b = i;
+      if (b === 2) break; if (b > 3) out += itos[b]; tok = BigInt(b); sk = r.nk; sv = r.nv;
+    }
+    return out;
+  }
+  function segments(text) {                       // sentences of at most 200 characters, with the white space between them kept
+    const res = [];
+    for (const m of text.matchAll(/(\s*)([^\s](?:[^.!?…۔؟\n]*[.!?…۔؟]*)?)/gu)) {
+      let s = m[2].replace(/\s+$/u, ''), tail = m[2].slice(s.length), lead = m[1];
+      while (Array.from(s).length > 200) { const a = Array.from(s); let cut = a.slice(0, 200).join('').lastIndexOf(' '); if (cut < 40) cut = a.slice(0, 200).join('').length; res.push([lead, s.slice(0, cut)]); lead = ''; s = s.slice(cut); if (s.startsWith(' ')) { lead = ' '; s = s.slice(1); } }
+      if (s) res.push([lead, s]); if (tail) res.push([tail, '']);
+    }
+    return res;
+  }
+  async function run() {
+    if (busy) return; const text = $('src').value; if (!text.trim()) { $('out').textContent = ''; return; }
+    busy = true; $('go').disabled = true; $('out').textContent = ''; const t0 = performance.now(); let n = 0, acc = '';
+    try { for (const [lead, s] of segments(text)) { acc += lead; if (s) { const o = await one(s); acc += o; n += Array.from(o).length; } $('out').textContent = acc; st.textContent = 'Translating…'; await new Promise(r => setTimeout(r)); }
+      st.textContent = `${n} characters in ${((performance.now() - t0) / 1000).toFixed(1)} s`; }
+    catch (e) { st.textContent = 'Error: ' + e.message; }
+    busy = false; $('go').disabled = false; window.mstLast = acc;
+  }
+  $('go').onclick = run; $('src').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) run(); });
+  window.mstTranslate = async t => { $('src').value = t; await run(); return window.mstLast; };
+})();
+</script>
+</body>
+</html>

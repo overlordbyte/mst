@@ -1,0 +1,352 @@
+Held-out FLORES-200 sentences (never seen in training). SRC source, TEACH rule-based teacher, MODEL student v0.
+
+tur_Latn
+SRC   Saat 11:20'de polis protestoculardan kaldırıma doğru geri çekilmelerini istedi ve protesto haklarını trafik artışıyla dengelemeleri gerektiğini belirtti.
+TEACH Saat 11:20te polis protestoculardan kaltırımğa toğru keri çekilmelerini istedi ve protesto haqlarıñnı trafik artışıla dengelemeleri kerekkeniñni belirtti.
+MODEL Saat 11:20te polis protestoculardan kaltırıma toğru keri çekilmelerini istedi ve protesto haqlarıñnı trafik artışı belen dengelemeleri kerekkeniñni belirtti.
+
+azj_Latn
+SRC   Polis 11:20-də etirazçılara səki ilə geri qayıtmalarını bildirdi və qeyd etdi ki, nəqliyyat sıxlığının artmasını nəzərə alaraq etiraz hüquqlarından balanslı şəkildə istifadə etsinlər.
+TEACH Polis 11:20-da etirazçılara səki belen keri qayıtmalarını bildirgen ve geyd etti ki, nagliyat sıqlığının artmasını nazere alaraq etiraz huquqlarından balanslı şekilde istifade etsinler.
+MODEL Polis 11:20-da etirazçılara seki belen keri qayıtmalarını bıldırğan ve geyd etti ki, nagliyat sıqlığının artmasını nazere alaraq etiraz huquqlarından balanslı şekilde istifade etsinler.
+
+uzn_Latn
+SRC   11:20 da politsiya namoyishchilar norozilik namoyishiga boʻlgan huquqi bilan yoʻl harakati tirbandligi muvozanatini saqlashi kerakligini aytib, ulardan trotuarga qaytishini soʻradi.
+TEACH 11:20 de politsiya nümayişçiler narazılıq nümayişine bolğan huququ belen yol həreketi tirbandligi müvazenatını saqlaşı gerekligini aytıp, olardan trotuarğa qaytışını soradı.
+MODEL 11:20 de politsiya nümayişçiler narazılıq nümayişine bolğan huququ belen yol həreketi tirbandligi müvazenatını saqlaşı gerekligini aytıp, olardan trotuarga qaytışını soradı.
+
+kaz_Cyrl
+SRC   11:20 уақытында полиция қарсылық білдіру құқығын және жолда көліктердің жиналуын теңестіру қажеттігі туралы айтып, наразылық білдірушілердің жаяужолға оралуын сұрады.
+TEACH 11:20 vaqıtında politsiya qarşılıq bildirme huquğını ve yolda kölüklerniñ jınalmasını teñestirme kacetligi toğral aytıp, narazılıq bildiricilerniñ yayavcolğa oralmasını soradı.
+MODEL 11:20 vaqıtında politsiya qarşılıq bildirme huquğını ve yolda kölüklerniñ cinalmasını teñestirme kacetligi toğral aytıp, narazılıq bildiricilerniñ yayavcalğa oralmasını soradı.
+
+kir_Cyrl
+SRC   Нааразычылык акцияларына чыккандарга полиция кызматкерлери саат 11:20 болгондо жол кыймылынын артышы менен тең салмактуулукту сактоону эскертип, тротуарга өтүүнү сунуштады.
+TEACH Narazılıq aksiyalarına çıqqanlarğa politsiya xizmetçerleri saat 11:20 bolğanda yol qımılınıñ artışı belen teñ salmaqtuluqtu saqlamanı eskertip, trotuarğa ötmeni sunıştadı.
+MODEL Narazılıq aksiyalarına çıqqanlarğa politsiya xizmetçerleri saat 11:20 bolğanda yol qımılınıñ artışı belen teñ salmaqtuluqtu saqlamanı eskertip, trotuara ötmeni sunıştadı.
+
+tat_Cyrl
+SRC   11:20 полиция, протест күрсәтү хокукын трафик арту белән тигезләштерү кирәклегенә таянып, каршылык чарасында катнашучыларны кире тротуарга чигенергә сорады.
+TEACH 11:20 politsiya, protest kürseti huquğını trafik artma belen tekisleştiri kerekliligine tayanıp, qarşılıq çarasında qatnışuvçılarnı keri trotuarğa çigenmek sordı.
+MODEL 11:20 politsiya, protest kürseti huquğını trafik artma belen tekisleştirme kerekliligine tayanıp, qarşılıq çarasında qatnışuvçılarnı keri trotuarğa çigenmek sordı.
+
+bak_Cyrl
+SRC   11:20 сәғәттә полиция, транспорттың күбәйеүе менән протесҡа хоҡуҡты яраштырыу кәрәклеген әйтеп, протест белдереүселәрҙең ҡабат тротуарға сығыуын һораны.
+TEACH 11:20 saatta politsiya, transporttın küpeyeve belen protese huquqnı yaraştırıv kerekliligini aytıp, protest bildirevçelerniñ qapat trotuarğa çıqıvını soradı.
+MODEL 11:20 saatta politsiya, transportnıñ kübeyevye belen proteska huquqnı yaraştırma kerekliligini aytıp, protest bildirevselerniñ qapat trotuarğa çıqıvını soradı.
+
+uig_Arab
+SRC   11:20 دە ساقچىلار نامايىشچىلاردىن پىيادىلەر يولىغا قايتىشنى سورىدى ۋە قارشىلىق كۆرسىتىش ھوقۇقى بىلەن قاتناش قىستاڭچىلىقى پەيدا قىلسا بولمايدىغانلىقىنى ئېيتتى.
+TEACH 11:20 de sağçılar nümayişçilerden piyadalar yolına qaytmanı sordı ve qarşılıq körsetiş huquğı belen qatnış qıstançlığı feyda qılsa bolmaydağanlağını ayttı.
+MODEL 11:20 de sağçılar nümayişçilerden piyadalar yolına qaytmanı sordı ve qarşılıq körsetiş huquğı belen qatnış qıstançılığı feyda qılsa bolmaydağanlığını ayttı.
+
+tuk_Latn
+SRC   Polisiýa sagat 11:20-de protestçilerden ýanýoda dolanmaklaryny sorady we olaryň nägilelik bildirmek hukugyny ulaglaryň dyknyşmagy bilen deň agramly ulanmalydyklaryny aýtdy.
+TEACH Politsiya saat 11:20-de protestçilerden yanyoda tolanmaqlarını soradı ve olarnıñ negilelik bildirmek huquğını ulağlarıñ tınışmaği belen teñ agramlı ulanmalıdıqlarını ayttı.
+MODEL Politsiya saat 11:20-de protestçilerden yanyoda tolanmaqlarını soradı ve olarnıñ negilelik bildirmek huquğını ulağlarnıñ tınışmaqnı belen teñ ağramlı ulanmalıdıqlarını ayttı.
+
+crh_Latn
+SRC   Saat 11:20de polis, itiraz aqqı ile yetişken areketini muvazenet kerek olğanı belirterek itirazıcılardan qaldırımğa qaytarmasını istedi.
+TEACH Saat 11:20te polis, itiraz aqığı belen yetişken həreketini muvazenet kerek olğanı belirtereg itirazısılardan qaldırımğa qaytarmasını iste idi.
+MODEL Saat 11:20te polis, itiraz aqığı belen yetişken həreketini muvazenet kerek olğanı belirterek itirazıcılardan qaldırımğa qaytarmasını istedi.
+
+tur_Latn
+SRC   Rutin bir yangın kontrol sistemi testinin ardından meydana gelen elektrik kesintisi tahliye vanalarının açılmasına ve Fort Greely pompa istasyonu 9 yakınlarında ham petrol taşmasına neden oldu.
+TEACH Rutin bir yanğın kontrol sistemni testiñniñ ardından meydanğa kelgen elektrik kesintisi taxliye vanalarının açılmasına ve Fort Greely pompa istasiyonnı 9 yaqınlarında xam petrol taşmasına sebep boldı.
+MODEL Rutin bir yanğın kontrol sistemni testiñniñ ardından meydanğa kelgen elektrik kesintisi taxliye vanalarınıñ açılmasına ve Fort Greeli pompa istasiyonnı 9 yaqınlarında xam petrol taşmasına sebep boldı.
+
+azj_Latn
+SRC   Təkrarlanan yanğın idarəetmə sistemi sınağının baş tutmasının ardınca elektrik enerjisi kəsildi və nəticədə qoruyucu klapanlar açıldı və xam neft 9-cu Fort Qreli nasos stansiyası tərəfdə daşmağa başladı.
+TEACH Tekrarlağan yanğın idareetme sistemni sınağının baş tutmasının ardınca elektrik enerjisi kesildi ve neticede qoruyucu klapanlar açılğan ve xam neft 9-cu Fort Greli nasos stantsiyası tarafda taşmağa başladı.
+MODEL Tekrarlağan yanğın idareetme sistemni sınağının baş tutmasınıñ ardınca elektrik enerjisi kesildi ve nəticede qoruyucu klapanlar açılğan ve xam neft 9-cu Fort Greli nasos stantsiyası tarafda taşmağa başladı.
+
+uzn_Latn
+SRC   Olovni boshqarish tizimi sinovidan keyin elektr quvvatining uzilishi xavfsizlik klapanlarning ochilishiga sabab boʻlgan va 9-sonli Fort-Grili nasos stansiyasi yaqinida ishlov berilmagan neft toshib ketgan.
+TEACH Alavnı başqarış tüzemi imtihanından sonra elektr quvvətiniñ üzilmesi xəvefsizlik klapanlarnıñ açılmasına sebeb bolğan ve 9-sanlı Fort-Grili nasos stansiyası yaqınında işlav berilmegen neft taşıp ketken.
+MODEL Alavnı başqarış tüzemi imtihanından sonra elektr quvvətiniñ üzilmesi xəvefsizlik klapanlarnıñ açılmasına sebeb bolğan ve 9-sanlı Fort-Grili nasos stansiyası yaqınında işlav berilmegen neft taşıp ketken.
+
+kaz_Cyrl
+SRC   Өрт сөндіру командасы жүйесінің әдеттегі сынағынан кейін электр қуатының үзілуі кері клапандардың ашылуына әкелді және Fort Greely 9 сорғы станциясының жанында шикі мұнай төгілді.
+TEACH Ört söndürme komandası yüvesiniñ adettegi imtihanından sonra elektr quvvatınıñ üzilmesi keri klapanlarnıñ açılmasına getirdi ve Fort Greely 9 sorğı stantsiyasınıñ yanında çig munay tögildi.
+MODEL Ört söndürme komandası yüvesiniñ adettegi imtihanından sonra elektr quvvatınıñ üzilmesi keri klapanlarnıñ açılmasına getirdi ve Fort Greeli 9 sorğı stantsiyasınıñ yanında çiki munay tögildi.
+
+kir_Cyrl
+SRC   Өрткө каршы командалык системанын адаттагы сыноосунан кийин электр кубаты өчүп, сактагыч клапандар ачылып, 9-Форт Грили насостук станциясынын жанында чийки мунай ашып-ташып кеткен.
+TEACH Yanğınğa qarşı komandalı sistemniñ adettegi sınavasından sonra elektr kübeti öçip, saqlağıç klapanlar açılıp, 9-Fort Grili nasoslıq stantsiyasınıñ yanında çig munay aşıp-taşıp ketken.
+MODEL Örtke qarşı komandalı sistemniñ adettegi sınavasından sonra elektr kübeti öçip, saqlaqıç klapanlar açılıp, 9-Fort Grili nasostıq stantsiyasınıñ yanında çiyki munay aşıp-taşıp ketken.
+
+tat_Cyrl
+SRC   Гадәти ут белән идарә итү системасын сынау вакытында ут бетеп алганга саклану клапаннары ачылып китә һәм эшкәртелмәгән нефть Форт-Грили насос станциясе 9 янында түгелә.
+TEACH Adeti ot belen idara etme sistemasını sınav vaqıtında ot bitip alğanğa saqlanma klapanları açılıp kete ve işkerdilmegen neft Fort-Grili nasos stantsiyası 9 yanında tükile.
+MODEL Adeti ot belen idara etme sistemasını sınav vaqıtında ot bitip alğanğa saqlanma klapanları açılıp kete ve işkerdilmegen neft Fort-Grili nasos stantsiyası 9 yanında degil.
+
+bak_Cyrl
+SRC   Янғын һүндереү системаһын ғәҙәттәге һынауҙан һуң электр энергияһының өҙөлөүе һаҡлағыс клапандарҙың асылыуына һәм Форт Грили 9 насос станцияһы янында таҙартылмаған нефттең ташып түгелеүенә килтерҙе.
+TEACH Yanğın söndürev sistemasını adettəgi sınavzan sonra elektr energiyəsiniñ özüleve saqlağıç klapanlarnıñ açılmasında ve Fort Grili 9 nasos stantsiyası yanında tazartılmağan neftniñ taşıp tegilevyene kellerdi.
+MODEL Yanğın söndürev sistemasını adettəgi sınavzan sonra elektr energiyəsiniñ özilmesi saqlağıç klapanlarnıñ açılmasında ve Fort Grili 9 nasos stantsiyası yanında tazartılmağan neftniñ taşıp tegilevyene kellerdi.
+
+uig_Arab
+SRC   قەرەللىك ئوت ئۆچۈرۈش سىستېمىسى سىنىقىدا توك توختاش سەۋەبلىك قويۇپ بېرىش كىلاپانى ئېچىلىپ كېتىپ، فورت گرىلىدىكى 9-پومپا پونكىتىدا خام نېفىت ئېقىپ كەتكەن.
+TEACH qarallık ot öçürme sistemi sınağında tok toxtama sebablik qoyıp berme kilapani açılıp ketip، fort grilidigi 9-pompa ponkitinde xam nefit aqıp ketken.
+MODEL qarallı ot öçürme sistemi sınağında tok toxtama sebablik qoyıp berme kilapanı açılıp ketip، fort grilindegi 9-pompa ponkitinde xam nefit aqıp ketken.
+
+tuk_Latn
+SRC   Ýangyn dolandyryş ulgamynyň adaty synagyndan soň elektrik togunyň kesilmegi howpsuzlyk klapanlarynyň açylmagyna we Fort Grili 9 nasos stansiýasynyň golaýynda işlenilmedik nebitiň dökülmegine sebäp boldy.
+TEACH Yanğın tolantırış ulğamınıñ adeti imtihanından sonra elektrik toğunıñ kesilmekni hovpsuzluq klapanlarınıñ açılmağına ve Fort Grili 9 nasos stantsiyasınıñ qolayında işlenilmedik nebitniñ dökülmegine sebep boldı.
+MODEL Yanğın tolantırış ulğamınıñ adeti sınağından sonra elektrik toğunıñ kesilmegi hovpsuzluq klapanlarınıñ açılmağına ve Fort Grili 9 nasos stantsiyasınıñ qolayında işlənilmedik nebitiñ tökülmegine sebep boldı.
+
+crh_Latn
+SRC   Yanğın sistemasınıñ planlı teşkerüvinden soñ elektrik teminlevindeki aqsama, Fort Greelyniñ 9-ncı pompa istasyonı etrafında tahliye qapaqlarınıñ açıluvı ve ham cermaynıñ taşmasına sebep oldı.
+TEACH Yanğın sisteminiñ planlı teşkerevinden sonra elektrik teminlevindegi aqsama, Fort Greeliniñ 9-nci pompa istasonı itiravında taxlie qapaqlarınıñ açıluv ve ham yermaynıñ taşmasına sebep oldı.
+MODEL Yanğın sisteminiñ planlı teşkerevinden sonra elektrik teminlevindegi aqsama, Fort Greeliniñ 9-nci pompa istasiyonı etrafında taxliye qapaqlarınıñ açılıvı ve xam cermaynıñ taşmasına sebep oldı.
+
+tur_Latn
+SRC   Vanaların açılması, sisteme basınç tahliyesi fırsatı verdi ve yağ, bir ped üzerinde, 55.000 varil (2,3 milyon galon) alabilen bir tanka aktı.
+TEACH Vanaların açılması, sistemge basınc taxliyesi fırsatnı berdi ve yağ, bir ped üzeriñde, 55.000 barıl (2,3 milyen gallon) ala alğan bir tankqa aqtı.
+MODEL Vanalarnıñ açılması, sistemge basınc taxliyesi fırsatnı berdi ve yağ, bir ped üzeriñde, 55.000 barıl (2,3 milyen galon) ala alğan bir tanka aqtı.
+
+azj_Latn
+SRC   Klapanların açılması sayəsində sistem təzyiqi azaldıldı və neftin yastıq üzərindən 55 000 barellik (2,3 milyon qallon) çənə axması mümkün oldu.
+TEACH Klapanların açılması sayasında sistem tazyigi azaldıldı ve neftin yastıq üzerindən 55 000 barellik (2,3 milyen gallon) çene axması mümkün bolğan.
+MODEL Klapanların açılması sayasında sistem tazyigi azalğanlı ve neftin yastıq üzerindən 55 000 barellik (2,3 milyen gallon) çene axması mümkün bolğan.
+
+uzn_Latn
+SRC   Klapanlarning ochilishi tizim bosimning pasayishiga olib keldi hamda moy taglik boʻylab 55 000 barrel (2,3 million gallon) sigʻimga ega bakka oqib tushdi.
+TEACH Klapanlarnıñ açılması tüzem basımnıñ pasayışına alıp keldi dada may taglıq boyleb 55 000 barrel (2,3 million gallon) sığımğa iye bakqa aqıp tüşti.
+MODEL Klapanlarnıñ açılması tüzem basımnıñ pasayışına alıp keldi dada may taglıq boyleb 55 000 barrel (2,3 million gallon) sığımğa iye bakqa aqıp tüşti.
+
+kaz_Cyrl
+SRC   Клапандарды ашу жүйенің қысымын шығаруға мүмкіндік берді және май төсемде 55 000 баррельге (2,3 миллион галлон) дейін сыйдыра алатын контейнерге ақты.
+TEACH Klapanlarnı açuv yüveniñ qışımını sığarımağa mümkinlik berdi ve may töşemde 55 000 barrelge (2,3 million gallon) qadar sıdıra alatın konteynerge aqnı.
+MODEL Klapanlarnı açuv yüveniñ qışımını sığarımağa mümkinlik berdi ve may töşemde 55 000 barrelge (2,3 million gallon) qadar sıdıra alatın konteynerge aqnı.
+
+kir_Cyrl
+SRC   Клапандардын ачылышы системанын басымын азайтып, май резервуарга акты, резервуар 55 000 баррелди (2,3 миллион галлон) батырат.
+TEACH Klapanlarıñ açılışı sistemniñ basımını azaytıp, may rezervuarga aqnı, rezervuar 55 000 barrelni (2,3 million gallon) batrat.
+MODEL Klapanların açılışı sistemniñ basımını azaytıp, may rezervuarğa aqnı, rezervuar 55 000 barreldi (2,3 million gallon) batrat.
+
+tat_Cyrl
+SRC   Клапаннарның ачылуы системадагы басымны төшерергә мөмкинлек бирә, һәм нефть прокладка буйлап 55 мең баррель (2,3 миллион галлон) сыйдырышлы резервуарга агып төшә.
+TEACH Klapanlarnıñ açılması sistemadağı basımnı düşürmek mümkinlik bere, ve neft proklada boyalap 55 miñ barrel (2,3 million gallon) sıdırışlı rezervuarğa aqıp tüşe.
+MODEL Klapanlarıñ açılması sistemadağı basımnı düşürmek mümkinlik bere, ve neft prokladka boyalap 55 miñ barrel (2,3 million gallon) sıdırışlı rezervuarğa aqıp tüşe.
+
+bak_Cyrl
+SRC   Клапандарҙың асылыуы системалағы баҫымды төшөрөргә мөмкинлек бирҙе һәм нефть 55 000 баррель (2,3 миллион галлон) һыйҙырышлы резервуарға ағып китте.
+TEACH Klapanlarnıñ açılması sistemadağı basımnı tüşrmek mümkinlek berni ve neft 55 000 barrel (2,3 million gallon) sızırışlı rezervuarğa aqıp ketni.
+MODEL Klapanlarnıñ açılması sistemadağı basımnı tüşrmek mümkinlek berni ve neft 55 000 barrel (2,3 million gallon) sızırışlı rezervuarğa aqıp ketni.
+
+uig_Arab
+SRC   كىلاپان ئېچىلىپ، سىستېما بېسىمى بوشىتىلىپ، نېفىت بىر سۇپىدىكى 55,000 تۇڭ (2.3 مىليون گاللون) نېفىت پاتىدىغان بىر كۈپكە ئېقىپ كەتكەن.
+TEACH kilapan açılıp، sistem basımı boşatılıp، nefit bir sufadağı 55,000 tuñ (2.3 millyon gallon) nefit patadayan bir küpke aqıp ketken.
+MODEL klapan açılıp، sistem basımı boşatılıp، nefit bir sufadağı 55,000 tuñ (2.3 millyon gallon) nefit patar bir küpke aqıp ketken.
+
+tuk_Latn
+SRC   Klapanlaryň açylmagy ulgamyň basyşyny goýbermäge mümkinçilik berdi we nebit prokladkanyň üsti bilen 55 000 barrel (2,3 million gallon) sygymly rezerwuara akdy.
+TEACH Klapanlarıñ açılmaqnı ulğamnıñ basışını goybermege mümkinçilik berdi ve nebit prokladkanın üstni belen 55 000 barrel (2,3 million gallon) sığımlı rezervuara aqtı.
+MODEL Klapanlarıñ açılmaqnı ulğamnıñ basışını goybermege mümkinçilik berdi ve nebit prokladkanıñ üstni belen 55 000 barrel (2,3 million gallon) sığımlı rezervuara aqtı.
+
+crh_Latn
+SRC   Qapaqlarnıñ açıluvı sistemadaki basımnı tüşürmege imkân berdi ve cermay yastıçıq üzerinden 55 000 barrel (2,3 million gallon) sığdırabilgen bir rezervuar içine aqıp başladı.
+TEACH Qapaqlarnıñ açıluv sistemdegi basımnı tüşürmege imkan berdi ve yermay yastıcıq üzerinden 55 000 barrel (2,3 million gallon) sığdırabilgen bir rezervuar işine aqıp başladı.
+MODEL Qapaqlarnıñ açılıvı sistemdegi basımnı tüşürmege imkan berdi ve yermay yastıçıq üzerinden 55 000 barrel (2,3 million gallon) sıdırabilgen bir rezervuar içine aqıp başladı.
+
+tur_Latn
+SRC   Çarşamba öğleden sonra, muhtemelen deponun içindeki termal genişleme nedeniyle depo havalandırması hala sızdırıyordu.
+TEACH Çarşenbe öyleden sonra, muxtemelen deponıñ içiñdegi termel genişleme sebebi belen depo havalandırması hala sizdiredi idi.
+MODEL Çarşenbe öyleden sonra, muxtemelen deponnıñ içiñdegi termel genişleme sebebi belen depo havalandırması hala sizdiredi idi.
+
+azj_Latn
+SRC   Çərşənbə günü axşamüstü, konteynerdə daxili termal genişlənmə baş verdiyi üçün ventilyasiya dəliklərində hələ də sızıntı var idi.
+TEACH Çarşenbe künü aqşamstu, konteynerde daxili termal genişleme baş berdiyi üçün ventilyasiya teşiklerinde həli da sizinti bar idi.
+MODEL Çarşenbe künü aqşamustu, konteynerde daxili termal genişleme baş berdiyi üçün ventilyasiya teşiklerinde həli da sızıntı bar idi.
+
+uzn_Latn
+SRC   Chorshanba kuni tushdan keyinga kelib bak teshikaridan hali ham oqib ketmoqda edi, sababi bak ichidagi issiqlikdan kengayish boʻlishi mumkin.
+TEACH Çarşenbe küni tüşten keyine kelip bak teşikerinden həli da aqıp ketmekte idi, sebebi bak içindegi isilikten keñeyiş bolması mümkün.
+MODEL Çarşenbe küni tüşten keyine kelip bak teşikariden həli da aqıp ketmekte idi, sebebi bak içindegi isilikten keñeyiş bolması mümkün.
+
+kaz_Cyrl
+SRC   Сәрсенбі күні түсте, контейнер клапандарынан сұйықтық әлі ағып жатты. Бұл контейнер ішіндегі термалдық кеңеюге байланысты болуы мүмкін.
+TEACH Çarşenbe küni tüşte, konteyner klapanlarından suyqlıq əli aqıp yatnı. Bu konteyner içindegi termal keñeymege baylanıstı bolması mümkün.
+MODEL Sarşanba küni tüşte, konteyner klapanlarından suyqlıq əli aqıp yatnı. Bu konteyner içindegi termal keñeymege baylanıstı bolması mümkün.
+
+kir_Cyrl
+SRC   Резервуардын желдетүүчү тешиктери шаршемби күнү түшкү убакта да агып жаткан. Буга резервуардын ичинин жылуулуктан кеңейиши себеп болушу мүмкүн.
+TEACH Rezervuarıñ yeldetvçi teşikleri çarşenbe küni tüşki ubaqta da aqıp yatqan. Buğa rezervuarıñ içiniñ ılıqlıqtan keñeyişi sebep bolısu mümkin.
+MODEL Rezervuarın yeldetici teşikleri şarşenbe küni tüşki ubaqta da aqıp yatqan. Buğa rezervuarnıñ içiniñ ılıqlan keñeyişi sebep bolısu mümkin.
+
+tat_Cyrl
+SRC   Чәршәмбе көндез резервуарның вентиляция тишекләре, күрәсең, эчтәге җылылык киңәюе аркасында, һаман да агызып торган.
+TEACH Çarşenbe kündüz rezervuarnıñ ventilyatsiya teşikleri, köresiñ, içtegi ılıqlıq keñeymesi arqasında, haman da ağızıp turğan.
+MODEL Çarşenbe kündüz rezervuarnıñ ventilyatsiya teşikleri, köresiñ, içtegi ılıqlıq keñeymesi arqasında, haman da ağızıp turğan.
+
+bak_Cyrl
+SRC   Шаршамбы көндө төш мәлендә резервуарҙың елләтеү тишектәренән һаман да аға ине, моғайын, был резервуарҙың эсендәге йылылыҡ киңәйеүе арҡаһындалыр.
+TEACH Çarşenbe künni tüş melinde rezervuarnıñ yelletev teşiklerinden saman da aqa idi, moğayın, bu rezervuarnıñ içindegi ılıqlıq keñeyevye arqasındalır.
+MODEL Şarşenbe künni tüş melinde rezervuarnıñ yelletev teşiklerinden saman da aqa idi, moğayın, bu rezervuarnıñ içindegi ılıqlıq keñeyevye arqasındalır.
+
+uig_Arab
+SRC   كۈپ ئىچىدىكى ئىسسىقلىق كېڭىيىشىدىن بولسا كېرەك، چارشەنبە چۈشتىن كېيىنگىچە كۈپنىڭ شامال تۆشۈكلىرىدىن ئېقىش داۋاملىشىۋاتاتتى.
+TEACH küp içindegi isili keñeymesinden bolsa kerek، çarşenbe tüşten keyingie küpning şamal teşiklerinden aqma davamlaşvatata.
+MODEL küp içindegi isilik keñeyişinden bolsa kerek، çarşenbe tüşten keyingie küpniñ şamal töşüklerinden aqma davamlaşadı.
+
+tuk_Latn
+SRC   Çarşenbe güni öýlän rezerwuaryň wentilýasiýa deşikleri henizem, ähtimal, rezerwuaryň içindäki ýylylyk giňelmesi sebäpli syzdyrýardy.
+TEACH Çarşenbe künni öylen rezervuardın ventilyasiya teşiklerni henizem, ahtimal, rezervuardın içindegi ılıqlıq gingelmesi sebepli sızdıryardı.
+MODEL Çarşenbe künni öylen rezervuarın ventilyasiya teşiklerni henizem, ahtimal, rezervuarıñ içindəki ılılıq keñelmesi sebepli sızdıryardı.
+
+crh_Latn
+SRC   Çarşenbe künü üyleden soñ tanknıñ teşikleri, ihtimal, rezervuar içindeki termal keñişlev sebebinden alâ daa aqmağa devam ete edi.
+TEACH Çarşenbe küni öyleden sonra tanknıñ teşikleri, ehtimal, rezervuar içindegi termal keñişlev sebebinden ala tağı aqmağa davam ete idi.
+MODEL Çarşenbe küni üyleden sonra tanknıñ teşikleri, ehtimal, rezervuar içindegi termal keñişləv sebebinden ala tağı aqmağa davam ete idi.
+
+tur_Latn
+SRC   104.500 varil depolama hacmine sahip tankların altındaki bir ikincil muhafaza alanı daha tam hacimle doldurulmamıştı.
+TEACH 104.500 barıl depolama hacmına sahib tanklarnıñ altıñdağı bir ikinçil mhafaza alañnı daha tam həcim belen toldurılmağan idi.
+MODEL 104.500 barıl depolama hacmına sahib tanklarnıñ altıñdağı bir ikinçil mhafaza alañnı daha tam hacım belen toldurılmağan idi.
+
+azj_Latn
+SRC   104,500 barel həcmə malik digər tankerlərin altındakı ikinci müdafiə bölgəsi tamamilə doldurulmayıb.
+TEACH 104,500 baral həcme malik diger tankerlerin altındaqı ikinçi müdafiə bölgesi tamamile toldurulmaıb.
+MODEL 104,500 baral həcme malik diger tankarların altındaqı ikinçi müdafiə bölgesi tamamile toldurulmaıb.
+
+uzn_Latn
+SRC   104 500 barell sigʻimga ega baklar pastidagi boshqa ikkilamchi saqlash hududi hali sigʻimiga qadar toʻlmagan.
+TEACH 104 500 barall sığımğa iye baklar pastındağı başqa ikilemçi saqlaş hududı həli sığımına qadar tolmağan.
+MODEL 104 500 barall sığımğa iye baklar pastındağı başqa ikilemçi saqlaş hududı həli sığımına qadar tolmağan.
+
+kaz_Cyrl
+SRC   Контейнерлер астындағы 104 500 баррельді сыйдыра алатын тағы бір қосалқы сақтау аумағы әлі толығымен толтырылмады.
+TEACH Konteynerler astındağı 104 500 barrelni sıdıra alatın tağı bir qosalı saqraq avmaği əli toluğı belen toldurılmadı.
+MODEL Konteynerler astındağı 104 500 barrelni sıdıra alatın tağı bir qosalı saqraq avmaği əli toluğı belen toldurılmadı.
+
+kir_Cyrl
+SRC   104 500 бочка баткан резервуарлардын астындагы башка кошумча коргоочу зона толо элек болчу.
+TEACH 104 500 böçke batqan rezervuarların astındağı başqa qoşumç qorgavo mı zona tola elek bolçı.
+MODEL 104 500 boçka batqan rezervuarların astındağı başqa qoşumç qorğoyıcı zona tola burun bolçı.
+
+tat_Cyrl
+SRC   Резервуарлар астындагы тагын бер 104500 баррель сыйдырырлык икенчел туктату зонасы әле тулып бетмәгән була.
+TEACH Rezervuarlar astındağı tağın bir 104500 barrel sıdırarlıq ikinçil toxtatma zonası ali tolıp bitmegen bola.
+MODEL Rezervuarlar altındağı tağın bir 104500 barrel sıdırarlıq ikinçil toxtatma zonası ali tolıp bitmegen bola.
+
+bak_Cyrl
+SRC   Резервуарҙар аҫтындағы 104 500 баррель һыйҙырышлы тағы бер икенсе сираттағы һаҡлау урыны тулыһынса тултырылмағайны әле.
+TEACH Rezervuarlar altındaqı 104 500 barrel sızırışlı tağı bir ikinçi çirattağı saqlama orunı tolsınca toltırılmağaynı əle.
+MODEL Rezervuarlar altındaqı 104 500 barrel sızırışlı tağı bir ikinçi çirattağı saqlama orunı tolsınca toldurılmağaynı əle.
+
+uig_Arab
+SRC   كۈپنىڭ ئاستىدىكى 104,500 تۇڭ نېفىت پاتىدىغان يەنە بىر توسما تېخى تولۇق توشۇپ كەتمىگەن.
+TEACH küpning astındağı 104,500 tuñ nefit patadayan yan bir tosma tağı tolq toşıp ketmegen.
+MODEL küpniñ astındağı 104,500 tuñ nefit patar yan bir tosma tağı tolq toşıp ketmegen.
+
+tuk_Latn
+SRC   Rezerwuarlaryň aşagynda duran, 104 500 barrel sygymly ikinji derejeli ýene bir zolak entek tutuşlygyna dolmady.
+TEACH Rezervuarların aşağında turğan, 104 500 barrel sığımlı ikinçi dəreceli yene bir zolaq entek tutuşlığına tolmadı.
+MODEL Rezervuarlarıñ aşağında turğan, 104 500 barrel sığımlı ikinçi dəreceli yene bir zolaq entek tutuşlığına dolmadı.
+
+crh_Latn
+SRC   104 500 barrel sığdırabilgen rezervuarlar altındaki ekinci dereceli saqlav yeri alâ daa soñuna qadar tolmağan edi.
+TEACH 104 500 barrel sığdırabilgen rezervuarlar altındağı ikinci dərejeli saqlav yeri ala tağı sonrasına qadar tolmağan idi.
+MODEL 104 500 barrel sığdırabilgen rezervuarlar altındağı ikinci dərejeli saqlav yeri ala tağı sonrasına qadar tolmağan idi.
+
+tur_Latn
+SRC   Televizyonda canlı yayınlanan yorumlar, İranlı üst düzey kaynakların, yaptırımların herhangi bir etkisi olduğunu itiraf ettikleri ilk an oldu.
+TEACH Televizyende canlı yayınlanğan yorumlar, İranlı üst düzey qaynaqlarnıñ, yaptırımlarnıñ herhangi bir etkisi bolğanıñnı itiraf etkenleri ilk an boldı.
+MODEL Televizyende canlı yayınlanğan yorumlar, İranlı üst düzey qaynaqlarnıñ, yaptırımlarnıñ herhangi bir etkisi bolğanıñnı itiraf etkenleri ilk an boldı.
+
+azj_Latn
+SRC   Televizorda birbaşa canlı yayımlanan rəylərdə ilk dəfə İranın yüksək səviyyəli mənbələri sanksiyasnın hər hansı bir təsirinin olduğunu etiraf etdilər.
+TEACH Televizorda birbaşa canlı yayınlanan reylerde ilk defe İranın yüksek seviyeli menbaları sanksiyasın hər qaysı bir təsirinin olduğunu etiraf ettiler.
+MODEL Televizorda birbaşa canlı yayınlanan reylerde ilk defe İranın yüksek seviyeli menbaları sanksiyasın hər qaysı bir təsirinin olduğunu etiraf ettiler.
+
+uzn_Latn
+SRC   Televizorda jonli tarzda berilgan sharhlar Eronning yirik manbalari sanksiyalarning taʼsir oʻtkazayotganligini tan olganligining dastlabkisi edi.
+TEACH Televizorda canlı tarzda berilgen şarhlar İrannıñ iri menbaları sanksiyalarnıñ təsir otkazayotanlığını ten olganlığınıñ dastlabkisi idi.
+MODEL Televizorda canlı tarzda berilgen şarhlar İrannıñ iri menbaları sanksiyalarnıñ təsir otkazayotanlığını ten olganlığınıñ dastlabkisi idi.
+
+kaz_Cyrl
+SRC   Теледидардағы тікелей эфирдегі пікірлер маңызды ирандық дерекөздер санкциялардың қандай да әсері болып жатқанын бірінші рет мойындағаны болды.
+TEACH Telediderdegi tikeley efirdegi fikirler mañizlı iranlı derközler sanksiyalarnıñ qanday da hasiri bolıp yatqanını birinçi ret boyundağanı boldı.
+MODEL Telediderdegi tikeley efirdegi fikirler mañizlı iranlı tereközler sanksiyalarnıñ qanday da hasiri bolıp yatqanını birinçi ret boyundağanı boldı.
+
+kir_Cyrl
+SRC   Телекөрсөтүүдө түз эфирде болгон пикирлешүү учурунда Иран булактары санкциялар таасир этип жатканын биринчи жолу моюнга алышты.
+TEACH Telekersetide tüz efirde bolğan pikirleşim uçurında İran bulaqları sanksiyalar təsir etip yatqanını birinçi yolı boyunğa alıştı.
+MODEL Telekersetide tüz efirde bolğan fikirleşi uçurında İran bulaqları sanksiyalar təsir etip yatqanını birinçi yolı boyunğa alıştı.
+
+tat_Cyrl
+SRC   Телевидениедән туры эфирда тапшырылган шәрехләр югары дәрәҗәдәге иранлы чыганаклар тарафыннан санкцияләрнең берәр төрле йогынты ясавы турында беренче тапкыр тану була.
+TEACH Televizyenden toğrası efirde tapşırılğan şerexler yuqarı dərecedegi iranlı çığanaqlar tarafından sanksiyalarnıñ birer türli yoğuntu jasaması haqqında birinçi tapqır tanıma bola.
+MODEL Televizyenden toğrası efirde tapşırılğan şerexler yuqarı dərecedegi iranlı çığanaqlar tarafından sanksiyalarnıñ birer türli yoğuntu jasaması haqqında birinçi tapqır tanıma bola.
+
+bak_Cyrl
+SRC   Телевидениеның тура эфирындағы фекерҙәр Ирандың юғары кимәлдәге сығанаҡтарының санкцияларҙың ниндәй ҙә булһа тәьҫир яһауын таныған беренсе осраҡ булды.
+TEACH Televizyeniiniñ toğra efirindegi fikirler İrannıñ yuqarı kemeldegi çığanaqlarınıñ sanksiyalarnıñ nindeydey da bolsa təsir jasavını tanığan birinçi usraq boldı.
+MODEL Televizyenniniñ toğra efirindegi fikirler İrannıñ yuqarı kemeldegi çığanaqlarınıñ sanksiyalarnıñ nindeydey da bolsa təsir jasavını tanığan birinçi usraq boldı.
+
+uig_Arab
+SRC   تېلېۋىزوردا كۆرسىتىلگەن بۇ سۆز يۇقىرى دەرىجىلىك ئىران ئەمەلدارىنىڭ جازانىڭ ئېغىر تەسىرى بولۇۋاتقانلىقىنى تۇنجى قېتىم ئېتىراپ قىلىشى ھېسابلىنىدۇ.
+TEACH televizorda körsetilgen bu söz yuqırı dərcelik iran ameldarınıñ cazanıñ ağır təsiri bolavatqanlığını tunğuç qatım etirap qılması hasablanadı.
+MODEL televizorda körsetilgen bu söz yuqırı dərcelik iran ameldarınıñ cazanıñ ağır təsiri bolavatanlağını tunğuç qatım etirap qılması hesaplanadı.
+
+tuk_Latn
+SRC   Göni ýaýlymdaky teswirlerde Eýranyň ýolbaşçy çeşmeleri sanksiýalaryň hiç hili täsiriniň ýokdugyny ilkinji gezek boýun aldy.
+TEACH Könü yaylımdakı tesvirlerde Eyrannıñ yolbaşçı bulaqlarnı sanksiyalarıñ hiç hilni təsiriniñ yoqdugun ilkinci kezek boyun aldı.
+MODEL Könü yaylımdakı tesvirlerde Eyranıñ yolbaşçı bulaqlarnı sanksiyalarıñ hiç hilni təsiriniñ yoqdugunı ilkinci kezek boyun aldı.
+
+crh_Latn
+SRC   Televizionda canlı olaraq yayınlanğan izaatlar, sanktsiyalarnıñ er angi bir semere bergeni yüksek mertebeli İran menbaları tarafından ilk sefer tanılğan edi.
+TEACH Televizyende yanlı ola yayınlanğan izaatlar, sanksiyalarnıñ hər angi bir semere bergeni yüksek mertebeli İran menbeleri tarafından ilk sefer tanılğan idi.
+MODEL Televizionda yanlı ola yayınlanğan izaatlar, sanksiyalarnıñ hər angi bir semere bergeni yüksek mertebeli İran menbeleri tarafından ilk sefer tanılğan idi.
+
+tur_Latn
+SRC   Yaptırımlar, Avrupa birliği tarafından, İran ekonomisinin yurt dışı gelirlerinin %80'ini oluşturan ham petrol ihracatı üzerinde uygulan yasağı ve mali kısıtlamaları içeriyor.
+TEACH Yaptırımlar, Avropa birlikni tarafından, İran eqonomisiniñ yurt tışnı kelirlerinin %80ini oluşturğan xam petrol ihracatnı üzeriñde uyğulan yasağı ve mali qısıtlamaları içeredi.
+MODEL Yaptırımlar, Avropa birlikni tarafından, İran eqonomisiniñ yurt tışnı kelirleriniñ %80ini oluşturğan xam petrol ihracatnı üzeriñde uyğulan yasağı ve mali qısıtlamaları içeredi.
+
+azj_Latn
+SRC   Avropa İttifaqının İrana maliyyə məhdudiyyətləri tətbiq etməsi və iqtisadiyyatının xarici gəlirinin 80%-ni təşkil edən xam neft ixracatını qadağan etməsi də bu sanksiyalardandır.
+TEACH Avropa İttifaqnıñ İrana maliye mehdudiyetleri tatbiq etmesi ve iqtisadiyatınıñ xarici kelirinin 80%-ni teşkil eden xam neft ixracatını qay etmesi da bu sanksiyalardandır.
+MODEL Avropa İttifaqnıñ İrana maliye mehdudiyetleri tatbiq etmesi ve iqtisadiyatınıñ xarici kelirinin 80%-ni teşkil eden xam neft ixracatını qay etmesi da bu sanksiyalardandır.
+
+uzn_Latn
+SRC   Ular Yevropa Ittifoqi tomonidan Eron iqtisodiyoti 80% tashqi daromadini oladigan ishlov berilmagan neft eksportiga moliyaviy cheklovlar va taqiqlarni oʻz ichiga oladi.
+TEACH Olar Avropa İttifaqı tamanından İran iqtisadieti 80% taşqı daramatını aladığan işlav berilmegen neft eksportına maliyevi çeklovlar ve taqıqlarnı öz içige aladı.
+MODEL Olar Avropa İttifaqı tamanından İran iqtisadieti 80% taşqı daramatını aladığan işlav berilmegen neft eksportına maliyevi çeklovlar ve taqıqlarnı öz içige aladı.
+
+kaz_Cyrl
+SRC   Олар қаржылық шектеулер мен шикі мұнайды экспорттауға (Иран экономикасы одан өзінің шетелдік табысының 80% алады) тыйым салуды қамтиды.
+TEACH Olar qarcılıq şektevler men çig munaynı eksporttavğa (İran iqtisatı odan öziniñ şetelik tapışınıñ 80% aladı) tiyım salmanı qamtıydı.
+MODEL Olar qarcılıq şektevler men şiki munaynı eksporttavğa (İran iqtisatı odan öziniñ şetelik tapışınıñ 80% aladı) tiyım salmanı qamtıydı.
+
+kir_Cyrl
+SRC   Алардын ичинде каржылык чектөөлөр жана Европа Биримдигинин Иран экономикасынын тышкы кирешесинин 80% түзгөн, тазаланбаган мунайзатты экспорттоого тыюу салуусу бар.
+TEACH Olarnıñ içinde qarcılıq çekdemeler ve Avropa Birimliginin İran iqtisatınıñ tış kireşesiniñ 80% tüzgen, tazalanmağan munayzatti eksporttğa tiyv salması bar.
+MODEL Olarnıñ içinde qarcılıq çekdemeler ve Avropa Birimliginiñ İran iqtisatınıñ tış kireşesiniñ 80% tüzgen, tazalanmağan munayzatnı eksporttavağa tiyv salması bar.
+
+tat_Cyrl
+SRC   Алар эченә финанс чикләүләре һәм Европа Берләшмәсенең эшкәртелмәгән нефтьны экспортлаудан тыю. Соңгысы Иран икътисадының читтән кеременнән 80% тәшкил итә.
+TEACH Olar içine finans şiklemeleri ve Avropa Birleşmesiniñ işkerdilmegen nefti eksportlavdan tiğme. Sonrası İran iqtisatınıñ şitten kiriminden 80% təşkil ete.
+MODEL Olar içine finans şiklemeleri ve Avropa Birleşmesiniñ işkerdilmegen neftni eksportlavdan tiğme. Sonrası İran iqtisatınıñ şitten kiriminden 80% təşkil ete.
+
+bak_Cyrl
+SRC   Улар финанс сикләүҙәрен һәм Иран иҡтисады үҙенең сит илдән ингән табышының 80 процентын алған таҙартылмаған нефтте экспортҡа сығарыуҙы Европа Берлегенең тыйыуын үҙ эсенә ала.
+TEACH Olar finans şiklevzerin ve İran iqtisatı öziniñ şit elden engen tapışınıñ 80 protsentini alğan tazartılmağan neftni eksportqa sığaruı Avropa Birliginiñ tıyıvını öz isine ala.
+MODEL Olar finans şiklevlerin ve İran iqtisatı öziniñ şit elden engen tapışınıñ 80 protsentini alğan tazartılmağan neftni eksportqa sığaruı Avropa Birliginiñ tıyıvını öz isine ala.
+
+uig_Arab
+SRC   ئىقتىسادىي چەكلىمە ۋە ياۋروپا ئىتتىپاقىنىڭ خام نېفىت ئېكسپورتىنى چەكلىشى شۇنىڭ ئىچىدە، ئىراننىڭ 80% تاشقى كىرىمى شۇنىڭدىن كېلەتتى.
+TEACH iqtisadi çekleme ve avropa ittifağınıñ xam nefit eksportını çeklimesi şunıñ içinde، irannıñ 80% taşqı kirimi şudan keletti.
+MODEL iqtisadi çekleme ve avropa ittifağınıñ xam nefit eksportını çeklemesi şunıñ içinde، irannıñ 80% taşqı kirimi şudan kelətti.
+
+tuk_Latn
+SRC   Olar maliýe çäklendirmeleri we Ýewropa Bileleşiginiň işlenilmedik nebit eksportyny gadagan etmegi öz içine alýar, Eýranyň ykdysadyýeti bulardan daşary ýurt girdejileriniň 80%-ini alýar.
+TEACH Olar maliye çeklendirmeler ve Avropa Bileleşiinin işlenilmedik nebit eksportını qadağan etmekni öz içine aladı, Eyrannıñ iqdisədiyətni bulardan taşarı yurt kirdecileriniñ 80%-ini aladı.
+MODEL Olar maliye çeklendirmeleri ve Avropa Bileleşiinin işlənilmedik nebit eksportını qadağan etmekni öz içine aladı, Eyranıñ iqdisədiyətni bulardan taşarı yurt kirdecileriniñ 80%-ini aladı.
+
+crh_Latn
+SRC   Bular arasında maliyeviy sıñırlavlar ve Avropa Birliginiñ İran iqtisadiyatınıñ tış kelirindeki 80%-ni teşkil etken ham cermaynıñ ihrac etilüvinen bağlı yasağı da bardır.
+TEACH Bular arasında maliyeviy sıñırlavlar ve Avropa Birliginiñ İran iqtisadiyatınıñ tış kelirindegi 80%-ni teşkil etken ham yermaynıñ ihrac etilivinen bağlı yasağı da bardır.
+MODEL Bular arasında maliyeviy sıñırlavlar ve Avropa Birliginiñ İran iqtisadiyatınıñ tış kelirindegi 80%-ni teşkil etken xam yermaynıñ ihrac etilevi belen bağlı yasağı da bardır.
+

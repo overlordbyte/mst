@@ -120,6 +120,28 @@ The teacher's result for every word form of tiers A, B, C and E is stored in [`d
 
 The student can only be as good as the teacher's text. What it adds is one model for every language and script, no language tag, and an answer for words the tables have never seen.
 
+### Result of the first run (2026-12-12)
+
+Three hours on two T4 GPUs (33,810 steps, 8 passes over the data, loss per character 4.21 → 1.09; the floor with label smoothing is about 1.04). Evaluated on 400 held-out FLORES-200 rows (4,342 sentences in 11 language–script columns); 18.4% of their running words never occurred in training.
+
+| Measure | Value |
+|---|---:|
+| Letters inside the MST alphabet (T1) | 99.999% |
+| Agreement with the teacher, chrF | 93.82 |
+| Sentences identical to the teacher's | 31.6% |
+| Convergence (T3), student | 32.30 |
+| Convergence (T3), teacher, same rows | 32.15 |
+
+Agreement with the teacher by language: Uzbek 97.4 · Tatar 97.1 · Turkish 96.9 · Azerbaijani 96.4 · Kazakh 95.9 · Bashkir 95.6 · Kyrgyz 94.1 · Crimean Tatar 92.3 · Turkmen 91.0 · Uyghur 89.2 · South Azerbaijani in Arabic script 86.1.
+
+The student reproduces the teacher and is slightly more convergent than it. Its mistakes are therefore mostly the teacher's: Uzbek `ikkita` → `ikide`, Turkish `-iyor` forms (`gidiyorum` → `ketedimin`), Kazakh `кітапханаға` → `kitüpxanağa`. Files: [`student/v0/`](student/v0) (`mst_student.pt`, `config.json`, `eval.json`, `samples.txt`).
+
+### In the browser
+
+[`index.html`](index.html) is the translator page of the site: <https://overlordbyte.github.io/mst/translator/>. `student/export_onnx.py` turns the model into two ONNX files (an encoder, and a decoder that is called once per character and reuses its earlier work) and checks that decoding with them gives the same text as PyTorch. The page uses the 8-bit version (27 MB instead of 106 MB; 66 of 67 test sentences identical to the full model) with ONNX Runtime Web, which is vendored in `assets/vendor/onnxruntime-web/`. Measured in a headless browser on a two-core machine: 212 characters in 1.2 seconds.
+
+Input written with a plain apostrophe (`paypog'im`) is rewritten to the letter used in the training text (`paypogʻim`) before translation; without that the model translates Uzbek noticeably worse.
+
 ## Not done yet
 
 - Tags without an MST form: about 3% of running words; the most frequent are clitics, `prc_irre`, `gpr_impf`, `ger_abst`, `ger_pres`, `gpr_aor`.

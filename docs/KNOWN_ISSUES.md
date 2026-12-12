@@ -23,7 +23,8 @@ Status words: **open**, **in progress**, **blocked** (needs someone other than t
 | B4 | **Tags without an MST suffix.** | 2.6% of running words; most frequent: clitics, `prc_irre`, `unk`, `gpr_impf`, `ger_abst`, `ger_pres`, `gpr_aor`, `ger1`, `barb`, `ger2`, `prc`, `ger_aor`, `gpr_fut2`, `advl`. Counts are in `translator/eval/convergence_teacher_v1.json`. | Vote a suffix for each, map it in `gen()` of `teacher.py`. | open |
 | B5 | **Weak analysers.** | Share of running words analysed: Azerbaijani 43%, Turkmen 59%, Crimean Tatar 68%, Nogai 57%, Khakas 32%, Altai 31% (others 69–98%). | Use the analyser of the closest language as a second try (Turkish for Azerbaijani and Gagauz), or train a neural analyser on the strong ones. | open |
 | B6 | **Lexical transfer is tiny.** | 542 words. A looser table raised T3 to 32.01 but replaced words wrongly (Tatar `da` → `sonran`, Uyghur `bar` → `get`, Kyrgyz `ar` → `nan`). | Transfer only with context, which is what B1 teaches the student. | open |
-| B7 | **Apostrophe variants.** The tables write Uzbek `gʻ`, `oʻ` with U+02BB; people type `'` or `’`. Those spellings are not found in the word table, and the student has rarely seen them. | `oyogʻim` is in the table, `oyog'im` is not. | Normalise all apostrophe forms to one in training and at input, and add the variants as training noise. | open |
+| B12 | **Turkish `-iyor` forms and several compound loans come out wrong.** | `gidiyorum` → `ketedimin`, `yaşıyorum` → `yaşıarum`; Kazakh `кітапханаға` → `kitüpxanağa`; Turkmen `gowy` → `qovu`. | Tag mapping for the Turkish progressive; check loans with `-xana`; transfer for `gowy`. | open |
+| B7 | **Apostrophe variants.** The tables write Uzbek `gʻ`, `oʻ` with U+02BB; people type `'` or `’`. Those spellings are not found in the word table, and the student has rarely seen them. | `oyogʻim` is in the table, `oyog'im` is not. | Input is normalised since student v0 (`normalise()` in `model.py`, same rule in the page): with a plain apostrophe `Mening ikkita paypog'im bor` gave `paypogim bor`, normalised it gives `paypağım bar`. Still to do: the same normalisation and noise in training. | in progress |
 | B8 | **The student copies the teacher.** It cannot be better than the teacher's text except on unseen words. Trained on 1.19 million sentences of tiers A, B, C, E only. | `translator/student/train.py` | B1; B11. | open |
 | B9 | **Names, numbers with suffixes, abbreviations and Russian words inside Cyrillic text** are converted like ordinary words. | Not measured. | Measure on a sample; protect names and foreign words. | open |
 | B10 | **Unseen words are only respelled.** A word the model has never seen keeps its own root even if MST prefers another word for that meaning. | By design of a character model. | B1. | open |
@@ -55,7 +56,7 @@ Status words: **open**, **in progress**, **blocked** (needs someone other than t
 |---|---|---|---|
 | E1 | The published site is about 385 MB of the 1 GB that GitHub Pages allows; every dictionary version adds about 210 MB of lookup files. | Keep the lookup of the latest version only on the site; older versions as release assets. | open |
 | E2 | Continuing training from an earlier model is not implemented; every run starts from zero. | `--init` option in `train.py`; attach the earlier notebook output as input. | open |
-| E3 | The browser translator does not exist yet. | Export to ONNX with a cached decoder, page `translator/index.html`, test in a headless browser. | in progress |
+| E3 | The browser model is 8-bit; one of 67 test sentences differs from the full model by a letter. Runs on one thread because GitHub Pages cannot send the headers that browser threads need. | Compare 8-bit and full on a larger sample; try WebGPU. | open |
 | E4 | Two GPUs are used through `DataParallel`, which is inefficient. | Distributed training or one GPU with larger batches. | open |
 | E5 | The dictionary pipeline needs word lists (`mst_out/vocab`) that are not in the repository. | They are rebuilt by `vocab.py` and `apply_translit.py`; document timing after the next rebuild. | open |
 
@@ -64,5 +65,6 @@ Status words: **open**, **in progress**, **blocked** (needs someone other than t
 | # | Item | Fixed in |
 |---|---|---|
 | | Words that occur only in held-out sentences leaked into training as one-word examples | commit `6fa4dba` |
+| | No browser translator | `translator/index.html`, `export_onnx.py` (2026-12-13) |
 | | Tiers D and F existed only outside the repository | `data` branch, `tpc-v1.0.0/` (2026-12-13) |
 | | Teacher scripts could not run from the repository alone | `translator/setup_workdir.py`, `translator/data/gold/`, `translator/data/an/` (2026-12-13) |

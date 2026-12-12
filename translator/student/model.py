@@ -18,7 +18,12 @@ class Net(nn.Module):
         tin, tout = tgt[:, :-1], tgt[:, 1:]; lg = s.decode(s.encode(src), src, tin)
         loss = F.cross_entropy(lg.reshape(-1, s.V).float(), tout.reshape(-1), ignore_index=PAD, label_smoothing=0.1, reduction='sum')
         return loss.unsqueeze(0), (tout != PAD).sum().unsqueeze(0)
-def ids(text, stoi, maxlen=256): return [stoi.get(ch, UNK) for ch in text[:maxlen]]
+import re as _re
+_APOS = _re.compile("(?<=[oOgG])['’‘`ʼ]")
+def normalise(text):
+    """Input clean-up shared by every way of running the model: Uzbek oʻ and gʻ typed with a plain apostrophe are written with U+02BB, as in the training text."""
+    return _APOS.sub('ʻ', text)
+def ids(text, stoi, maxlen=256): return [stoi.get(ch, UNK) for ch in normalise(text)[:maxlen]]
 def batch(seqs, bos_eos=False):
     n = max(len(x) for x in seqs) + (2 if bos_eos else 0); out = torch.zeros((len(seqs), n), dtype=torch.long)
     for i, x in enumerate(seqs):

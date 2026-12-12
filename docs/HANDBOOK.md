@@ -16,7 +16,8 @@ Modern Standard Turkic (MST) is a written standard meant to be readable by speak
 | MST Dictionary (lexicon + lookup for 7,771,615 word forms) | v0.1 | [`dictionary/v0.1/`](../dictionary/v0.1/) and the site | published |
 | Grammar (function words, suffixes) | v0.2 draft | [`translator/grammar_v0.2_draft.json`](../translator/grammar_v0.2_draft.json), [`translator/README.md`](../translator/README.md) | draft, not a published standard yet |
 | Teacher (rule-based converter) | v1 draft | [`translator/teacher/`](../translator/teacher/) | convergence T3 = 31.50 |
-| Student (neural translator) | v0 | [`translator/student/`](../translator/student/) | first training run on Kaggle, 2026-12-12 |
+| Student (neural translator) | v0 | [`translator/student/v0/`](../translator/student/v0/) | trained 2026-12-12; agreement with the teacher 93.8 chrF |
+| Translator page | experimental | [`translator/index.html`](../translator/index.html), <https://overlordbyte.github.io/mst/translator/> | student v0 in the browser |
 | Site | | <https://overlordbyte.github.io/mst/> | GitHub Pages, served from the root of `main` |
 
 Owner: GitHub `overlordbyte`, Kaggle `abdurakhmon04`.
@@ -69,7 +70,6 @@ Code comments are mostly in Uzbek; documentation is in English.
 | Full private build, including sources that may not be redistributed | 3.2 GB | build machine only | rerun the dataset pipeline without the public filter |
 | Word lists per language (`mst_out/vocab`, `vocab_cta`) | 174 MB | build machine only | `dictionary/scripts/vocab.py`, `apply_translit.py` |
 | Kaggle notebook `mst-student-v0` | | private in the owner's Kaggle account | section 6.4 gives its complete content |
-| Trained student weights | about 50 MB | Kaggle output of the notebook version | section 6.5 |
 
 The build machine was a temporary cloud workspace. Treat everything in this table that is marked "build machine only" as lost; all of it can be rebuilt with the scripts.
 
@@ -130,12 +130,14 @@ Free Kaggle accounts get about 30 GPU hours a week and sessions of at most 12 ho
 What `train.py` does: builds training pairs from the repository alone (every sentence of tiers A, B, C, E converted word by word with `translator/data/words`, plus the word table as one-word examples); holds out all FLORES-200 rows and the words that occur only in them; trains a character-level Transformer (6+6 layers, width 384, 25.5 million parameters, no language tag in the input); evaluates on held-out sentences. First run: 1,194,714 sentences + 1,543,596 one-word examples, 1,271 characters, about 3 steps a second on two T4 GPUs, loss 4.21 → 1.10 in 100 minutes (the floor with label smoothing 0.1 is about 1.04). `--tiny` runs a smoke test on a CPU in under a minute.
 
 ### 6.5 Using a trained model
-Put `mst_student.pt` and `config.json` into `translator/student/v0/`, then:
+The files of a model live in `translator/student/<version>/`: `mst_student.pt` (weights), `config.json` (character list, sizes), `eval.json`, `samples.txt`, and the browser files `encoder.int8.onnx`, `decoder.int8.onnx`. Kaggle's download of `mst_student.pt` may arrive named `.zip` (a PyTorch file is a zip archive); rename it, do not unpack it. To use a model:
 ```bash
 python translator/student/translate.py "Mening ikkita paypog'im bor"
 python translator/student/translate.py            # interactive
 ```
-The browser translator (planned as `translator/index.html` on the site) runs the same model with ONNX Runtime Web; the export script and page are added together with the first model.
+**Browser files.** `python translator/student/export_onnx.py --model translator/student/v0 --int8` writes the ONNX files and prints three checks: the largest difference from the PyTorch logits, how many test sentences come out identical, and the time per character. Commit only the `.int8.onnx` files (27 MB); the full-precision files (106 MB) can be rebuilt at any time. Then add `version` and `onnx_bytes` to `config.json` as in `v0`. The page `translator/index.html` loads `student/v0/` by default and another version with `?v=<folder>`.
+
+**Testing the page.** Serve the repository with `python -m http.server` and open `/translator/`; `window.mstTranslate(text)` returns the translation, which makes a headless-browser test a few lines of Playwright.
 
 ### 6.6 Publishing the site
 The site is the repository itself: GitHub Pages serves the root of `main`, `.nojekyll` switches the Jekyll build off. A push to `main` publishes. The dictionary lookup page reads `dictionary/<version>/lookup/<column>.parquet` with HTTP range requests (vendored `hyparquet` 1.35.1 in `assets/vendor/`), so those files must stay sorted and keep their 5,000-row groups; `lookup/index.json` holds the first word of each group. A new dictionary version is a new folder plus an entry in `dictionary/versions.json`; `dictionary/latest/` redirects to the newest.
@@ -152,6 +154,7 @@ T3 is the one measured so far: the same FLORES-200 sentence (2,009 sentences) is
 | 2026-12-12 | dictionary v0.1 lookup | 29.58 | `eval/convergence_v0.1.json` |
 | 2026-12-12 | teacher v0 | 31.29 | `eval/convergence_teacher_v0.json` |
 | 2026-12-12 | teacher v1 | 31.50 | `eval/convergence_teacher_v1.json` |
+| 2026-12-12 | student v0, on 400 held-out rows only (teacher on the same rows: 32.15) | 32.30 | `student/v0/eval.json` |
 
 The target of 40 is provisional: independent translations choose different words, and the closest pair (Bashkir–Tatar) reaches about 45. Add a row for every new converter or model.
 

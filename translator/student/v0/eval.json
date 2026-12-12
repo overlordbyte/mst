@@ -1,0 +1,89 @@
+{
+ "model": "student v0",
+ "trained": "2026-12-12, Kaggle notebook version 381863532, two T4 GPUs, commit e9089b5",
+ "train_sentences": 1194714,
+ "train_examples": 2738310,
+ "eval_sentences": 4342,
+ "steps": 33810,
+ "epochs": 8,
+ "minutes": 183.6,
+ "params_million": 25.5,
+ "vocabulary": 1271,
+ "T1_letters_in_alphabet": 0.99999,
+ "agreement_with_teacher_chrF": 93.82,
+ "exact_match_with_teacher": 0.3155,
+ "T3_convergence_student": 32.3,
+ "T3_convergence_teacher": 32.15,
+ "heldout_words_unseen_in_training": 0.1842,
+ "agreement_by_language": {
+  "azb_Arab": 86.1,
+  "azj_Latn": 96.4,
+  "bak_Cyrl": 95.6,
+  "crh_Latn": 92.3,
+  "kaz_Cyrl": 95.9,
+  "kir_Cyrl": 94.1,
+  "tat_Cyrl": 97.1,
+  "tuk_Latn": 91.0,
+  "tur_Latn": 96.9,
+  "uig_Arab": 89.2,
+  "uzn_Latn": 97.4
+ },
+ "loss_log_excerpt": [
+  [
+   500,
+   4.2054,
+   2.7
+  ],
+  [
+   4000,
+   1.9252,
+   21.4
+  ],
+  [
+   4500,
+   1.7207,
+   24.1
+  ],
+  [
+   5000,
+   1.5697,
+   26.7
+  ],
+  [
+   9500,
+   1.1632,
+   50.7
+  ],
+  [
+   19000,
+   1.1048,
+   101.2
+  ],
+  [
+   24500,
+   1.097,
+   130.4
+  ],
+  [
+   32500,
+   1.0873,
+   173.1
+  ],
+  [
+   33000,
+   1.087,
+   175.7
+  ],
+  [
+   33500,
+   1.0874,
+   178.4
+  ]
+ ],
+ "note": "Evaluation on 400 held-out FLORES-200 rows. T3 here is on those 400 rows and 10 languages, so it is not the same number as the 2,009-row figure in the roadmap. loss_log_excerpt: [step, loss per character, minutes]. Copied from the notebook output; the full eval.json stays in the Kaggle output.",
+ "onnx_int8": {
+  "bytes": 26972687,
+  "same_output_as_pytorch": "66 of 67 test sentences",
+  "ms_per_character_one_thread": 2.4
+ }
+}
