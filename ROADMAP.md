@@ -10,7 +10,7 @@ A program that takes text in any Turkic language, in any script, without being t
 |---|---|---|---:|---:|
 | T1 | Rule compliance | share of output words that use only the 34 letters and obey the harmony rules | 100% (lookup v0.1) | 100% |
 | T2 | Lexicon consistency | a lexicon word always comes out in its lexicon form | not measured | ≥ 99% |
-| T3 | Convergence | the same sentence translated from different languages gives the same MST sentence (mean pairwise chrF, 2,009 FLORES-200 sentences, 10 languages) | 29.6 (transliteration alone: 23.4) | ≥ 40 |
+| T3 | Convergence | the same sentence translated from different languages gives the same MST sentence (mean pairwise chrF, 2,009 FLORES-200 sentences, 10 languages) | 31.5 (teacher v1; lookup v0.1: 29.6; transliteration alone: 23.4) | ≥ 40 |
 | T4 | Comprehension | speakers of five different Turkic languages understand MST text without training | not measured | ≥ 80% of test questions |
 | T5 | Coverage | every input word gets an output; no language tag needed | lookup only | all 41 language–script varieties |
 
@@ -26,16 +26,16 @@ No text exists in MST, so a neural model has nothing to learn from. The plan the
 |---|---|---|---|---|
 | M0 | Dictionary v0.1 | lexicon, lookup for 7.77 million word forms, standard v0.1, site | published | **done** |
 | M1 | Grammar v0.2 | function words (pronouns, postpositions, conjunctions, numerals), noun and verb morphology, each form chosen by the double-majority vote; a table from Apertium morphological tags to MST suffixes | `standard/v0.2/` published; every tag that covers ≥ 0.1% of running words has an MST form | **draft** in [`translator/`](translator/README.md) |
-| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | **v0**: T3 = 31.29 |
-| M3 | Synthetic corpus v1 | every sentence of the Turkic Parallel Collection paired with its MST version; multi-way rows share one MST sentence chosen by vote | ≥ 10 million pairs; sample of 500 pairs read | planned |
-| M4 | Student v1 | byte-level sequence model trained on Kaggle GPUs; weights under an open licence | T1, T2, T3, T5 measured on held-out FLORES devtest; better than the teacher on unknown words | planned |
+| M2 | Teacher v1 | analyser-based converter for the languages whose analyser covers ≥ 80% of running words; 300 reviewed test sentences | T1 = 100%, T3 measured and above the v0.1 baseline for every language pair | **v1 draft**: T3 = 31.50 |
+| M3 | Synthetic corpus v1 | every sentence of the Turkic Parallel Collection paired with its MST version; multi-way rows share one MST sentence chosen by vote | ≥ 10 million pairs; sample of 500 pairs read | **first pass**: word table for tiers A, B, C, E (1.62 million word forms) |
+| M4 | Student v1 | byte-level sequence model trained on Kaggle GPUs; weights under an open licence | T1, T2, T3, T5 measured on held-out FLORES devtest; better than the teacher on unknown words | **v0**: training script in [`translator/student/`](translator/student) |
 | M5 | Translator v1.0 | reviewed with native speakers (T4); translator page on the site running in the browser | all five targets met for the ten largest languages | planned |
 
 ## Findings so far
 
 - **Morphological analysers.** The Apertium finite-state analysers distributed with TurkicNLP load with a pure-Python reader. Share of running words they analyse (8,000 most frequent forms per language): tur 90% · uzb 87% · kaz 93% · aze 43% · tat 96% · kir 90% · uig 98% · bak 89% · tuk 59% · crh 68% · kaa 86% · chv 93% · sah 82% · tyv 93% · kjh 32% · alt 31% · gag 69% · kum 70% · nog 57% · krc 77%. The tag set is shared across languages, so one tag-to-suffix table serves all of them. Azerbaijani, Turkmen, Crimean Tatar, Khakas and Altai need another route or a better analyser.
 - **Licences.** NLLB weights are CC BY-NC and are not used. Apertium data is GPL-3.0; it is used as a tool to produce training data and is not shipped in the model.
-- **Compute.** Training runs on the project owner's Kaggle account (30 GPU hours a week). The account must be phone-verified before GPUs and internet access can be used in notebooks.
+- **Compute.** Training runs on the project owner's Kaggle account (30 GPU hours a week). The account is phone-verified, so GPUs and internet access work in notebooks.
 
 ## Files
 

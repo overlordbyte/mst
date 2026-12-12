@@ -1,6 +1,6 @@
 # Translator (stage 2, in progress)
 
-Plan and targets: [`../ROADMAP.md`](../ROADMAP.md). This folder holds the working state of milestones M1 (grammar v0.2) and M2 (the rule-based teacher). Nothing here is a released version yet.
+Plan and targets: [`../ROADMAP.md`](../ROADMAP.md). This folder holds the working state of milestones M1 (grammar v0.2), M2 (the rule-based teacher) and the first pass through M3 and M4 (teacher output for the corpus, student model). Nothing here is a released version yet.
 
 ## Where it stands
 
@@ -8,16 +8,20 @@ Plan and targets: [`../ROADMAP.md`](../ROADMAP.md). This folder holds the workin
 |---|---:|
 | transliteration only | 23.4 |
 | dictionary v0.1 lookup, word by word | 29.58 |
-| teacher v0 (this folder) | **31.29** |
+| teacher v0 | 31.29 |
+| teacher v1 (this folder) | **31.50** |
 
-Convergence is the mean pairwise chrF between the MST outputs of the same sentence from ten languages (2,009 FLORES-200 sentences). In the teacher v0 run, 11.1% of running words came from the function-word table, 18.5% from the lexicon, 49.1% from morphological analysis (lexicon stem plus MST suffixes) and 21.3% fell back to the v0.1 lookup.
+Convergence is the mean pairwise chrF between the MST outputs of the same sentence from ten languages (2,009 FLORES-200 sentences). In the teacher v1 run, 11.1% of running words came from the function-word table, 18.4% from the lexicon, 51.8% from morphological analysis (MST stem plus MST suffixes), 0.1% from lexical transfer and 18.6% fell back to the v0.1 lookup. Result file: [`eval/convergence_teacher_v1.json`](eval/convergence_teacher_v1.json).
+
+What changed from v0 to v1: more tags have an MST form (evidential, ability, participles, verbal nouns, copula and question clitics); a lemma missing from the lexicon gets its stem from the neural normaliser instead of sending the whole word to the lookup; a strict lexical transfer table (542 words) replaces a word by the primary MST word of its meaning. A looser transfer table reached 32.01 but replaced words wrongly (Tatar `da`, Uyghur `bar`), so it was rejected.
 
 ## How the teacher converts a word
 
 1. Function word → its MST form from the table below.
 2. Word in the voted lexicon → its lexicon form.
 3. Otherwise the Apertium analyser gives lemma and tags (`gözlerini` → `göz<n><pl><px3sp><acc>`). The lemma is replaced by its MST stem, each tag by its MST suffix, and the word is generated with the rules below (`közlerini`).
-4. If a tag has no MST form yet, the v0.1 lookup form is used.
+4. A lemma that is in neither table gets its stem from the neural normaliser of dictionary v0.1.
+5. If a tag has no MST form yet, the v0.1 lookup form is used.
 
 ## Grammar v0.2, draft decisions
 
@@ -108,12 +112,21 @@ Suffixes (`voted` is the raw result of the vote; `MST` the form used, which diff
 | P1PL | ız | **-mIz** | 0.843 | tur:ız azj:ıq tuk:ıs uzn:miz uig:miz kaz:mız kir:bız tat:bız bak:bız crh:mız kaa:mız |
 | P2PL | sıız | **-sIz** | 0.796 | tur:sınız azj:sınız tuk:sıñız uzn:siz uig:silər kaz:sız kir:sıñar tat:sız bak:hığız crh:sız kaa:sız |
 
+## Student v0 (first pass)
+
+The teacher's result for every word form of tiers A, B, C and E is stored in [`data/words/`](data/words) (one Parquet file per language column: `word`, `mst`, `src`; 1,620,624 word forms). By running words, 50.0% come from morphological analysis, 17.7% from the lexicon, 7.6% from function words, 0.2% from transfer and 24.6% from the v0.1 lookup.
+
+[`student/train.py`](student/train.py) builds the training pairs from this repository alone (each sentence of tiers A, B, C, E converted word by word with that table, plus the table itself as one-word examples), holds out the FLORES-200 rows, trains a character-level Transformer ([`student/model.py`](student/model.py); 6+6 layers, width 384, about 25 million parameters, no language tag in the input) and writes `mst_student.pt`, `config.json`, `eval.json` and `samples.txt`. `eval.json` reports rule compliance (T1), agreement with the teacher (chrF and exact match) and convergence (T3) for student and teacher on the same held-out sentences.
+
+The student can only be as good as the teacher's text. What it adds is one model for every language and script, no language tag, and an answer for words the tables have never seen.
+
 ## Not done yet
 
-- Tags without an MST form: evidential, habitual past, ability, several participles and verbal nouns, clitics other than the copula.
-- Words whose lemma is not in the lexicon keep the v0.1 form.
-- No lexical transfer yet: a content word keeps its own root even when the lexicon has a primary MST word for the meaning.
+- Tags without an MST form: about 3% of running words; the most frequent are clitics, `prc_irre`, `gpr_impf`, `ger_abst`, `ger_pres`, `gpr_aor`.
+- The teacher works word by word, so an ambiguous form gets one analysis regardless of context (Azerbaijani `ağacı`: accusative or possessive).
+- Lexical transfer covers 542 words; most content words keep their own root.
 - The Azerbaijani analyser covers 43% of running words, so Azerbaijani leans on the lookup.
+- Tiers D and F of the collection are not in this repository yet, so the student trains on about 1.2 million sentences, not on the whole collection.
 - Function words and suffix decisions have not been reviewed by native speakers.
 
 ## Run
@@ -123,4 +136,6 @@ pip install turkicnlp pyhfst
 python3 teacher/analyse.py 50000      # morphological analyses of frequent word forms
 python3 teacher/grammar.py            # function words and suffixes by vote
 python3 teacher/teacher.py            # converts FLORES and prints convergence
+python3 teacher/build_words.py        # teacher output for every word form -> data/words/
+python3 student/train.py --hours 2.5 --out out     # GPU; --tiny for a CPU smoke test
 ```

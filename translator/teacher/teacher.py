@@ -6,7 +6,7 @@ TT = _os.environ.get('TPC_ROOT', '.')   # ishchi katalog: public_out/, mst_out/ 
 
 import re, sys, json, math, collections
 import pyarrow.parquet as pq
-sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'dictionary', 'scripts')); sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'eval'))
+sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'dictionary', 'scripts')); sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'eval'))
 from translit import translit, VOW
 from engine import unit, nsim
 from grammar import FW, SUF, attach, MST_WITH, FW_TABLE
@@ -30,9 +30,25 @@ def load_gold():
         put((unit(r.lang), r.cta), r.mst, ek.at[r.entry_id, 'prio'])
     return {k: v[0] for k, v in g.items()}
 
+def load_transfer(min_lang=4, min_score=1.0):
+    """Leksik ko'chirish: so'z faqat bitta asosiy MST so'ziga ega kontsept(lar)da variant bo'lsa, o'zagi o'sha asosiy so'zga almashtiriladi.
+    Shartlar: so'z hech bir kontseptda asosiy sinfga kirmaydi; u kamida ikkita kontsept qatorida uchraydi va ularning barchasida asosiy so'z bir xil; asosiy so'z >= min_lang til va S >= min_score bilan yutgan."""
+    e = pq.read_table(f'{OUT}/gold_entries.parquet').to_pandas(); p = pq.read_table(f'{OUT}/gold_pairs.parquet').to_pandas()
+    c = e[e.source.str.startswith('concepts') & e.gloss_en.map(lambda g: isinstance(g, str) and len(g) > 1)]
+    prim = {r.src_id: r.mst for r in c[(c['rank'] == 0) & (c.method != 'single') & (c.n_lang >= min_lang) & (c.score_S >= min_score)].itertuples()}
+    info = c.set_index('entry_id')[['src_id', 'rank']]; mem = collections.defaultdict(set)
+    for r in p[p.entry_id.isin(info.index)].itertuples():
+        mem[(unit(r.lang), r.cta)].add((info.at[r.entry_id, 'src_id'], int(info.at[r.entry_id, 'rank'])))
+    out = {}
+    for k, v in mem.items():
+        if len(k[1]) < 3 or len(v) < 2 or any(rk == 0 for _, rk in v) or any(sid not in prim for sid, _ in v): continue      # kamida ikkita mustaqil kontsept qatori bir xil asosiy so'zni ko'rsatishi kerak
+        ps = {prim[sid] for sid, _ in v}
+        if len(ps) == 1 and len(next(iter(ps))) >= 3: out[k] = next(iter(ps))
+    return out
+
 class Teacher:
-    def __init__(s, cols, words=None):
-        s.gold = load_gold(); s.an = {}; s.freq = {}; s.lk = {}; s.stats = collections.Counter()
+    def __init__(s, cols, words=None, transfer=True, neural=True):
+        s.gold = load_gold(); s.an = {}; s.freq = {}; s.lk = {}; s.stats = collections.Counter(); s.tr = load_transfer() if transfer else {}; s.nn = {}; missing = collections.defaultdict(set)
         for c in cols:
             t = pq.read_table(f'{AN_DIR}/{c}.parquet').to_pandas(); s.an[c] = dict(zip(t.word, t.an)); s.freq[c] = dict(zip(t.word, t.freq))
             need = set(words[c]) if words else set(t.word); lem = set()
@@ -40,12 +56,23 @@ class Teacher:
                 for x in a.split('\t'):
                     if '<' in x: lem.add(x[:x.index('<')].lower())
             k = pq.read_table(f'{OUT}/lookup_ref/{c}.parquet', columns=['word', 'mst']).to_pandas(); k = k[k.word.isin(need | lem)]; s.lk[c] = dict(zip(k.word, k.mst))
+            for x in lem:
+                if x not in s.lk[c]:
+                    lc = cta(x, c)
+                    if lc and (unit(c[:3]), lc) not in s.gold: missing[c].add(lc)
+        if neural and missing:                                   # lug'atda ham, datasetda ham yo'q o'zaklar: neyron model
+            import tagger; model, L, LAB = tagger.load_model()
+            for c, ws in missing.items():
+                ws = sorted(w for w in ws if all(ch in tagger.CH for ch in w) and len(w) <= 28)
+                for w, (m, pp) in zip(ws, tagger.predict(model, L, LAB, ws, unit(c[:3]))): s.nn[(unit(c[:3]), w)] = m
     # ---- tahlilni tanlash
     def pick(s, col, an):
         lang = unit(col[:3]); best = None
         for a in an.split('\t'):
             if '<' not in a: continue
-            main, *cl = a.split('+'); lemma = main[:main.index('<')]; tags = re.findall(r'<([^>]+)>', main); lc = cta(lemma, col)
+            main, *cl = a.split('+')
+            if '<' not in main: continue
+            lemma = main[:main.index('<')]; tags = re.findall(r'<([^>]+)>', main); lc = cta(lemma, col)
             sc = math.log10(s.freq[col].get(lemma.lower(), 0) + 1) + (1.5 if (lang, lc) in s.gold or (lang, lc) in FW else 0) + (0.6 if tags and tags[0] in CLOSED else 0) - 0.08 * len(tags) - 0.7 * len(cl) - (0.3 if 'p3' in tags and 'pl' in tags else 0)
             if best is None or sc > best[0]: best = (sc, lemma, tags, cl)
         return best
@@ -73,7 +100,7 @@ class Teacher:
             if 'ifi' in tags:
                 p, n, _ = s.pers(tags, 0); return attach('idi', s.SET2[(p, n)])
             raise Unmapped('cop')
-        stem = FW.get((lang, lc)) or s.gold.get((lang, lc)) or s.lk[col].get(lemma.lower())
+        stem = FW.get((lang, lc)) or s.tr.get((lang, lc)) or s.gold.get((lang, lc)) or s.lk[col].get(lemma.lower()) or s.nn.get((lang, lc))
         if not stem: raise Unmapped('stem')
         w = stem; prev = None; i = 0; seen_person = False
         while i < len(tags):
@@ -113,6 +140,21 @@ class Teacher:
             elif t == 'abe': w = attach(w, 'sIz')
             elif t == 'ord': w = attach(w, 'IncI')
             elif t == 'comp': w = attach(w, 'rAQ')
+            elif t in ('prc1', 'prc_past', 'ger_pabs'): w = attach(w, 'GAn')
+            elif t == 'evid':
+                p, n, frm = s.pers(tags, i); seen_person = True; w = attach(attach(w, 'GAn'), s.SET1[(p, n)])
+            elif t == 'ger_abst':
+                if lang not in ('uzn', 'uig'): raise Unmapped(t)
+                w = attach(w, 'mA')
+            elif t == 'abil':
+                if prev == 'neg': raise Unmapped('neg+abil')
+                w = attach(w, 'A') + ' al'
+            elif t == 'gpr_fut2':
+                if lang not in ('tat', 'bak'): raise Unmapped(t)
+                w = attach(w, 'AcAQ')
+            elif t == 'fut_plan': w = attach(w, 'mAQçI')
+            elif t == 'ger_perf': w = attach(w, 'GAnlIQ')
+            elif t == 'gpr_ppot': w = attach(w, 'ArlIQ')
             elif t == 'neg': w = attach(w, 'mA')
             elif t == 'pass': w = w + ('n' if w[-1] in VOW and 'l' in w[-3:] else 'l') if w[-1] in VOW else attach(w, 'In' if w[-1] == 'l' else 'Il')
             elif t == 'coop': w = attach(w, 'Iş')
@@ -135,15 +177,19 @@ class Teacher:
             prev = t
         for c in cl:                                               # klitikalar: bog'lama shaxs qo'shimchasi
             ct = re.findall(r'<([^>]+)>', c)
-            if 'cop' in ct and 'aor' in ct:
+            if 'cop' in ct and ('aor' in ct or 'pres' in ct):
                 p, n, _ = s.pers(ct, 0); w = attach(w, s.SET1[(p, n)])
-                if 'gm' in ct: w = attach(w, 'DIr')
+                if 'gm' in ct or (p == 'p3' and re.search(r'[dt][ıiuü]r$', word_cta)): w = attach(w, 'DIr')
+            elif 'cop' in ct and 'ifi' in ct:
+                p, n, _ = s.pers(ct, 0); w = w + ' ' + attach('idi', s.SET2[(p, n)])
+            elif 'post' in ct and re.match(r'l[ıiuü]', cta(c[:c.index('<')], col) or ''): w = attach(w, 'lI')
             elif 'qst' in ct: w = w + ' mı'
             else: raise Unmapped('clitic')
         return w
     def convert(s, col, word):
         lang = unit(col[:3]); c = cta(word, col)
         if (lang, c) in FW: s.stats['fw'] += 1; return FW[(lang, c)]
+        if (lang, c) in s.tr: s.stats['transfer'] += 1; return s.tr[(lang, c)]
         if (lang, c) in s.gold: s.stats['lexicon'] += 1; return s.gold[(lang, c)]
         an = s.an[col].get(word)
         if an:
@@ -163,14 +209,14 @@ if __name__ == '__main__':
     for r in rows:
         for c in C.COLS:
             if r.get(c): need[c].update(C.low(w, c) for w in C.TOK.findall(r[c]))
-    T = Teacher(C.COLS, need)
+    import os; T = Teacher(C.COLS, need, transfer=os.environ.get('TRANSFER', '1') == '1', neural=os.environ.get('NEURAL', '1') == '1')
     score, pairs = C.measure(lambda c, ws: [T.convert(c, w) for w in ws], rows)
     tot = sum(v for k, v in T.stats.items() if not k.startswith('unmapped'))
-    print(f'YAQINLASHUV: o\'qituvchi v0 = {score}  (transliteratsiya 23.4, lug\'at v0.1 29.58)')
+    print(f'YAQINLASHUV: o\'qituvchi = {score}  (v0 31.29, lug\'at v0.1 29.58, transliteratsiya 23.4) | ko\'chirish jadvali: {len(T.tr):,} | neyron o\'zaklar: {len(T.nn):,}')
     print('manba ulushi:', {k: f'{v/tot:.1%}' for k, v in T.stats.items() if not k.startswith('unmapped')})
     print('eng ko\'p xaritalanmagan teglar:', [(k[9:], v) for k, v in T.stats.most_common(40) if k.startswith('unmapped')][:14])
     best = sorted(pairs.items(), key=lambda kv: -kv[1]); print('juftlar:', best[:4], '...', best[-3:])
     r = rows[3]
     for c in ('tur_Latn', 'uzn_Latn', 'kaz_Cyrl', 'tat_Cyrl', 'azj_Latn'):
         print(c[:3], '|', ' '.join(T.convert(c, C.low(w, c)) for w in C.TOK.findall(r[c]))[:230])
-    json.dump({'teacher_v0': score, 'pairs': pairs, 'sources': dict(T.stats)}, open(TT + '/teacher/convergence_teacher_v0.json', 'w'), indent=1)
+    json.dump({'teacher': score, 'pairs': pairs, 'sources': dict(T.stats), 'transfer_entries': len(T.tr)}, open(TT + '/teacher/convergence_teacher_' + os.environ.get('TAG', 'v1') + '.json', 'w'), indent=1)

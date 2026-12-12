@@ -22,7 +22,7 @@ def analyser(lang):
 if __name__ == '__main__':
     extra = {}
     try:
-        sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'eval')); import convergence as C
+        sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__))); sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'eval')); import convergence as C
         for r in C.load_rows():
             for c in C.COLS:
                 if r.get(c): extra.setdefault(c, set()).update(C.low(w, c) for w in C.TOK.findall(r[c]))
