@@ -1,0 +1,142 @@
+{
+ "tur": {
+  "col": "tur_Latn",
+  "file": "tur.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.839,
+  "tokens_analysed": 0.901
+ },
+ "uzb": {
+  "col": "uzn_Latn",
+  "file": "uzb.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.77,
+  "tokens_analysed": 0.87
+ },
+ "kaz": {
+  "col": "kaz_Cyrl",
+  "file": "kaz.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.871,
+  "tokens_analysed": 0.926
+ },
+ "aze": {
+  "col": "azj_Latn",
+  "file": "aze.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.236,
+  "tokens_analysed": 0.432
+ },
+ "tat": {
+  "col": "tat_Cyrl",
+  "file": "tat.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.902,
+  "tokens_analysed": 0.956
+ },
+ "kir": {
+  "col": "kir_Cyrl",
+  "file": "kir.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.788,
+  "tokens_analysed": 0.902
+ },
+ "uig": {
+  "col": "uig_Arab",
+  "file": "uig.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.935,
+  "tokens_analysed": 0.976
+ },
+ "bak": {
+  "col": "bak_Cyrl",
+  "file": "bak.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.833,
+  "tokens_analysed": 0.892
+ },
+ "tuk": {
+  "col": "tuk_Latn",
+  "file": "tuk.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.461,
+  "tokens_analysed": 0.594
+ },
+ "crh": {
+  "col": "crh_Latn",
+  "file": "crh.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.65,
+  "tokens_analysed": 0.677
+ },
+ "kaa": {
+  "col": "kaa_Latn",
+  "file": "kaa.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.785,
+  "tokens_analysed": 0.862
+ },
+ "chv": {
+  "col": "chv_Cyrl",
+  "file": "chv.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.868,
+  "tokens_analysed": 0.932
+ },
+ "sah": {
+  "col": "sah_Cyrl",
+  "file": "sah.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.685,
+  "tokens_analysed": 0.817
+ },
+ "tyv": {
+  "col": "tyv_Cyrl",
+  "file": "tyv.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.862,
+  "tokens_analysed": 0.932
+ },
+ "kjh": {
+  "col": "kjh_Cyrl",
+  "file": "kjh.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.198,
+  "tokens_analysed": 0.325
+ },
+ "alt": {
+  "col": "alt_Cyrl",
+  "file": "alt.automorf.hfst",
+  "top": 7324,
+  "types_analysed": 0.109,
+  "tokens_analysed": 0.306
+ },
+ "gag": {
+  "col": "gag_Latn",
+  "file": "gag.automorf.hfst",
+  "top": 2999,
+  "types_analysed": 0.56,
+  "tokens_analysed": 0.69
+ },
+ "kum": {
+  "col": "kum_Cyrl",
+  "file": "kum.automorf.hfst",
+  "top": 2383,
+  "types_analysed": 0.617,
+  "tokens_analysed": 0.7
+ },
+ "nog": {
+  "col": "nog_Cyrl",
+  "file": "nog.automorf.hfst",
+  "top": 1139,
+  "types_analysed": 0.497,
+  "tokens_analysed": 0.571
+ },
+ "krc": {
+  "col": "krc_Cyrl",
+  "file": "krc.automorf.hfst",
+  "top": 8000,
+  "types_analysed": 0.601,
+  "tokens_analysed": 0.769
+ }
+}
