@@ -63,3 +63,15 @@ To add by vote: present-future (-a/-e +dı expected), future, imperative/optativ
 - Ma'lum cheklov: o'qituvchi so'zma-so'z ishlaydi (az `ağacı` -> `ağaçnı`: tushum/egalik noaniqligi kontekstsiz hal bo'lmaydi).
 
 Keyingi qadamlar: (1) Kaggle natijasini tekshirish: o'qituvchi bilan moslik (chrF, aniq moslik), T3 student vs teacher, ko'rilmagan so'zlar. (2) O'qituvchini yaxshilash: xaritalanmagan teglar (clitic, prc_irre, gpr_impf, ger_abst, ger_pres, gpr_aor), ozarbayjon tahlilchisi, kontekst bo'yicha tahlil tanlash. (3) Ko'p tilli qatorlar uchun ovoz berish bilan yagona MST gap (M3). (4) Brauzerda ishlaydigan tarjimon sahifasi (M5): ONNX yoki so'z jadvali + model.
+
+## 2026-12-13 · student v0 natijasi, brauzer tarjimoni, data tarmog'i
+
+- Kaggle Version 1 tugadi (11,196 s): 33,810 qadam, 8 davr, loss 1.087. 400 ta FLORES qatori (4,342 gap): o'qituvchi bilan moslik chrF 93.82, aniq moslik 31.55%, T3 student 32.30 / teacher 32.15, T1 99.999%, ko'rilmagan so'zlar 18.42%.
+- Til bo'yicha moslik: uzn 97.4, tat 97.1, tur 96.9, azj 96.4, kaz 95.9, bak 95.6, kir 94.1, crh 92.3, tuk 91.0, uig 89.2, azb_Arab 86.1.
+- Model repoda: translator/student/v0/ (mst_student.pt, config.json, eval.json, samples.txt, encoder.int8.onnx, decoder.int8.onnx). config.json sha256 (Kaggle'dagi asl): fa2bcbcd...9d94; keyin unga version/onnx_bytes/trained maydonlari qo'shildi.
+- ONNX: to'liq 106 MB (logit farqi 1e-5, 67/67 bir xil), int8 27 MB (66/67 bir xil, 2.4 ms/belgi). Saytda int8. Jonli sahifa tekshirildi: https://overlordbyte.github.io/mst/translator/
+- Apostrof: kirishda [oOgG]dan keyingi ' ’ ‘ ` ʼ -> ʻ (model.py normalise(), sahifada ham). Usiz "paypog'im bor" -> "paypogim bor".
+- D va F qatlamlari: `data` tarmog'i, tpc-v1.0.0/ (36 parquet bo'lagi, 12,946,590 qator, manifest sha256; yangi klon bilan tekshirildi) + 2 ta Excel.
+- Hujjatlar: docs/HANDBOOK.md, KNOWN_ISSUES.md, DECISIONS.md, CHANGELOG.md. translator/setup_workdir.py bilan o'qituvchi repodan qayta tiklanadi (T3 31.5 tasdiqlandi).
+
+Keyingi ish tartibi (KNOWN_ISSUES): B3 (-ta va boshqa qo'shimchalar), B12 (turkcha -iyor), B4 (teglar), B7 (o'qitishda apostrof shovqini), keyin B1 (ko'p tilli qatorlar uchun yagona MST gap) va B11 (D/F so'z jadvali) bilan student v1.
