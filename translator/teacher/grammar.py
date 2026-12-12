@@ -10,6 +10,7 @@ TT = _os.environ.get('TPC_ROOT', '.')   # ishchi katalog: public_out/, mst_out/ 
 import sys, json, collections
 sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'dictionary', 'scripts'))
 from engine import consensus, cluster, class_score, unit, spk, VOW, BACK
+from translit import translit
 L = ['tur', 'azj', 'tuk', 'uzn', 'uig', 'kaz', 'kir', 'tat', 'bak', 'crh', 'kaa']
 
 # ---------------------------------------------------------------- 1. yordamchi so'zlar
@@ -54,6 +55,47 @@ self       kendi öz öz öz öz öz öz üz üz öz öz
 was        idi idi edi edi idi edi ele ide ine edi edi
 evidently  imiş imiş eken ekan ikən eken eken ikən ikən eken eken
 """
+# ---- Kishilik olmoshlarining kelishik shakllari (qo'lda kiritilgan, ona tili egalari tekshirmagan). Tartib L bilan bir xil.
+PRON_COLS = ['tur_Latn', 'azj_Latn', 'tuk_Latn', 'uzn_Latn', 'uig_Arab', 'kaz_Cyrl', 'kir_Cyrl', 'tat_Cyrl', 'bak_Cyrl', 'crh_Latn', 'kaa_Latn']
+PRON_SRC = """
+I.gen      benim mənim meniň mening مېنىڭ менің менин минем минең menim meniń
+I.dat      bana mənə maňa menga ماڭا маған мага миңа миңә maña maǵan
+I.acc      beni məni meni meni مېنى мені мени мине мине meni meni
+I.loc      bende məndə mende menda مەندە менде менде миндә миндә mende mende
+I.abl      benden məndən menden mendan مەندىن менен менден миннән минән menden mennen
+thou.gen   senin sənin seniň sening سېنىڭ сенің сенин синең һинең seniñ seniń
+thou.dat   sana sənə saňa senga ساڭا саған сага сиңа һиңә saña saǵan
+thou.acc   seni səni seni seni سېنى сені сени сине һине seni seni
+thou.loc   sende səndə sende senda سەندە сенде сенде синдә һиндә sende sende
+thou.abl   senden səndən senden sendan سەندىن сенен сенден синнән һинән senden sennen
+he.gen     onun onun onuň uning ئۇنىڭ оның анын аның уның onıñ onıń
+he.dat     ona ona oňa unga ئۇنىڭغا оған - аңа уға oña oǵan
+he.acc     onu onu ony uni ئۇنى оны аны аны уны onı onı
+he.loc     onda onda onda unda ئۇنىڭدا онда анда анда унда onda onda
+he.abl     ondan ondan ondan undan ئۇنىڭدىن одан андан аннан унан ondan onnan
+we.gen     bizim bizim biziň bizning بىزنىڭ біздің биздин безнең беҙҙең bizim bizdiń
+we.dat     bize bizə bize bizga بىزگە бізге бизге безгә беҙгә bizge bizge
+we.acc     bizi bizi bizi bizni بىزنى бізді бизди безне беҙҙе bizni bizdi
+we.loc     bizde bizdə bizde bizda بىزدە бізде бизде бездә беҙҙә bizde bizde
+we.abl     bizden bizdən bizden bizdan بىزدىن бізден бизден бездән беҙҙән bizden bizden
+you.gen    sizin sizin siziň sizning سىزنىڭ сіздің сиздин сезнең һеҙҙең siziñ sizdiń
+you.dat    size sizə size sizga سىزگە сізге сизге сезгә һеҙгә sizge sizge
+you.acc    sizi sizi sizi sizni سىزنى сізді сизди сезне һеҙҙе sizni sizdi
+you.loc    sizde sizdə sizde sizda سىزدە сізде сизде сездә һеҙҙә sizde sizde
+you.abl    sizden sizdən sizden sizdan سىزدىن сізден сизден сездән һеҙҙән sizden sizden
+they.gen   onların onların olaryň ularning ئۇلارنىڭ олардың алардын аларның уларҙың olarnıñ olardıń
+they.dat   onlara onlara olara ularga ئۇلارغا оларға аларга аларга уларға olarğa olarǵa
+they.acc   onları onları olary ularni ئۇلارنى оларды аларды аларны уларҙы olarnı olardı
+they.loc   onlarda onlarda olarda ularda ئۇلاردا оларда аларда аларда уларҙа olarda olarda
+they.abl   onlardan onlardan olardan ulardan ئۇلاردىن олардан алардан алардан уларҙан olardan olardan
+"""
+for _line in PRON_SRC.strip().split('\n'):
+    _n, *_f = _line.split(); FW_SRC += _n + ' ' + ' '.join('-' if f == '-' else (translit(f, c).replace(' ', '') or '-') for f, c in zip(_f, PRON_COLS)) + '\n'
+# Olmosh paradigmasi tekislangan: har katak alohida ovozga qo'yilgan (FW_TABLE dagi 'voted'), so'ng bir kelishik ichida birlik olmoshlari bir xil
+# qolipga keltirilgan, ko'plik olmoshlari esa otlar kabi ovoz bergan qo'shimchalar bilan turlanadi. Ovozdan farq qilgan kataklar: I.gen (menim -> meniñ,
+# lug'at v0.1 dagi shakl), he.dat (ona -> oña), ko'plikdagi qisqa o'g'uz shakllari (biziñ, bizi, olara ...) -> muntazam shakllar.
+PRON_MST = dict(zip([f'{p}.{c}' for p in ('I', 'thou', 'he', 'we', 'you', 'they') for c in ('gen', 'dat', 'acc', 'loc', 'abl')],
+    'meniñ maña meni mende menden seniñ saña seni sende senden onıñ oña onı onda ondan bizniñ bizge bizni bizde bizden sizniñ sizge sizni sizde sizden olarnıñ olarğa olarnı olarda olardan'.split()))
 FW = {}; FW_TABLE = []
 for line in FW_SRC.strip().split('\n'):
     name, *forms = line.split()
@@ -66,6 +108,7 @@ for line in FW_SRC.strip().split('\n'):
         mst = w.most_common(1)[0][0]
     FW_TABLE.append(dict(concept=name, mst=mst, score=round(class_score(best, langs), 3), conf=r['conf'], forms=dict(its), in_class=sorted(l for l, _ in best)))
     back = any(c in BACK for c in mst); mst = mst.translate(str.maketrans('kg', 'qğ')) if back and name in ('exists', 'absent', 'very') else (mst if back else mst.translate(str.maketrans('qğ', 'kg')))   # R5
+    if name in PRON_MST: FW_TABLE[-1]['voted'] = mst; mst = PRON_MST[name]
     FW_TABLE[-1]['mst'] = mst
     for l, f in its: FW[(l, f)] = mst
 MST_WITH = next(x['mst'] for x in FW_TABLE if x['concept'] == 'with')

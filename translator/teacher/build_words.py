@@ -24,7 +24,7 @@ print('so\'z shakllari:', sum(len(v) for v in vocab.values()), f'{time.time()-t0
 for c in tcols:                                                  # tahlillarni to'ldirish
     old = pq.read_table(f'{AN}/{c}.parquet').to_pydict() if os.path.exists(f'{AN}/{c}.parquet') else {'word': [], 'freq': [], 'an': []}
     have = set(old['word']); new = [w for w in vocab[c] if w not in have]
-    tr = analyse.analyser(A2C[c]) if c in A2C else None; an = []
+    tr = analyse.analyser(A2C[c]) if (c in A2C and new) else None; an = []
     for w in new:
         r = []
         if tr is not None:
@@ -33,12 +33,20 @@ for c in tcols:                                                  # tahlillarni t
         an.append('\t'.join(x[0] for x in r[:10]))
     pq.write_table(pa.table({'word': old['word'] + new, 'freq': [int(x) for x in old['freq']] + [int(vocab[c][w]) for w in new], 'an': old['an'] + an}), f'{AN}/{c}.parquet', compression='zstd')
 print('tahlil tugadi', f'{time.time()-t0:.0f}s'); sys.stdout.flush()
-T = teacher.Teacher(tcols, {c: set(v) for c, v in vocab.items()}); tot = collections.Counter(); n = 0
-for c in tcols:
+UZ = dict(zip('абвгдеёжзийклмнопрстуфхцчшъьэюяўқғҳ', 'a b v g d e yo j z i y k l m n o p r s t u f x ts ch sh ʼ _ e yu ya oʻ q gʻ h'.split()))
+def uz_lat(w):                                                   # o'zbek kirill -> lotin: ikkala yozuv bitta jadvaldan foydalanishi uchun
+    return ''.join('ye' if (ch == 'е' and (i == 0 or w[i - 1] in 'аеёиоуэюяўъь')) else UZ.get(ch, ch) for i, ch in enumerate(w)).replace('_', '')
+T = teacher.Teacher(tcols, {c: set(v) for c, v in vocab.items()}); tot = collections.Counter(); n = 0; res = {}
+for c in sorted(tcols, key=lambda c: c == 'uzn_Cyrl'):
     ws = sorted(vocab[c]); T.stats = collections.Counter(); out = []; src = []
     for w in ws:
         before = dict(T.stats); m = T.convert(c, w); out.append(m)
-        src.append(next((k for k in ('fw', 'transfer', 'lexicon', 'analysed', 'fallback') if T.stats.get(k, 0) > before.get(k, 0)), 'fallback'))
+        src.append(next((k.rstrip('2') for k in ('fw', 'transfer', 'lexicon', 'analysed', 'analysed2', 'fallback') if T.stats.get(k, 0) > before.get(k, 0)), 'fallback'))
+    if c == 'uzn_Cyrl' and 'uzn_Latn' in res:                    # kirillcha so'z lotincha jadvalda bo'lsa, o'sha natija olinadi
+        for i, w in enumerate(ws):
+            h = res['uzn_Latn'].get(uz_lat(w))
+            if h: out[i], src[i] = h
+    res[c] = dict(zip(ws, zip(out, src)))
     pq.write_table(pa.table({'word': ws, 'mst': out, 'src': src}), f'{O}/{c}.parquet', compression='zstd'); n += len(ws)
     for s_, w in zip(src, ws): tot[s_] += vocab[c][w]
 K = sum(tot.values()); print(f'jadval: {n:,} so\'z shakli | matndagi ulushlar:', {k: f'{v/K:.1%}' for k, v in tot.items()}, '| hajm MB:', round(sum(os.path.getsize(f) for f in glob.glob(O + '/*.parquet')) / 1e6, 1), f'{time.time()-t0:.0f}s')

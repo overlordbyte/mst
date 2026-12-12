@@ -12,9 +12,10 @@ from engine import unit, nsim
 from grammar import FW, SUF, attach, MST_WITH, FW_TABLE
 OUT = TT + '/mst_out'; AN_DIR = TT + '/teacher/an'
 OGHUZ = {'tur', 'azj', 'tuk', 'gag'}; KIP = {'kaz', 'kir', 'tat', 'bak', 'kaa', 'nog', 'kum', 'krc', 'crh'}
-IGN = set('n np adj adv num prn pers dem itg ind qnt ref recip det post postadv cnjcoo cnjsub cnjadv ij v tv iv vaux top ant cog al m f mf org abbr nom subst attr sg err_orth mistake ltr sp cop frm'.split())
+IGN = set('cl n np adj adv num prn pers dem itg ind qnt ref recip det post postadv cnjcoo cnjsub cnjadv ij v tv iv vaux top ant cog al m f mf org abbr nom subst attr sg err_orth mistake ltr sp cop frm'.split())
 CLOSED = set('prn post postadv cnjcoo cnjsub cnjadv det adv num'.split())
 class Unmapped(Exception): pass
+WHOLE = float(_os.environ.get('WHOLE', '0'))      # so'zning o'zi lemma bo'lgan o'qilishga ustunlik: 1.5 bilan sinaldi, T3 31.61 (0 bilan 31.65), shuning uchun o'chiq
 def cta(w, col): return translit(w, col).replace(' ', '').replace('-', '')
 
 def load_gold():
@@ -66,16 +67,17 @@ class Teacher:
                 ws = sorted(w for w in ws if all(ch in tagger.CH for ch in w) and len(w) <= 28)
                 for w, (m, pp) in zip(ws, tagger.predict(model, L, LAB, ws, unit(c[:3]))): s.nn[(unit(c[:3]), w)] = m
     # ---- tahlilni tanlash
-    def pick(s, col, an):
-        lang = unit(col[:3]); best = None
-        for a in an.split('\t'):
+    def pick(s, col, an, word=None):
+        lang = unit(col[:3]); best = []; alls = an.split('\t'); has_px3 = lang in OGHUZ and any('<px3sp>' in a for a in alls)
+        for a in alls:
             if '<' not in a: continue
             main, *cl = a.split('+')
             if '<' not in main: continue
             lemma = main[:main.index('<')]; tags = re.findall(r'<([^>]+)>', main); lc = cta(lemma, col)
             sc = math.log10(s.freq[col].get(lemma.lower(), 0) + 1) + (1.5 if (lang, lc) in s.gold or (lang, lc) in FW else 0) + (0.6 if tags and tags[0] in CLOSED else 0) - 0.08 * len(tags) - 0.7 * len(cl) - (0.3 if 'p3' in tags and 'pl' in tags else 0)
-            if best is None or sc > best[0]: best = (sc, lemma, tags, cl)
-        return best
+            sc += (3.0 if ('gna_perf' in tags or 'prc_perf' in tags) else 0) + (0.2 if has_px3 and 'px3sp' in tags else 0) + (WHOLE if (word and lemma.lower() == word and tags and tags[0] in ('n', 'adj', 'adv', 'np')) else 0)      # ravishdosh o'qilishi; o'g'uzcha -(s)I: egalik tushumdan ustun
+            best.append((sc, lemma, tags, cl))
+        best.sort(key=lambda x: -x[0]); return best[:4]
     # ---- shaxs qo'shimchalari
     @staticmethod
     def pers(tags, i):
@@ -94,6 +96,11 @@ class Teacher:
         return None
     def gen(s, col, lemma, tags, cl, word_cta):
         lang = unit(col[:3]); lc = cta(lemma, col)
+        if cl and not any(t in ('p1', 'p2', 'p3') for t in tags) and any(s.cat(lang, t) for t in tags):       # shaxs bog'lama klitikasida: fe'lga ko'chirish
+            ct = re.findall(r'<([^>]+)>', cl[0])
+            if 'cop' in ct and ('aor' in ct or 'pres' in ct):
+                p, n, _ = s.pers(ct, 0)
+                if p != 'p3': tags = list(tags) + [p, n]; cl = cl[1:]
         if 'cop' in tags and len(lc) <= 2:                      # bog'lama: edi / eken / emes
             if 'neg' in tags: return FW.get(('kaz', 'emes'))
             if 'evid' in tags: return 'eken'
@@ -193,13 +200,16 @@ class Teacher:
         if (lang, c) in s.gold: s.stats['lexicon'] += 1; return s.gold[(lang, c)]
         an = s.an[col].get(word)
         if an:
-            b = s.pick(col, an)
-            if b:
+            first = True
+            for b in s.pick(col, an, word):
                 try:
                     w = s.gen(col, b[1], b[2], b[3], c)
-                    if w and re.fullmatch(r'[abcçdeəfgğhxıijkqlmnñoöprsştuūüvyz ]+', w): s.stats['analysed'] += 1; return w
-                except Unmapped as e: s.stats['unmapped:' + str(e)] += 1
-                except Exception as e: s.stats['error'] += 1
+                    if w and re.fullmatch(r'[abcçdeəfgğhxıijkqlmnñoöprsştuūüvyz ]+', w):
+                        if lang in ('uzn', 'uig') and len(w) > 3 and w.endswith('b') and c.endswith('b') and w[-2] in 'aeəıioöuü': w = w[:-1] + 'p'
+                        s.stats['analysed' if first else 'analysed2'] += 1; return w
+                except Unmapped as e: s.stats['unmapped:' + str(e)] += first
+                except Exception as e: s.stats['error'] += first
+                first = False
         s.stats['fallback'] += 1
         return s.lk[col].get(word) or c
 

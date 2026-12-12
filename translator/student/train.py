@@ -14,10 +14,11 @@ import numpy as np, pyarrow.parquet as pq, regex, torch, torch.nn as nn
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'dictionary', 'scripts')); sys.path.insert(0, HERE)
 from translit import translit
-from model import Net, PAD, BOS, EOS, UNK, batch, translate
+from model import Net, PAD, BOS, EOS, UNK, batch, translate, normalise
 ap = argparse.ArgumentParser(); ap.add_argument('--hours', type=float, default=2.5); ap.add_argument('--out', default='out'); ap.add_argument('--tiny', action='store_true')
 ap.add_argument('--d', type=int, default=384); ap.add_argument('--layers', type=int, default=6); ap.add_argument('--heads', type=int, default=6); ap.add_argument('--max_tokens', type=int, default=12000)
 ap.add_argument('--max_len', type=int, default=256); ap.add_argument('--eval_rows', type=int, default=400); ap.add_argument('--max_steps', type=int, default=0); ap.add_argument('--peak_lr', type=float, default=7e-4)
+ap.add_argument('--init', default=''); ap.add_argument('--identity', type=float, default=0.06)      # --init DIR: continue from that model (same characters); --identity: share of sentences added as MST -> MST
 A = ap.parse_args(); os.makedirs(A.out, exist_ok=True)
 if A.tiny: A.d, A.layers, A.heads, A.max_tokens, A.eval_rows = 96, 2, 4, 3000, 6
 random.seed(1); torch.manual_seed(1); dev = 'cuda' if torch.cuda.is_available() else 'cpu'; ngpu = max(torch.cuda.device_count(), 1); A.max_tokens *= ngpu
@@ -52,16 +53,17 @@ for f in files:
             if 'FLORES' in (src[i] or '') or (A.tiny and i < 8 and f == files[0]): test.append((ids_[i], c, x, y, ws))
             elif (c, x) not in seen: seen.add((c, x)); train.append((x, y)); seen_words[c].update(ws)
 nsent = len(train); del seen
+idn = [(y, y) for x, y in train if random.random() < A.identity]; train += idn                 # text that is already MST must come out unchanged
 for c, tb in WORDS.items():                                   # the word table itself: one-word examples, some capitalised
     for k, (w, m) in enumerate(tb.items()):
         if A.tiny and k > 300: break
         if m and 2 <= len(w) <= 40 and w in seen_words[c]:        # words that occur only in the held-out sentences stay unseen
             train.append((w, m))
             if random.random() < 0.12: train.append((up(w[:1]) + w[1:] if c[:3] in DOT and c.endswith('Latn') else w.capitalize(), up(m[:1]) + m[1:]))
-print(f'pairs: {nsent:,} sentences + {len(train)-nsent:,} words, held-out FLORES {len(test):,} | words found in the teacher table {hit[True]/max(sum(hit.values()),1):.3f} | {time.time()-t0:.0f}s', flush=True)
+print(f'pairs: {nsent:,} sentences + {len(idn):,} MST copies + {len(train)-nsent-len(idn):,} words, held-out FLORES {len(test):,} | words found in the teacher table {hit[True]/max(sum(hit.values()),1):.3f} | {time.time()-t0:.0f}s', flush=True)
 cnt = collections.Counter()
 for x, y in train: cnt.update(x); cnt.update(y)
-chars = [c for c, n in cnt.most_common() if n >= (1 if A.tiny else 5)]; itos = ['', '', '', ''] + chars; stoi = {c: i for i, c in enumerate(itos) if i > UNK}; V = len(itos)
+chars = json.load(open(os.path.join(A.init, 'config.json'), encoding='utf-8'))['chars'] if A.init else [c for c, n in cnt.most_common() if n >= (1 if A.tiny else 5)]; itos = ['', '', '', ''] + chars; stoi = {c: i for i, c in enumerate(itos) if i > UNK}; V = len(itos)
 enc = lambda s: np.fromiter((stoi.get(ch, UNK) for ch in s), dtype=np.int16, count=len(s))
 train = [(enc(x), enc(y)) for x, y in train]
 cfg = dict(d=A.d, layers=A.layers, heads=A.heads, maxpos=A.max_len + 64, chars=chars, max_len=A.max_len); json.dump(cfg, open(os.path.join(A.out, 'config.json'), 'w', encoding='utf-8'), ensure_ascii=False)
@@ -79,7 +81,9 @@ def batches():
         for b in bs: yield batch([train[i][0] for i in b]), batch([train[i][1] for i in b], True)
 
 # ---------------------------------------------------------------- training
-base = Net(V, A.d, A.layers, A.heads, A.max_len + 64).to(dev); model = nn.DataParallel(base) if ngpu > 1 else base
+base = Net(V, A.d, A.layers, A.heads, A.max_len + 64)
+if A.init: base.load_state_dict({k: v.float() for k, v in torch.load(os.path.join(A.init, 'mst_student.pt'), map_location='cpu').items()}); print('continuing from', A.init, flush=True)
+base = base.to(dev); model = nn.DataParallel(base) if ngpu > 1 else base
 if ngpu > 1:                                                   # dry run on several GPUs; fall back to one if it fails
     try:
         x = torch.randint(4, V, (8 * ngpu, 40), device=dev)
@@ -88,7 +92,7 @@ if ngpu > 1:                                                   # dry run on seve
     except Exception as e:
         print('several GPUs failed, using one:', repr(e)[:200], flush=True); model = base; A.max_tokens //= ngpu; ngpu = 1
 print(f'device {dev} x{ngpu} | parameters {sum(p.numel() for p in base.parameters())/1e6:.1f}M', flush=True)
-opt = torch.optim.AdamW(base.parameters(), lr=1.0, betas=(0.9, 0.98), weight_decay=0.01); warm = 200 if A.tiny else 4000
+opt = torch.optim.AdamW(base.parameters(), lr=1.0, betas=(0.9, 0.98), weight_decay=0.01); warm = 200 if A.tiny else (1000 if A.init else 4000)
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: A.peak_lr * min((s + 1) / warm, math.sqrt(warm / (s + 1))))
 scaler = torch.amp.GradScaler(dev, enabled=(dev == 'cuda')); budget = (600 if A.tiny else A.hours * 3600); step = 0; t0 = time.time(); last_save = t0; log = []; stop = False; ep = 0
 half = lambda: {k: (v.half() if v.is_floating_point() else v) for k, v in base.state_dict().items()}
@@ -129,7 +133,7 @@ def conv(d):
     return round(sum(sum(v) / len(v) for v in sc.values()) / max(len(sc), 1), 2)
 letters = [ch for h in hyp for ch in h if ch.isalpha()]; per = collections.defaultdict(list)
 for (i, c, x, y), h in zip(items, hyp): per[c].append(chrf(norm(h), norm(y)))
-E = dict(train_sentences=nsent, train_examples=len(train), eval_sentences=len(items), steps=step, epochs=ep, minutes=round((time.time() - t0) / 60, 1), params_million=round(sum(p.numel() for p in base.parameters()) / 1e6, 1), vocabulary=V,
+E = dict(init=A.init and os.path.basename(os.path.normpath(A.init)), train_sentences=nsent, train_examples=len(train), eval_sentences=len(items), steps=step, epochs=ep, minutes=round((time.time() - t0) / 60, 1), params_million=round(sum(p.numel() for p in base.parameters()) / 1e6, 1), vocabulary=V,
          T1_letters_in_alphabet=round(sum(ch in MST_LETTERS for ch in letters) / max(len(letters), 1), 5), agreement_with_teacher_chrF=round(sum(sum(v) for v in per.values()) / max(len(items), 1), 2),
          exact_match_with_teacher=round(sum(h == y for (_, _, _, y), h in zip(items, hyp)) / max(len(items), 1), 4), T3_convergence_student=conv(out), T3_convergence_teacher=conv(ref), heldout_words_unseen_in_training=round(unseen[True] / max(sum(unseen.values()), 1), 4),
          agreement_by_language={c: round(sum(v) / len(v), 1) for c, v in sorted(per.items())}, loss_log=log[-60:])
