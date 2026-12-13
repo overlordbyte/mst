@@ -2,11 +2,11 @@
 
 The 82 inputs of the [first audit](2026-12-13-translator-v0.md) were run through student v1 (`python translator/eval/audit.py --model translator/student/v1`). 21 outputs changed. Outputs of v1 for all inputs: [`translator/eval/audit_v1.json`](../../translator/eval/audit_v1.json). The 8-bit model in the page gives exactly the same 82 outputs as the full model.
 
-**Better:** the genitive of `sen` is `Seniñ` in Azerbaijani, Kazakh, Kyrgyz, Tatar, Bashkir, Turkmen and Crimean Tatar (was `Senin`, `Senniñ`, `Senini`, `Siniñ`); Uzbek Cyrillic `мактабга` → `mektepke` like the Latin spelling; Turkish `okuyorum` → `oquymın`; possessives in the long Turkish sentence (`başkantı`, `şehəri`, `Qurılğanından`); Kyrgyz `элестетет` → `elestetedi`; Turkmen `ýyldyza` → `yuldızğa`; Kumyk `школагъа` → `şkolağa`; Russian `как` stays `kak`.
+**Better:** the genitive of `sen` is `Seniñ` in Azerbaijani, Kazakh, Kyrgyz, Tatar, Bashkir, Turkmen and Crimean Tatar (was `Senin`, `Senniñ`, `Senini`, `Siniñ`); Uzbek Cyrillic `мактабга` → `mektepke` like the Latin spelling; Turkish `okuyorum` → `oquymın`; possessives in the long Turkish sentence (`başkantı`, `şehəri`, `Qurılğanından`); Kyrgyz `элестетет` → `elestetedi`; Turkmen `ýyldyza` → `yuldızğa`; Kumyk `школагъа` → `şkolağa`; Russian `как` stays `kak`. Outside the audit set: Uzbek `Mening ikkita kitobim bor.` → `Meniñ iki kitabım bar.` (the counting suffix no longer becomes `ikide`).
 
 **Worse:** Turkish `Kitabı okuyorum` → `Kitabı` (a real accusative read as possessive; was `Kitapnı`); Kyrgyz `эсептелет` → `hesefteledi` (wrong stem); Azerbaijani `xatırladır` → `xatırlat` (ending lost); Crimean Tatar `satın` → `satıl`.
 
-**Unchanged defects:** `ikkita` in a sentence, names and brands, Azerbaijani `adın nədir`, Chuvash, `Kitap — bilim bulağı.` → `…bolağı.` (MST text still not stable).
+**Unchanged defects:** names and brands, Azerbaijani `adın nədir`, Chuvash, `Kitap — bilim bulağı.` → `…bolağı.` (MST text still not stable).
 
 | Language | Input | v0 | v1 |
 |---|---|---|---|
