@@ -1,0 +1,25 @@
+{
+ "version": "v0.1",
+ "lexicon_rows": 63529,
+ "lexemes": 45882,
+ "senses": 57555,
+ "by_category": {
+  "noun": 25427,
+  "unspecified": 5808,
+  "adjective": 5099,
+  "verb": 4963,
+  "proper noun": 2372,
+  "adverb": 983,
+  "adposition": 308,
+  "pronoun": 165,
+  "interjection": 160,
+  "numeral": 140,
+  "affix": 125,
+  "phrase": 119,
+  "determiner": 108,
+  "conjunction": 86,
+  "particle": 17,
+  "symbol": 2
+ },
+ "max_senses": 15
+}
