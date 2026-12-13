@@ -55,6 +55,7 @@ The aim is every word of the generated dictionary and more: 41,373 spellings in 
 | [`queue.tsv`](queue.tsv) | All words to decide, most used first. `per_million` is the mean share, per million words, in the corpus of the nine languages; `n9` is in how many of the nine the word occurs; `most_frequent_forms` shows the commonest spelling in each language as a hint to the meaning. Built once from the word table of the translator (`translator/data/words/`) and the lookup table (`dictionary/v0.1/lookup/`); words of the lexicon that the corpus does not have stand at the end. The stems in it are those of the generated dictionary, so some are wrong, inflected or not words at all. |
 | [`done.tsv`](done.tsv) | One row per queue word that has been decided: `entry` (it has an entry), `form` (an inflected form, covered by the entry named), `variant` (another spelling of the entry named), `skip` (not a word), `later` (put off, with the reason). |
 | [`tools/next.py`](tools/next.py) | Prints the next queue words that have no row in `done.tsv`. |
+| [`tools/merge.py`](tools/merge.py) | Files entries that were written by hand in one part file into the letter files at their place in the alphabet, and adds their rows to `done.tsv`. It moves text; it does not write or change an entry. |
 | [`tools/check.py`](tools/check.py) | Checks letters, order, the three-line shape, arrows and `done.tsv`, and prints the count per letter. |
 
 One part, step by step:
