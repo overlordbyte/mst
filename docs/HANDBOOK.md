@@ -47,7 +47,7 @@ dictionary/
   v0.1/                                   lexicon (Parquet, CSV, XLSX), evidence, lookup/<column>.parquet, the lookup page, the neural normaliser
   scripts/                                build pipeline of standard + dictionary (see its README)
   wikibase/                               import of the lexicon into https://mstdict.wikibase.cloud/ as lexemes (see its README)
-  ai/                                     the hand-written edition: README.md (rules, entry format, progress) and one file per letter (A.md, ...); written entry by entry, never generated
+  ai/                                     the hand-written edition: README.md (rules, entry format, how to continue), one file per letter (01-A.md ... 34-Z.md), queue.tsv (all words, most used first), done.tsv (what is decided), tools/ (next.py lists, check.py checks); entries are written by hand, never generated
   versions.json, latest/                  version list and redirect used by the site
 translator/
   README.md                               state of grammar v0.2, teacher and student
