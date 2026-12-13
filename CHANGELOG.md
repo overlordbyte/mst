@@ -3,6 +3,7 @@
 All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
 
 ## 2026-12-13
+- Check by hand of student v1 on the live page (145 inputs): `docs/audits/2026-12-13-translator-v1-manual-check.md`; new backlog items B23–B25 and C8. A single word from a script without capitals is no longer capitalised.
 - **Wikibase import prepared** (`dictionary/wikibase/`): the lexicon as 45,882 lexemes with 57,555 senses for <https://mstdict.wikibase.cloud/>, and a script that the wiki's owner runs with a bot password. Not yet run.
 - **Student v1 published**: `translator/student/v1/`; the translator page now runs v1. Audit against v0: 22 of 82 outputs changed, mostly fixes (`docs/audits/2026-12-13-translator-v1.md`). The browser export uses signed per-channel 8-bit weights.
 - Experiment: word replacements mined from multi-way rows (`translator/teacher/mine_transfer.py`, `translator/data/transfer_mined.json`); not applied, see decision 23. The word table has a new column `stem`.

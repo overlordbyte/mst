@@ -36,6 +36,9 @@ Status words: **open**, **in progress**, **blocked** (needs someone other than t
 | B20 | **Small and distant languages are handled poorly.** | Chuvash `Эпӗ паян шкула кайрӑм.` → `Min bayan şkulğa ketkenmin.`; Tuvan `школаже` → `şkolace`; Kumyk `школагъа` → `şqolağa`. | Language-specific suffix rules; Chuvash needs its own sound correspondences. | open |
 | B21 | **Kyrgyz third-person present keeps its own ending.** | `элестетет` → `elestetet`, `эсептелет` → `eseptelet`. | Map the Kyrgyz `-t` ending to the MST ending in `gen()`. | done (teacher v2, student v1) |
 | B22 | **Text that is not Turkic is respelled.** | English `how` → `hov`, Russian `как дела` → `qak dela`. | Detect non-Turkic sentences and leave them unchanged. | open |
+| B23 | **A bare word is ambiguous between languages.** With no language tag the model guesses which language a single word is in. | Tatar `күз` 'eye' → `küz` (the Kazakh word for 'autumn'); Kyrgyz `суу` → `susı`, `тоо` → `tavo`; Kazakh `бас` → `bas`. The teacher has `köz`, `su`, `tağ`, `baş`, and in a sentence the model is right. | An optional language choice in the page ("detect" stays the default) and a language token that is present in half of the training examples. | open |
+| B24 | **Suffixes the teacher leaves alone.** | Kyrgyz `кызыктуу` → `qızıqluu` (MST `-lı`); Kazakh `жатырсың` → `jatırsın` (stem keeps `j`); Kipchak verbal noun `келу`, `келүү`, `килү` → `kelme` while `gelmek`, `kelmoq` → `kelmek`. | Map the Kyrgyz and Kazakh adjective suffix, normalise auxiliary stems, decide one citation form for verbs. | open |
+| B25 | **Question words of direction are not levelled.** | 'Where to': `Nereye`, `Hara` → `Qara` (wrong), `Qayerga`, `Qayda`, `Qaya` stay five different words. | Add the directional and ablative question words to the function-word vote. | open |
 
 ## C. Standard and dictionary
 
@@ -48,6 +51,7 @@ Status words: **open**, **in progress**, **blocked** (needs someone other than t
 | C5 | Uzbek and Uyghur vowels do not map one-to-one to common Turkic vowels (`o`/`a`, `i`/`ı`). | Soft votes (`ALT`) in `engine.py`. | Keep soft votes; check loanwords, where `o` should stay `o`. | open |
 | C6 | T2 (a lexicon word always comes out in its lexicon form) is not measured. | | Add the check to `train.py` evaluation and to the teacher. | open |
 | C7 | **One MST spelling for two different words.** The vote can give the same form to words of different branches. | `yap` is 'do' in Oghuz and 'close' in Kipchak; replacing Turkish `kapat` by the majority word for 'close' produces `yap`. | Find such pairs in the lexicon (same MST form, glosses without a common word, different branches) and decide each one; until then no automatic replacement onto such a form. | open |
+| C8 | **Blended forms for inflected words and phrases in the lexicon.** Concept rows that hold an inflected word or a phrase were voted letter by letter across different grammatical forms. The teacher uses lexicon entries before it analyses a word, so these win. | `Білмеймін`, `Bilmiyorum`, `Bilmirəm` → `bilmiyrim`; Kazakh `ертең` → `er`; `қызықты` → `qızıqtlı`. | In the teacher: analyse first when an analysis exists and the lexicon entry is a `variant` or comes from a phrase row. In dictionary v0.2: vote stems and suffixes separately. | open |
 
 ## D. Evaluation
 

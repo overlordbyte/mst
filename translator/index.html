@@ -122,7 +122,7 @@ button.ex small{font-family:var(--mono);font-size:.7rem;color:var(--accent);lett
       if (keep || !/\p{L}/u.test(t)) { res += t; continue; }
       const lead = t.match(/^\s*/u)[0], tail = t.match(/\s*$/u)[0], core = t.slice(lead.length, t.length - tail.length);
       let o = (await one(core)).replace(/[؟،؛]/g, c => APUNCT[c]);
-      if (first && core.toLowerCase() === core.toUpperCase()) o = o.replace(/^(\P{L}*)(\p{L})/u, (m, a, c) => a + (c === 'i' ? 'İ' : c === 'ı' ? 'I' : c.toUpperCase()));   // a script without capitals: start the sentence with one
+      if (first && core.toLowerCase() === core.toUpperCase() && /[.!?…۔؟]\s*$/u.test(s)) o = o.replace(/^(\P{L}*)(\p{L})/u, (m, a, c) => a + (c === 'i' ? 'İ' : c === 'ı' ? 'I' : c.toUpperCase()));   // a script without capitals: start the sentence with one
       first = false; res += lead + o + tail;
     }
     return res;

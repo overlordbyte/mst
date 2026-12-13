@@ -71,7 +71,7 @@ def translate_text(model, text, stoi, itos, dev='cpu', seg_len=200):
             if keep or not any(c.isalpha() for c in t): res += t; continue
             core = t.strip(); lead = t[:len(t) - len(t.lstrip())]; tail = t[len(t.rstrip()):]
             o = ''.join(_APUNCT.get(c, c) for c in translate(model, [core], stoi, itos, dev)[0])
-            if first and core.lower() == core.upper():
+            if first and core.lower() == core.upper() and _re.search(r'[.!?…۔؟]\s*$', s):
                 for i, c in enumerate(o):
                     if c.isalpha(): o = o[:i] + ('İ' if c == 'i' else 'I' if c == 'ı' else c.upper()) + o[i + 1:]; break
             first = False; res += lead + o + tail
