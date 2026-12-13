@@ -16,8 +16,8 @@ Modern Standard Turkic (MST) is a written standard meant to be readable by speak
 | MST Dictionary (lexicon + lookup for 7,771,615 word forms) | v0.1 | [`dictionary/v0.1/`](../dictionary/v0.1/) and the site | published |
 | Grammar (function words, suffixes) | v0.2 draft | [`translator/grammar_v0.2_draft.json`](../translator/grammar_v0.2_draft.json), [`translator/README.md`](../translator/README.md) | draft, not a published standard yet |
 | Teacher (rule-based converter) | v2 draft | [`translator/teacher/`](../translator/teacher/) | convergence T3 = 31.65 |
-| Student (neural translator) | v0 published, v1 trained | [`translator/student/v0/`](../translator/student/v0/) | v0: agreement with the teacher 93.8 chrF. v1 (2026-12-13): 95.0; its weights are still in the Kaggle output |
-| Translator page | experimental | [`translator/index.html`](../translator/index.html), <https://overlordbyte.github.io/mst/translator/> | student v0 in the browser |
+| Student (neural translator) | v1 | [`translator/student/v1/`](../translator/student/v1/) | trained 2026-12-13 from v0 on teacher v2; agreement with the teacher 95.0 chrF (v0: 93.8) |
+| Translator page | experimental | [`translator/index.html`](../translator/index.html), <https://overlordbyte.github.io/mst/translator/> | student v1 in the browser (`?v=v0` loads the earlier model) |
 | Site | | <https://overlordbyte.github.io/mst/> | GitHub Pages, served from the root of `main` |
 
 Owner: GitHub `overlordbyte`, Kaggle `abdurakhmon04`.
@@ -156,7 +156,7 @@ T3 is the one measured so far: the same FLORES-200 sentence (2,009 sentences) is
 | 2026-12-12 | teacher v0 | 31.29 | `eval/convergence_teacher_v0.json` |
 | 2026-12-12 | teacher v1 | 31.50 | `eval/convergence_teacher_v1.json` |
 | 2026-12-13 | teacher v2 | 31.65 | `eval/convergence_teacher_v2.json` |
-| 2026-12-13 | student v1, on 400 held-out rows only (teacher v2 on the same rows: 32.31) | 32.46 | Kaggle output of notebook version 381950642 |
+| 2026-12-13 | student v1, on 400 held-out rows only (teacher v2 on the same rows: 32.31) | 32.46 | `student/v1/eval.json` |
 | 2026-12-12 | student v0, on 400 held-out rows only (teacher on the same rows: 32.15) | 32.30 | `student/v0/eval.json` |
 
 The target of 40 is provisional: independent translations choose different words, and the closest pair (Bashkir–Tatar) reaches about 45. Add a row for every new converter or model.

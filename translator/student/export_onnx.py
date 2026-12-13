@@ -56,7 +56,7 @@ if __name__ == '__main__':
     names = [('encoder.onnx', 'decoder.onnx')]
     if a.int8:
         from onnxruntime.quantization import quantize_dynamic, QuantType
-        for n in ('encoder', 'decoder'): quantize_dynamic(P(n + '.onnx'), P(n + '.int8.onnx'), weight_type=QuantType.QUInt8)
+        for n in ('encoder', 'decoder'): quantize_dynamic(P(n + '.onnx'), P(n + '.int8.onnx'), weight_type=QuantType.QInt8, per_channel=True)      # signed, per channel: closer to the full model than unsigned (66 against 64 of 70 sentences identical for student v1)
         names.append(('encoder.int8.onnx', 'decoder.int8.onnx'))
     tests = ["Kitob — bilim bulog'i.", 'Bugün hava çok güzel, dışarı çıkalım mı?', 'Мен бүгін кітапханаға бардым.', 'Бүгүн аба ырайы абдан жакшы.', 'بۈگۈن ھاۋا بەك ياخشى.', 'Син кайда яшисең?', 'Salam, necəsən?']
     f = os.path.join(a.model, 'samples.txt')

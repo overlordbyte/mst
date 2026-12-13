@@ -32,7 +32,7 @@ button.ex small{font-family:var(--mono);font-size:.7rem;color:var(--accent);lett
 <header class="site"><nav><a class="brand" href="../">Modern Standard Turkic</a><a href="./" aria-current="page">Translator</a><a href="../dictionary/">Dictionary</a><a href="../standard/v0.1/">Standard v0.1</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
 <main>
 <section>
-  <div class="kicker">MST TRANSLATOR · <span id="ver">student v0</span> · experimental</div>
+  <div class="kicker">MST TRANSLATOR · <span id="ver">student v1</span> · experimental</div>
   <h1>MST Translator</h1>
   <p>Type or paste text in any Turkic language, in Latin, Cyrillic or Arabic script. You do not have to say which language it is. The model runs in your browser; your text is not sent anywhere.</p>
   <p class="note">This is the first model. It has learned from a rule-based converter that works word by word, so it respells and regularises words well but does not yet replace a word by the common Turkic word for the same meaning, and it repeats the converter's mistakes. The list of known problems is in <a href="https://github.com/overlordbyte/mst/blob/main/docs/KNOWN_ISSUES.md">KNOWN_ISSUES.md</a>.</p>
@@ -61,7 +61,7 @@ button.ex small{font-family:var(--mono);font-size:.7rem;color:var(--accent);lett
 <script>
 (async () => {
   const $ = id => document.getElementById(id), st = $('status'), Q = new URLSearchParams(location.search);
-  const DIR = 'student/' + (Q.get('v') || 'v0') + '/', SUF = Q.get('model') === 'full' ? '' : '.int8';
+  const DIR = 'student/' + (Q.get('v') || 'v1') + '/', SUF = Q.get('model') === 'full' ? '' : '.int8';
   const EX = [['Uzbek', 'Kitob — bilim bulogʻi.'], ['Turkish', 'Bugün hava çok güzel, dışarı çıkalım mı?'], ['Kazakh', 'Мен бүгін кітапханаға бардым.'], ['Kyrgyz', 'Бүгүн аба ырайы абдан жакшы.'], ['Tatar', 'Син кайда яшисең?'], ['Uyghur', 'بۈگۈن ھاۋا بەك ياخشى.'], ['Azerbaijani', 'Salam, necəsən?'], ['Turkmen', 'Men kitap okamagy gowy görýärin.']];
   for (const [lang, e] of EX) { const b = document.createElement('button'); b.className = 'ex'; b.type = 'button'; const sm = document.createElement('small'); sm.textContent = lang.toUpperCase(); const tx = document.createElement('span'); tx.textContent = e; tx.dir = 'auto'; b.append(sm, tx); b.onclick = () => { $('src').value = e; count(); if (!$('go').disabled || busy) run(); }; $('ex').appendChild(b); }
   const count = () => { $('count').textContent = Array.from($('src').value).length; };

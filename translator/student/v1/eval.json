@@ -1,0 +1,38 @@
+{
+ "model": "student v1",
+ "trained": "2026-12-13, Kaggle notebook version 381950642, two T4 GPUs, commit 83ff8b9, continued from v0",
+ "init": "v0",
+ "train_sentences": 1194815,
+ "train_examples": 2810309,
+ "eval_sentences": 4342,
+ "steps": 21965,
+ "epochs": 5,
+ "minutes": 123.8,
+ "params_million": 25.5,
+ "vocabulary": 1271,
+ "T1_letters_in_alphabet": 0.99998,
+ "agreement_with_teacher_chrF": 94.99,
+ "exact_match_with_teacher": 0.3991,
+ "T3_convergence_student": 32.46,
+ "T3_convergence_teacher": 32.31,
+ "heldout_words_unseen_in_training": 0.1842,
+ "agreement_by_language": {
+  "azb_Arab": 86.3,
+  "azj_Latn": 97.4,
+  "bak_Cyrl": 96.5,
+  "crh_Latn": 93.5,
+  "kaz_Cyrl": 97.1,
+  "kir_Cyrl": 96.0,
+  "tat_Cyrl": 98.1,
+  "tuk_Latn": 93.1,
+  "tur_Latn": 97.8,
+  "uig_Arab": 91.2,
+  "uzn_Latn": 98.0
+ },
+ "note": "Evaluation on 400 held-out FLORES-200 rows against teacher v2. Copied from the notebook log and output viewer; the full eval.json with the loss log stays in the Kaggle output.",
+ "onnx_int8": {
+  "bytes": 27232926,
+  "same_output_as_pytorch": "66 of 70 test sentences",
+  "quantisation": "signed 8-bit, per channel"
+ }
+}

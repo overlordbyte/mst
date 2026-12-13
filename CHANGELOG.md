@@ -3,6 +3,7 @@
 All dates are commit dates. Dataset changes are also listed in [`datasets/turkic-parallel-collection/CHANGELOG.md`](datasets/turkic-parallel-collection/CHANGELOG.md).
 
 ## 2026-12-13
+- **Student v1 published**: `translator/student/v1/`; the translator page now runs v1. Audit against v0: 22 of 82 outputs changed, mostly fixes (`docs/audits/2026-12-13-translator-v1.md`). The browser export uses signed per-channel 8-bit weights.
 - Experiment: word replacements mined from multi-way rows (`translator/teacher/mine_transfer.py`, `translator/data/transfer_mined.json`); not applied, see decision 23. The word table has a new column `stem`.
 - **Student v1 trained** on Kaggle (notebook version 381950642; continued from v0 for two hours on the teacher v2 word table): agreement with the teacher 94.99 chrF (v0 93.82), identical sentences 39.9% (31.6%), T3 32.46 (teacher 32.31). Weights not yet copied into the repository.
 - **Teacher v2** (T3 31.65): pronoun case paradigm, next-analysis retry, Turkish person clitics, Uzbek counting suffix and Cyrillic, converbs. Word table rebuilt. `train.py` can continue from an earlier model (`--init`) and adds MST → MST copies so that MST text stays unchanged.
