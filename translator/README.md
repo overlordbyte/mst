@@ -139,6 +139,22 @@ Agreement with the teacher by language: Uzbek 97.4 · Tatar 97.1 · Turkish 96.9
 
 The student reproduces the teacher and is slightly more convergent than it. Its mistakes are therefore mostly the teacher's: Uzbek `ikkita` → `ikide`, Turkish `-iyor` forms (`gidiyorum` → `ketedimin`), Kazakh `кітапханаға` → `kitüpxanağa`. Files: [`student/v0/`](student/v0) (`mst_student.pt`, `config.json`, `eval.json`, `samples.txt`).
 
+### Student v1 (2026-12-13)
+
+Continued from v0 for two hours (21,965 steps) on the word table of teacher v2, with 6% of the sentences added as MST → MST copies. Same 400 held-out rows:
+
+| Measure | v0 | v1 |
+|---|---:|---:|
+| Agreement with the teacher, chrF | 93.82 | 94.99 |
+| Sentences identical to the teacher's | 31.6% | 39.9% |
+| Convergence (T3), student | 32.30 | 32.46 |
+| Convergence (T3), teacher, same rows | 32.15 | 32.31 |
+| Letters inside the MST alphabet (T1) | 99.999% | 99.998% |
+
+Agreement by language: Tatar 98.1 · Uzbek 98.0 · Turkish 97.8 · Azerbaijani 97.4 · Kazakh 97.1 · Bashkir 96.5 · Kyrgyz 96.0 · Crimean Tatar 93.5 · Turkmen 93.1 · Uyghur 91.2 · South Azerbaijani in Arabic script 86.3. (Each version is compared with its own teacher: v0 with teacher v1, v1 with teacher v2.)
+
+The weights are still in the Kaggle output (notebook version 381950642) and not yet in this repository, so the site still runs v0 and v1 has not been run on the audit set.
+
 ### In the browser
 
 [`index.html`](index.html) is the translator page of the site: <https://overlordbyte.github.io/mst/translator/>. `student/export_onnx.py` turns the model into two ONNX files (an encoder, and a decoder that is called once per character and reuses its earlier work) and checks that decoding with them gives the same text as PyTorch. The page uses the 8-bit version (27 MB instead of 106 MB; 66 of 67 test sentences identical to the full model) with ONNX Runtime Web, which is vendored in `assets/vendor/onnxruntime-web/`. Measured in a headless browser on a two-core machine: 212 characters in 1.2 seconds.

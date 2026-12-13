@@ -4,7 +4,7 @@ All dates are commit dates. Dataset changes are also listed in [`datasets/turkic
 
 ## 2026-12-13
 - Experiment: word replacements mined from multi-way rows (`translator/teacher/mine_transfer.py`, `translator/data/transfer_mined.json`); not applied, see decision 23. The word table has a new column `stem`.
-- Student v1 training started on Kaggle (notebook version 381950642): continues from v0 for two hours on the teacher v2 word table.
+- **Student v1 trained** on Kaggle (notebook version 381950642; continued from v0 for two hours on the teacher v2 word table): agreement with the teacher 94.99 chrF (v0 93.82), identical sentences 39.9% (31.6%), T3 32.46 (teacher 32.31). Weights not yet copied into the repository.
 - **Teacher v2** (T3 31.65): pronoun case paradigm, next-analysis retry, Turkish person clitics, Uzbek counting suffix and Cyrillic, converbs. Word table rebuilt. `train.py` can continue from an earlier model (`--init`) and adds MST → MST copies so that MST text stays unchanged.
 - **Translator audit**: 82 inputs through the page, findings in `docs/audits/`, regression script `translator/eval/audit.py`. Page fixed: theme colours (dark mode was unreadable), copy and clear, translation while typing, language labels. Input handling fixed: links, e-mail addresses and emoji are kept, Arabic punctuation and capitals, sentence splitting. Eleven translation defects recorded in `docs/KNOWN_ISSUES.md` (B13–B22 and more evidence for B2, B5, B9, B12).
 - **Student v0 trained and published**: `translator/student/v0/`. Agreement with the teacher 93.82 chrF, T3 32.30 (teacher 32.15 on the same rows).

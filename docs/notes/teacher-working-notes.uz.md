@@ -99,3 +99,9 @@ Keyingi ish tartibi (KNOWN_ISSUES): B3 (-ta va boshqa qo'shimchalar), B12 (turkc
 - Xulosa: ko'p tilli ma'lumot kam; keyingi g'oya — lug'atdagi variant->asosiy almashtirishni faqat parallel matnda bir-birining o'rnida ko'rilgan bo'lsa qabul qilish; avval omonimlar (yap) hal qilinsin.
 - So'z jadvaliga `stem` ustuni qo'shildi. O'qituvchining standart natijasi o'zgarmagan (T3 31.65).
 - Kaggle Version 2 natijasi tekshirilmadi: foydalanuvchining Windows brauzeri oflayn (faqat macOS brauzeri ulangan, u tanlanmagan). Yuklab olishga ruxsat ham hali berilmagan.
+
+## 2026-12-13 · student v1 natijasi (Kaggle Version 2, 381950642)
+
+- 7,629 s; 21,965 qadam, 5 davr, loss 1.0733. Moslik chrF 94.99 (v0 93.82), aniq moslik 39.91% (31.55%), T3 student 32.46 / teacher 32.31, T1 0.99998.
+- Til bo'yicha: tat 98.1, uzn 98.0, tur 97.8, azj 97.4, kaz 97.1, bak 96.5, kir 96.0, crh 93.5, tuk 93.1, uig 91.2, azb_Arab 86.3.
+- Natija macOS brauzeri orqali o'qildi (foydalanuvchi ruxsat berdi). Vaznlar hali repoda emas: qurilma ko'prigi Windows kompyuterga bog'langan va u oflayn; yuklab olishga aniq ruxsat ham yo'q. Fayllar kelgach: translator/student/v1/, export_onnx --int8, audit.py --model v1, index.html da standart v1.
