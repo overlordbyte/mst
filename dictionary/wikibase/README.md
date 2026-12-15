@@ -4,7 +4,7 @@
 
 ## Licence and glosses (2026-12-15)
 
-Everything in the wiki is CC0 1.0 (owner's decision; the Wikibase Cloud hosting policy requires structured data to be CC0 or public domain; statement on `Project:Copyrights`). The English and Russian glosses of the source tables (Wiktionary: CC BY-SA; NorthEuraLex, GATITOS: CC BY) are therefore **not** imported: lexemes have no senses, and the dictionary entry ids (`MST dictionary ID`), the entry type and the confidence are statements of the lexeme. The first 23,386 lexemes were created with senses and glosses and were cleaned by `mstImport.cleanup()`. Glosses can come back when they are written from scratch or taken from CC0 sources.
+Everything in the wiki is CC0 1.0 (owner's decision; the repository keeps its own licences and the glosses; the Wikibase Cloud hosting policy requires structured data to be CC0 or public domain; statement on `Project:Copyrights`). The English and Russian glosses of the source tables (Wiktionary: CC BY-SA; NorthEuraLex, GATITOS: CC BY) are therefore **not** imported: lexemes have no senses, and the dictionary entry ids (`MST dictionary ID`), the entry type and the confidence are statements of the lexeme. The first 23,386 lexemes were created with senses and glosses and were cleaned by `mstImport.cleanup()`. Glosses can come back when they are written from scratch or taken from CC0 sources.
 
 ## Import in the browser (v0.2)
 

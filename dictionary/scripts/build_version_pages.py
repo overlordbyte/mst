@@ -99,7 +99,7 @@ The model finds the exact MST form for {S['tagger_acc']:.1%} of inherited stems 
 
 ## Licence
 
-- **MST word forms and the tables computed from them** (the `mst` and `mst_primary` columns, the lexicon, the grammar tables, the sound laws): **CC0 1.0** (public domain dedication by the project owner, 2026-12-15; until then CC BY 4.0).
+- **MST word forms and the tables computed from them**: CC BY 4.0.
 - **Evidence** (words of the source languages, glosses, Proto-Turkic reconstructions) keeps the licence of its source: Wiktionary (CC BY-SA 4.0), NorthEuraLex (CC BY 4.0), GATITOS in SMOL (CC BY 4.0), Unicode CLDR (Unicode License), Savelyev & Robbeets 2020 (CC BY 4.0).
 
 This summary is not legal advice.
