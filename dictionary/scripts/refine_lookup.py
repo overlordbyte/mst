@@ -25,7 +25,8 @@ gold = {}
 def put(k, mst, eid, pr):
     if k not in gold or pr > gold[k][2]: gold[k] = (mst, eid, pr)
 for r in e[e.kind == 'root'].itertuples():                      # o'zaklar: ovoz bergan shakllarning o'zi
-    for l, w in (json.loads(r.forms) if isinstance(r.forms, str) else {}).items(): put((l, w), r.mst, r.entry_id, r.prio)
+    for l, w in (json.loads(r.forms) if isinstance(r.forms, str) else {}).items():
+        if nsim(w, r.mst) >= 0.5 and abs(len(w) - len(r.mst)) <= 2: put((l, w), r.mst, r.entry_id, r.prio)   # v0.2: hosila shakl o'zakka tushmasin (qozoqcha erteñ -> er emas)
 for r in p[p.col != 'sav'].itertuples():                        # kontseptlar: so'z va MST shakli yaqin bo'lsa
     if r.entry_id in isroot or r.entry_id not in ek.index or nsim(r.cta, r.mst) < 0.72: continue
     put((unit(r.lang), r.cta), r.mst, r.entry_id, ek.at[r.entry_id, 'prio'])

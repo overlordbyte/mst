@@ -54,6 +54,9 @@ today      bugün bugün - bugun bügün bügin bügün bügen bögön bugün b�
 self       kendi öz öz öz öz öz öz üz üz öz öz
 was        idi idi edi edi idi edi ele ide ine edi edi
 evidently  imiş imiş eken ekan ikən eken eken ikən ikən eken eken
+where.to   nereye haraya nirä qayerga nege qayda qayda qaya qayza nereye qayaqqa
+where.from nereden haradan nireden qayerdan nedin qaydan qaydan qaydan qayzan nereden qaydan
+question   mı mı mı mi mu ma bı mı mı mı ma
 """
 # ---- Kishilik olmoshlarining kelishik shakllari (qo'lda kiritilgan, ona tili egalari tekshirmagan). Tartib L bilan bir xil.
 PRON_COLS = ['tur_Latn', 'azj_Latn', 'tuk_Latn', 'uzn_Latn', 'uig_Arab', 'kaz_Cyrl', 'kir_Cyrl', 'tat_Cyrl', 'bak_Cyrl', 'crh_Latn', 'kaa_Latn']
@@ -96,6 +99,8 @@ for _line in PRON_SRC.strip().split('\n'):
 # lug'at v0.1 dagi shakl), he.dat (ona -> oña), ko'plikdagi qisqa o'g'uz shakllari (biziñ, bizi, olara ...) -> muntazam shakllar.
 PRON_MST = dict(zip([f'{p}.{c}' for p in ('I', 'thou', 'he', 'we', 'you', 'they') for c in ('gen', 'dat', 'acc', 'loc', 'abl')],
     'meniñ maña meni mende menden seniñ saña seni sende senden onıñ oña onı onda ondan bizniñ bizge bizni bizde bizden sizniñ sizge sizni sizde sizden olarnıñ olarğa olarnı olarda olardan'.split()))
+# v0.2: qo'lda yozilgan nashr qarorlari (dictionary/ai) ovozdan ustun: sabablari o'sha nashrdagi maqolalarda
+HAND_FW = {'not': 'tegil', 'only': 'tek', 'after': 'soñra', 'for': 'üçün', 'before': 'burun', 'where.from': 'qaydan', 'where.to': 'qayğa'}   # qayğa, qaydan: qay + -GA, -DAn, qayda kabi
 FW = {}; FW_TABLE = []
 for line in FW_SRC.strip().split('\n'):
     name, *forms = line.split()
@@ -109,6 +114,7 @@ for line in FW_SRC.strip().split('\n'):
     FW_TABLE.append(dict(concept=name, mst=mst, score=round(class_score(best, langs), 3), conf=r['conf'], forms=dict(its), in_class=sorted(l for l, _ in best)))
     back = any(c in BACK for c in mst); mst = mst.translate(str.maketrans('kg', 'qğ')) if back and name in ('exists', 'absent', 'very') else (mst if back else mst.translate(str.maketrans('qğ', 'kg')))   # R5
     if name in PRON_MST: FW_TABLE[-1]['voted'] = mst; mst = PRON_MST[name]
+    elif name in HAND_FW: FW_TABLE[-1]['voted'] = mst; mst = HAND_FW[name]
     FW_TABLE[-1]['mst'] = mst
     for l, f in its: FW[(l, f)] = mst
 MST_WITH = next(x['mst'] for x in FW_TABLE if x['concept'] == 'with')
@@ -144,6 +150,27 @@ P1SG      ım am ın man mən mın mın mın mın ım man                 | mIn
 P2SG      sın san sıñ san sən sıñ sıñ sıñ hıñ sıñ sañ             | sIn
 P1PL      ız ıq ıs miz miz mız bız bız bız mız mız                | mIz
 P2PL      sınız sınız sıñız siz silər sız sıñar sız hığız sız sız | sIz
+PX1SG     ım ım ım im im ım ım ım ım ım ım                       | Im
+PX2SG     ın ın ıñ iñ iñ ıñ ıñ ıñ ıñ ıñ ıñ                       | Iñ
+PX3       ı ı ı i i ı ı ı ı ı ı                                  | I
+PX1PL     ımız ımız ımız imiz imiz ımız ıbız ıbız ıbız ımız ımız | ImIz
+PX2PL     ınız ınız ıñız iñiz iñiz ıñız ıñız ıgız ıgız ıñız ıñız | IñIz
+PST.1SG   dım dım dım dim dim dım dım dım dım dım dım            | DIm
+PST.2SG   dın dın dıñ diñ diñ dıñ dıñ dıñ dıñ dıñ dıñ            | DIñ
+PST.1PL   dık dıq dık dik duq dıq dıq dıq dıq dıq dıq            | DIQ
+PST.2PL   dınız dınız dıñız diñiz diñiz dıñız dıñız dıgız dıgız dıñız dıñız | DIñIz
+NEG       ma ma ma ma ma ma ba ma ma ma ma                       | mA
+PASS      ıl ıl ıl il il ıl ıl ıl ıl ıl ıl                       | Il
+CAUS      dır dır dır dir dür dır dır dır dır dır dır            | DIr
+RECIP     ış ış ış iş iş ıs ış ış ış ış ıs                       | Iş
+REFL      ın ın ın in in ın ın ın ın ın ın                       | In
+EQU       ca cə ça çə çə şa ça ça sa ca şa                       | çA
+ABE       sız sız sız siz siz sız sız sız hız sız sız            | sIz
+COM       lı lı lı li lik lı lu lı lı lı lı                      | lI
+ABST      lık lıq lık lik lik lık lık lık lıq lıq lıq            | lIQ
+ORD       ıncı ıncı ınçı inçi inçi ınşı ınçı ınçı ınsı ıncı ınşı | InçI
+LOC.ADJ   daki dakı dakı dagi diki dağı dağı dağı dağı dakı dağı | DAQI
+VN2       ış ış ış iş iş ıs ış ış ış ış ıs                       | Iş
 """
 SUF = {}; SUF_TABLE = []
 for line in SUF_SRC.strip().split('\n'):
@@ -153,7 +180,7 @@ for line in SUF_SRC.strip().split('\n'):
 
 # ---------------------------------------------------------------- 3. hosil qilish (singarmonizm, jarangsizlashish, unlidan keyingi variantlar)
 VOICELESS = set('ptkqsşçfxh')
-AFTER_V = {'Im': 'm', 'Iñ': 'ñ', 'I': 'sI', 'ImIz': 'mIz', 'IñIz': 'ñIz', 'A': 'y', 'AdI': 'ydI', 'Ar': 'r', 'AcAQ': 'yAcAQ', 'AyIm': 'yIm', 'AyIQ': 'yIQ', 'Ip': 'p', 'IcI': 'yIcI', 'Iş': 'ş', 'In': 'n', 'IncI': 'ncI', 'Il': 'l'}
+AFTER_V = {'Im': 'm', 'Iñ': 'ñ', 'I': 'sI', 'ImIz': 'mIz', 'IñIz': 'ñIz', 'A': 'y', 'AdI': 'ydI', 'Ar': 'r', 'AcAQ': 'yAcAQ', 'AyIm': 'yIm', 'AyIQ': 'yIQ', 'Ip': 'p', 'IcI': 'yIcI', 'Iş': 'ş', 'In': 'n', 'IncI': 'ncI', 'InçI': 'nçI', 'Il': 'l'}
 def attach(stem, suf):
     """stem (MST) + qo'shimcha (arxifonema yozuvida) -> MST shakl."""
     if not suf: return stem

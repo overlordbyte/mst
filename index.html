@@ -16,17 +16,18 @@
   <p>MST is a common Turkic language computed from the Turkic languages themselves. For every sound and every root, the variant with the double majority of languages and of speakers wins. It is written only with the 34 letters of the Common Turkic Alphabet, and every decision is a published rule or parameter. It continues the Ortatürk and Öztürk projects.</p>
   <div class="tiles">
     <a class="tile" href="translator/"><b>Translator →</b><span>experimental: text in any Turkic language and script to MST, in your browser</span></a>
-    <a class="tile" href="dictionary/v0.1/"><b>Dictionary v0.1 →</b><span>convert a word from any Turkic language to MST; search the lexicon</span></a>
-    <a class="tile" href="standard/v0.1/"><b>Standard v0.1 →</b><span>alphabet, formulas, sound laws, suffixes, evaluation</span></a>
+    <a class="tile" href="dictionary/v0.2/"><b>Dictionary v0.2 →</b><span>convert a word from any Turkic language to MST; search the lexicon</span></a>
+    <a class="tile" href="standard/v0.2/"><b>Standard v0.2 →</b><span>alphabet, formulas, sound laws, grammar, evaluation</span></a>
     <a class="tile" href="https://github.com/overlordbyte/mst/tree/main/datasets/turkic-parallel-collection"><b>Dataset →</b><span>Turkic Parallel Collection: 13.5 million rows, 30 languages</span></a>
     <a class="tile" href="https://github.com/overlordbyte/mst"><b>Source →</b><span>data, build scripts and this site on GitHub</span></a>
   </div>
-  <p class="note">Version 0.1 is a first working draft. Lexicon entries are decided by the vote; forms of other words are model estimates; nothing has been reviewed by native speakers or Turkologists yet.</p>
+  <p class="note">Version 0.2 is the second working draft: grammar (suffixes, pronouns, function words), dated speaker weights, only Turkic voters, blends and phrases removed, and the decisions of the hand-written edition. Lexicon entries are decided by the vote; forms of other words are model estimates or analyses; nothing has been reviewed by native speakers or Turkologists yet.</p>
 </section>
 <section>
   <h2>Versions</h2>
   <p class="muted">Each version is kept at its own address and does not change after release. <a href="dictionary/latest/">dictionary/latest/</a> always points to the newest one.</p>
   <div class="scroll"><table><thead><tr><th>Version</th><th>Date</th><th>Status</th><th class="num">Lexicon entries</th><th class="num">Word forms covered</th><th class="num">Varieties voting</th><th>Open</th></tr></thead><tbody>
+<tr><td><a href="dictionary/v0.2/"><b>v0.2</b></a></td><td>2026-12-15</td><td>second working draft</td><td class="num">61,721</td><td class="num">7,771,615</td><td class="num">43</td><td><a href="dictionary/v0.2/">dictionary</a> · <a href="standard/v0.2/">standard</a> · <a href="dictionary/v0.2/#download">files</a></td></tr>
 <tr><td><a href="dictionary/v0.1/"><b>v0.1</b></a></td><td>2026-12-12</td><td>first working draft</td><td class="num">63,529</td><td class="num">7,771,615</td><td class="num">45</td><td><a href="dictionary/v0.1/">dictionary</a> · <a href="dictionary/../standard/v0.1/">standard</a> · <a href="dictionary/v0.1/#download">files</a></td></tr>
 </tbody></table></div>
 </section>
@@ -43,7 +44,7 @@
   <h2>Use the data</h2>
   <p class="muted">All files of a version are plain static files. For example, with DuckDB:</p>
   <div class="scroll"><pre style="margin:0;padding:12px 14px"><code>SELECT word, mst, mst_primary, gloss_en, conf_class
-FROM 'https://overlordbyte.github.io/mst/dictionary/v0.1/lookup/kaz_Cyrl.parquet'
+FROM 'https://overlordbyte.github.io/mst/dictionary/v0.2/lookup/kaz_Cyrl.parquet'
 WHERE word = 'жұлдыз';</code></pre></div>
 </section>
 </main>

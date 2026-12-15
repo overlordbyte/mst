@@ -1,0 +1,3161 @@
+{
+ "function_words": [
+  {
+   "concept": "and",
+   "mst": "ve",
+   "score": 1.385,
+   "conf": 0.815,
+   "forms": {
+    "tur": "ve",
+    "azj": "və",
+    "tuk": "ve",
+    "uzn": "va",
+    "uig": "və",
+    "kaz": "jəne",
+    "kir": "cana",
+    "tat": "həm",
+    "bak": "həm",
+    "crh": "ve",
+    "kaa": "həm"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "or",
+   "mst": "yaki",
+   "score": 0.721,
+   "conf": 0.835,
+   "forms": {
+    "tur": "veya",
+    "azj": "ya",
+    "tuk": "ya",
+    "uzn": "yoki",
+    "uig": "yaki",
+    "kaz": "nemese",
+    "kir": "ce",
+    "tat": "yəki",
+    "bak": "yəki",
+    "crh": "ya",
+    "kaa": "yaki"
+   },
+   "in_class": [
+    "bak",
+    "kaa",
+    "tat",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "but",
+   "mst": "amma",
+   "score": 0.975,
+   "conf": 0.844,
+   "forms": {
+    "tur": "ama",
+    "azj": "amma",
+    "tuk": "emma",
+    "uzn": "lekin",
+    "uig": "lekin",
+    "kaz": "biraq",
+    "kir": "biroq",
+    "tat": "ləkin",
+    "bak": "ləkin",
+    "crh": "amma",
+    "kaa": "biraq"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "tuk",
+    "tur"
+   ]
+  },
+  {
+   "concept": "because",
+   "mst": "çünki",
+   "score": 1.602,
+   "conf": 0.858,
+   "forms": {
+    "tur": "çünkü",
+    "azj": "çünki",
+    "tuk": "çünki",
+    "uzn": "çunki",
+    "uig": "çünki",
+    "kaz": "öytkeni",
+    "kir": "antkeni",
+    "tat": "çönki",
+    "bak": "sönki",
+    "crh": "çünki",
+    "kaa": "sebebi"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "if",
+   "mst": "eger",
+   "score": 2.0,
+   "conf": 0.754,
+   "forms": {
+    "tur": "eğer",
+    "azj": "əgər",
+    "tuk": "eger",
+    "uzn": "agar",
+    "uig": "əgər",
+    "kaz": "eger",
+    "kir": "eger",
+    "tat": "əgər",
+    "bak": "əgər",
+    "crh": "eger",
+    "kaa": "eger"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "also",
+   "mst": "da",
+   "score": 1.59,
+   "conf": 0.923,
+   "forms": {
+    "tur": "da",
+    "azj": "də",
+    "tuk": "da",
+    "uzn": "ham",
+    "uig": "mu",
+    "kaz": "da",
+    "kir": "da",
+    "tat": "da",
+    "bak": "da",
+    "crh": "da",
+    "kaa": "da"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur"
+   ]
+  },
+  {
+   "concept": "not",
+   "mst": "tegil",
+   "score": 1.066,
+   "conf": 0.751,
+   "forms": {
+    "tur": "değil",
+    "azj": "deyil",
+    "tuk": "dəl",
+    "uzn": "emas",
+    "uig": "əməs",
+    "kaz": "emes",
+    "kir": "emes",
+    "tat": "tügel",
+    "bak": "tügel",
+    "crh": "degil",
+    "kaa": "emes"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "tat",
+    "tur"
+   ],
+   "voted": "degil"
+  },
+  {
+   "concept": "exists",
+   "mst": "bar",
+   "score": 2.0,
+   "conf": 0.864,
+   "forms": {
+    "tur": "var",
+    "azj": "var",
+    "tuk": "bar",
+    "uzn": "bor",
+    "uig": "bar",
+    "kaz": "bar",
+    "kir": "bar",
+    "tat": "bar",
+    "bak": "bar",
+    "crh": "bar",
+    "kaa": "bar"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "absent",
+   "mst": "yoq",
+   "score": 2.0,
+   "conf": 0.836,
+   "forms": {
+    "tur": "yoq",
+    "azj": "yox",
+    "tuk": "yoq",
+    "uzn": "yöq",
+    "uig": "yoq",
+    "kaz": "joq",
+    "kir": "coq",
+    "tat": "yuq",
+    "bak": "yuq",
+    "crh": "yoq",
+    "kaa": "joq"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "with",
+   "mst": "belen",
+   "score": 1.151,
+   "conf": 0.652,
+   "forms": {
+    "tur": "ile",
+    "azj": "ilə",
+    "tuk": "bilen",
+    "uzn": "bilan",
+    "uig": "bilən",
+    "kaz": "menen",
+    "kir": "menen",
+    "tat": "belən",
+    "bak": "menən",
+    "crh": "ile",
+    "kaa": "menen"
+   },
+   "in_class": [
+    "bak",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "for",
+   "mst": "üçün",
+   "score": 2.0,
+   "conf": 0.675,
+   "forms": {
+    "tur": "için",
+    "azj": "üçün",
+    "tuk": "üçin",
+    "uzn": "uçun",
+    "uig": "üçün",
+    "kaz": "üşin",
+    "kir": "üçün",
+    "tat": "öçen",
+    "bak": "ösön",
+    "crh": "içün",
+    "kaa": "uşın"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "üçin"
+  },
+  {
+   "concept": "like",
+   "mst": "kibi",
+   "score": 1.476,
+   "conf": 0.676,
+   "forms": {
+    "tur": "gibi",
+    "azj": "kimi",
+    "tuk": "yalı",
+    "uzn": "kabi",
+    "uig": "kəbi",
+    "kaz": "siyaqtı",
+    "kir": "sıyaqtuu",
+    "tat": "kebek",
+    "bak": "kevek",
+    "crh": "kibi",
+    "kaa": "sıyaqlı"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "tat",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "after",
+   "mst": "soñra",
+   "score": 1.192,
+   "conf": 0.73,
+   "forms": {
+    "tur": "sonra",
+    "azj": "sonra",
+    "tuk": "soñ",
+    "uzn": "keyin",
+    "uig": "keyin",
+    "kaz": "keyin",
+    "kir": "kiyin",
+    "tat": "soñ",
+    "bak": "huñ",
+    "crh": "soñ",
+    "kaa": "keyin"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "tat",
+    "tuk",
+    "tur"
+   ],
+   "voted": "sonra"
+  },
+  {
+   "concept": "before",
+   "mst": "burun",
+   "score": 0.555,
+   "conf": 0.864,
+   "forms": {
+    "tur": "önce",
+    "azj": "əvvəl",
+    "tuk": "öñ",
+    "uzn": "oldin",
+    "uig": "burun",
+    "kaz": "burın",
+    "kir": "murun",
+    "tat": "elek",
+    "bak": "elek",
+    "crh": "evel",
+    "kaa": "burın"
+   },
+   "in_class": [
+    "kaa",
+    "kaz",
+    "kir",
+    "uig"
+   ],
+   "voted": "burın"
+  },
+  {
+   "concept": "until",
+   "mst": "qadar",
+   "score": 1.377,
+   "conf": 0.825,
+   "forms": {
+    "tur": "qadar",
+    "azj": "qədər",
+    "tuk": "çenli",
+    "uzn": "qadar",
+    "uig": "qədər",
+    "kaz": "deyin",
+    "kir": "çeyin",
+    "tat": "qadər",
+    "bak": "tiklem",
+    "crh": "qadar",
+    "kaa": "deyin"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "tat",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "about",
+   "mst": "haqqında",
+   "score": 1.479,
+   "conf": 0.856,
+   "forms": {
+    "tur": "haqqında",
+    "azj": "haqqında",
+    "tuk": "haqında",
+    "uzn": "haqida",
+    "uig": "həqqidə",
+    "kaz": "turalı",
+    "kir": "cönündö",
+    "tat": "turında",
+    "bak": "turahında",
+    "crh": "aqqında",
+    "kaa": "haqqında"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "kaa",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "this",
+   "mst": "bu",
+   "score": 2.0,
+   "conf": 0.944,
+   "forms": {
+    "tur": "bu",
+    "azj": "bu",
+    "tuk": "bu",
+    "uzn": "bu",
+    "uig": "bu",
+    "kaz": "bul",
+    "kir": "bul",
+    "tat": "bu",
+    "bak": "bıl",
+    "crh": "bu",
+    "kaa": "bul"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "that",
+   "mst": "o",
+   "score": 1.259,
+   "conf": 0.658,
+   "forms": {
+    "tur": "o",
+    "azj": "o",
+    "tuk": "ol",
+    "uzn": "u",
+    "uig": "u",
+    "kaz": "ol",
+    "kir": "al",
+    "tat": "ul",
+    "bak": "ul",
+    "crh": "o",
+    "kaa": "ol"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "I",
+   "mst": "men",
+   "score": 2.0,
+   "conf": 0.825,
+   "forms": {
+    "tur": "ben",
+    "azj": "mən",
+    "tuk": "men",
+    "uzn": "men",
+    "uig": "mən",
+    "kaz": "men",
+    "kir": "men",
+    "tat": "min",
+    "bak": "min",
+    "crh": "men",
+    "kaa": "men"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "thou",
+   "mst": "sen",
+   "score": 2.0,
+   "conf": 0.894,
+   "forms": {
+    "tur": "sen",
+    "azj": "sən",
+    "tuk": "sen",
+    "uzn": "sen",
+    "uig": "sən",
+    "kaz": "sen",
+    "kir": "sen",
+    "tat": "sin",
+    "bak": "hin",
+    "crh": "sen",
+    "kaa": "sen"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "we",
+   "mst": "biz",
+   "score": 2.0,
+   "conf": 0.932,
+   "forms": {
+    "tur": "biz",
+    "azj": "biz",
+    "tuk": "biz",
+    "uzn": "biz",
+    "uig": "biz",
+    "kaz": "biz",
+    "kir": "biz",
+    "tat": "bez",
+    "bak": "bez",
+    "crh": "biz",
+    "kaa": "biz"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "you",
+   "mst": "siz",
+   "score": 1.54,
+   "conf": 0.902,
+   "forms": {
+    "tur": "siz",
+    "azj": "siz",
+    "tuk": "siz",
+    "uzn": "siz",
+    "uig": "silər",
+    "kaz": "sender",
+    "kir": "siler",
+    "tat": "sez",
+    "bak": "hez",
+    "crh": "siz",
+    "kaa": "siz"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "tat",
+    "tuk",
+    "tur",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "they",
+   "mst": "olar",
+   "score": 2.0,
+   "conf": 0.891,
+   "forms": {
+    "tur": "onlar",
+    "azj": "onlar",
+    "tuk": "olar",
+    "uzn": "ular",
+    "uig": "ular",
+    "kaz": "olar",
+    "kir": "alar",
+    "tat": "alar",
+    "bak": "ular",
+    "crh": "olar",
+    "kaa": "olar"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "who",
+   "mst": "kim",
+   "score": 2.0,
+   "conf": 0.932,
+   "forms": {
+    "tur": "kim",
+    "azj": "kim",
+    "tuk": "kim",
+    "uzn": "kim",
+    "uig": "kim",
+    "kaz": "kim",
+    "kir": "kim",
+    "tat": "kem",
+    "bak": "kem",
+    "crh": "kim",
+    "kaa": "kim"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "what",
+   "mst": "ne",
+   "score": 1.249,
+   "conf": 0.853,
+   "forms": {
+    "tur": "ne",
+    "azj": "nə",
+    "tuk": "nəme",
+    "uzn": "nima",
+    "uig": "nemə",
+    "kaz": "ne",
+    "kir": "emne",
+    "tat": "ni",
+    "bak": "nimə",
+    "crh": "ne",
+    "kaa": "ne"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "kaa",
+    "kaz",
+    "tat",
+    "tur"
+   ]
+  },
+  {
+   "concept": "where",
+   "mst": "qayda",
+   "score": 1.205,
+   "conf": 0.851,
+   "forms": {
+    "tur": "nerede",
+    "azj": "harada",
+    "tuk": "nirede",
+    "uzn": "qayerda",
+    "uig": "nədə",
+    "kaz": "qayda",
+    "kir": "qayda",
+    "tat": "qayda",
+    "bak": "qayza",
+    "crh": "qayda",
+    "kaa": "qayda"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "when",
+   "mst": "qaçan",
+   "score": 2.0,
+   "conf": 0.878,
+   "forms": {
+    "tuk": "haçan",
+    "uzn": "qaçon",
+    "uig": "qaçan",
+    "kaz": "qaşan",
+    "kir": "qaçan",
+    "tat": "qayçan",
+    "bak": "qasan",
+    "kaa": "qaşan"
+   },
+   "in_class": [
+    "bak",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "how",
+   "mst": "qanday",
+   "score": 0.808,
+   "conf": 0.731,
+   "forms": {
+    "tur": "nasıl",
+    "azj": "necə",
+    "tuk": "nəhili",
+    "uzn": "qanday",
+    "uig": "qandaq",
+    "kaz": "qalay",
+    "kir": "qantip",
+    "tat": "niçek",
+    "bak": "nisek",
+    "crh": "nasıl",
+    "kaa": "qalay"
+   },
+   "in_class": [
+    "kaa",
+    "kaz",
+    "kir",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "which",
+   "mst": "qaysı",
+   "score": 2.0,
+   "conf": 0.69,
+   "forms": {
+    "tur": "hangi",
+    "azj": "hansı",
+    "tuk": "haysı",
+    "uzn": "qaysi",
+    "uig": "qaysi",
+    "kaz": "qaysı",
+    "kir": "qaysı",
+    "tat": "qaysı",
+    "bak": "qayhı",
+    "crh": "qaysı",
+    "kaa": "qaysı"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "all",
+   "mst": "barlıq",
+   "score": 1.025,
+   "conf": 0.804,
+   "forms": {
+    "tur": "bütün",
+    "azj": "bütün",
+    "tuk": "əhli",
+    "uzn": "barça",
+    "uig": "barliq",
+    "kaz": "barlıq",
+    "kir": "bardıq",
+    "tat": "barlıq",
+    "bak": "barlıq",
+    "crh": "bütün",
+    "kaa": "barlıq"
+   },
+   "in_class": [
+    "bak",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "every",
+   "mst": "hər",
+   "score": 2.0,
+   "conf": 0.748,
+   "forms": {
+    "tur": "her",
+    "azj": "hər",
+    "tuk": "her",
+    "uzn": "har",
+    "uig": "hər",
+    "kaz": "ər",
+    "kir": "ar",
+    "tat": "hər",
+    "bak": "hər",
+    "crh": "er",
+    "kaa": "hər"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "very",
+   "mst": "çoq",
+   "score": 0.755,
+   "conf": 0.872,
+   "forms": {
+    "tur": "çoq",
+    "azj": "çox",
+    "tuk": "örən",
+    "uzn": "cuda",
+    "uig": "bək",
+    "kaz": "öte",
+    "kir": "abdan",
+    "tat": "bik",
+    "bak": "bik",
+    "crh": "pek",
+    "kaa": "jüdə"
+   },
+   "in_class": [
+    "azj",
+    "tur"
+   ]
+  },
+  {
+   "concept": "most",
+   "mst": "eñ",
+   "score": 2.0,
+   "conf": 0.645,
+   "forms": {
+    "tur": "en",
+    "azj": "ən",
+    "tuk": "iñ",
+    "uzn": "eñ",
+    "uig": "əñ",
+    "kaz": "eñ",
+    "kir": "eñ",
+    "tat": "iñ",
+    "bak": "iñ",
+    "crh": "eñ",
+    "kaa": "eñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "only",
+   "mst": "tek",
+   "score": 0.512,
+   "conf": 1.0,
+   "forms": {
+    "tur": "sadece",
+    "azj": "yalnız",
+    "tuk": "diñe",
+    "uzn": "faqat",
+    "uig": "pəqət",
+    "kaz": "tek",
+    "kir": "ğana",
+    "tat": "genə",
+    "bak": "genə",
+    "crh": "tek",
+    "kaa": "tek"
+   },
+   "in_class": [
+    "tur"
+   ],
+   "voted": "sadece"
+  },
+  {
+   "concept": "now",
+   "mst": "hazir",
+   "score": 1.025,
+   "conf": 0.737,
+   "forms": {
+    "tur": "şimdi",
+    "azj": "indi",
+    "tuk": "indi",
+    "uzn": "hozir",
+    "uig": "hazir",
+    "kaz": "qazir",
+    "kir": "azır",
+    "tat": "xəzer",
+    "bak": "xəzer",
+    "crh": "şimdi",
+    "kaa": "həzir"
+   },
+   "in_class": [
+    "bak",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "today",
+   "mst": "bügün",
+   "score": 2.0,
+   "conf": 0.819,
+   "forms": {
+    "tur": "bugün",
+    "azj": "bugün",
+    "uzn": "bugun",
+    "uig": "bügün",
+    "kaz": "bügin",
+    "kir": "bügün",
+    "tat": "bügen",
+    "bak": "bögön",
+    "crh": "bugün",
+    "kaa": "bügin"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "self",
+   "mst": "öz",
+   "score": 1.488,
+   "conf": 0.887,
+   "forms": {
+    "tur": "kendi",
+    "azj": "öz",
+    "tuk": "öz",
+    "uzn": "öz",
+    "uig": "öz",
+    "kaz": "öz",
+    "kir": "öz",
+    "tat": "üz",
+    "bak": "üz",
+    "crh": "öz",
+    "kaa": "öz"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "was",
+   "mst": "idi",
+   "score": 1.785,
+   "conf": 0.785,
+   "forms": {
+    "tur": "idi",
+    "azj": "idi",
+    "tuk": "edi",
+    "uzn": "edi",
+    "uig": "idi",
+    "kaz": "edi",
+    "kir": "ele",
+    "tat": "ide",
+    "bak": "ine",
+    "crh": "edi",
+    "kaa": "edi"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "kaa",
+    "kaz",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "evidently",
+   "mst": "eken",
+   "score": 1.245,
+   "conf": 0.828,
+   "forms": {
+    "tur": "imiş",
+    "azj": "imiş",
+    "tuk": "eken",
+    "uzn": "ekan",
+    "uig": "ikən",
+    "kaz": "eken",
+    "kir": "eken",
+    "tat": "ikən",
+    "bak": "ikən",
+    "crh": "eken",
+    "kaa": "eken"
+   },
+   "in_class": [
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "where.to",
+   "mst": "qayğa",
+   "score": 1.111,
+   "conf": 0.882,
+   "forms": {
+    "tur": "nereye",
+    "azj": "haraya",
+    "tuk": "nirä",
+    "uzn": "qayerga",
+    "uig": "nege",
+    "kaz": "qayda",
+    "kir": "qayda",
+    "tat": "qaya",
+    "bak": "qayza",
+    "crh": "nereye",
+    "kaa": "qayaqqa"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "uzn"
+   ],
+   "voted": "qaya"
+  },
+  {
+   "concept": "where.from",
+   "mst": "qaydan",
+   "score": 2.0,
+   "conf": 0.634,
+   "forms": {
+    "tur": "nereden",
+    "azj": "haradan",
+    "tuk": "nireden",
+    "uzn": "qayerdan",
+    "uig": "nedin",
+    "kaz": "qaydan",
+    "kir": "qaydan",
+    "tat": "qaydan",
+    "bak": "qayzan",
+    "crh": "nereden",
+    "kaa": "qaydan"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "naredan"
+  },
+  {
+   "concept": "question",
+   "mst": "mı",
+   "score": 2.0,
+   "conf": 0.83,
+   "forms": {
+    "tur": "mı",
+    "azj": "mı",
+    "tuk": "mı",
+    "uzn": "mi",
+    "uig": "mu",
+    "kaz": "ma",
+    "kir": "bı",
+    "tat": "mı",
+    "bak": "mı",
+    "crh": "mı",
+    "kaa": "ma"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ]
+  },
+  {
+   "concept": "I.gen",
+   "mst": "meniñ",
+   "score": 2.0,
+   "conf": 0.759,
+   "forms": {
+    "tur": "benim",
+    "azj": "mənim",
+    "tuk": "meniñ",
+    "uzn": "meniñ",
+    "uig": "meniñ",
+    "kaz": "meniñ",
+    "kir": "menin",
+    "tat": "minem",
+    "bak": "mineñ",
+    "crh": "menim",
+    "kaa": "meniñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "menim"
+  },
+  {
+   "concept": "I.dat",
+   "mst": "maña",
+   "score": 1.602,
+   "conf": 0.625,
+   "forms": {
+    "tur": "bana",
+    "azj": "mənə",
+    "tuk": "maña",
+    "uzn": "meña",
+    "uig": "maña",
+    "kaz": "mağan",
+    "kir": "mağa",
+    "tat": "miña",
+    "bak": "miñə",
+    "crh": "maña",
+    "kaa": "mağan"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "maña"
+  },
+  {
+   "concept": "I.acc",
+   "mst": "meni",
+   "score": 2.0,
+   "conf": 0.828,
+   "forms": {
+    "tur": "beni",
+    "azj": "məni",
+    "tuk": "meni",
+    "uzn": "meni",
+    "uig": "meni",
+    "kaz": "meni",
+    "kir": "meni",
+    "tat": "mine",
+    "bak": "mine",
+    "crh": "meni",
+    "kaa": "meni"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "meni"
+  },
+  {
+   "concept": "I.loc",
+   "mst": "mende",
+   "score": 2.0,
+   "conf": 0.822,
+   "forms": {
+    "tur": "bende",
+    "azj": "məndə",
+    "tuk": "mende",
+    "uzn": "menda",
+    "uig": "məndə",
+    "kaz": "mende",
+    "kir": "mende",
+    "tat": "mində",
+    "bak": "mində",
+    "crh": "mende",
+    "kaa": "mende"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "mende"
+  },
+  {
+   "concept": "I.abl",
+   "mst": "menden",
+   "score": 2.0,
+   "conf": 0.804,
+   "forms": {
+    "tur": "benden",
+    "azj": "məndən",
+    "tuk": "menden",
+    "uzn": "mendan",
+    "uig": "məndin",
+    "kaz": "menen",
+    "kir": "menden",
+    "tat": "minnən",
+    "bak": "minən",
+    "crh": "menden",
+    "kaa": "mennen"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "menden"
+  },
+  {
+   "concept": "thou.gen",
+   "mst": "seniñ",
+   "score": 2.0,
+   "conf": 0.816,
+   "forms": {
+    "tur": "senin",
+    "azj": "sənin",
+    "tuk": "seniñ",
+    "uzn": "seniñ",
+    "uig": "seniñ",
+    "kaz": "seniñ",
+    "kir": "senin",
+    "tat": "sineñ",
+    "bak": "hineñ",
+    "crh": "seniñ",
+    "kaa": "seniñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "seniñ"
+  },
+  {
+   "concept": "thou.dat",
+   "mst": "saña",
+   "score": 2.0,
+   "conf": 0.696,
+   "forms": {
+    "tur": "sana",
+    "azj": "sənə",
+    "tuk": "saña",
+    "uzn": "seña",
+    "uig": "saña",
+    "kaz": "sağan",
+    "kir": "sağa",
+    "tat": "siña",
+    "bak": "hiñə",
+    "crh": "saña",
+    "kaa": "sağan"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "saña"
+  },
+  {
+   "concept": "thou.acc",
+   "mst": "seni",
+   "score": 2.0,
+   "conf": 0.879,
+   "forms": {
+    "tur": "seni",
+    "azj": "səni",
+    "tuk": "seni",
+    "uzn": "seni",
+    "uig": "seni",
+    "kaz": "seni",
+    "kir": "seni",
+    "tat": "sine",
+    "bak": "hine",
+    "crh": "seni",
+    "kaa": "seni"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "seni"
+  },
+  {
+   "concept": "thou.loc",
+   "mst": "sende",
+   "score": 2.0,
+   "conf": 0.863,
+   "forms": {
+    "tur": "sende",
+    "azj": "səndə",
+    "tuk": "sende",
+    "uzn": "senda",
+    "uig": "səndə",
+    "kaz": "sende",
+    "kir": "sende",
+    "tat": "sində",
+    "bak": "hində",
+    "crh": "sende",
+    "kaa": "sende"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "sende"
+  },
+  {
+   "concept": "thou.abl",
+   "mst": "senden",
+   "score": 2.0,
+   "conf": 0.838,
+   "forms": {
+    "tur": "senden",
+    "azj": "səndən",
+    "tuk": "senden",
+    "uzn": "sendan",
+    "uig": "səndin",
+    "kaz": "senen",
+    "kir": "senden",
+    "tat": "sinnən",
+    "bak": "hinən",
+    "crh": "senden",
+    "kaa": "sennen"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "senden"
+  },
+  {
+   "concept": "he.gen",
+   "mst": "onıñ",
+   "score": 2.0,
+   "conf": 0.66,
+   "forms": {
+    "tur": "onun",
+    "azj": "onun",
+    "tuk": "onuñ",
+    "uzn": "uniñ",
+    "uig": "uniñ",
+    "kaz": "onıñ",
+    "kir": "anın",
+    "tat": "anıñ",
+    "bak": "unıñ",
+    "crh": "onıñ",
+    "kaa": "onıñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "onıñ"
+  },
+  {
+   "concept": "he.dat",
+   "mst": "oña",
+   "score": 1.422,
+   "conf": 0.716,
+   "forms": {
+    "tur": "ona",
+    "azj": "ona",
+    "tuk": "oña",
+    "uzn": "uña",
+    "uig": "uniñğa",
+    "kaz": "oğan",
+    "tat": "aña",
+    "bak": "uğa",
+    "crh": "oña",
+    "kaa": "oğan"
+   },
+   "in_class": [
+    "azj",
+    "crh",
+    "tat",
+    "tuk",
+    "tur",
+    "uzn"
+   ],
+   "voted": "ona"
+  },
+  {
+   "concept": "he.acc",
+   "mst": "onı",
+   "score": 2.0,
+   "conf": 0.714,
+   "forms": {
+    "tur": "onu",
+    "azj": "onu",
+    "tuk": "onı",
+    "uzn": "uni",
+    "uig": "uni",
+    "kaz": "onı",
+    "kir": "anı",
+    "tat": "anı",
+    "bak": "unı",
+    "crh": "onı",
+    "kaa": "onı"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "onı"
+  },
+  {
+   "concept": "he.loc",
+   "mst": "onda",
+   "score": 2.0,
+   "conf": 0.891,
+   "forms": {
+    "tur": "onda",
+    "azj": "onda",
+    "tuk": "onda",
+    "uzn": "unda",
+    "uig": "uniñda",
+    "kaz": "onda",
+    "kir": "anda",
+    "tat": "anda",
+    "bak": "unda",
+    "crh": "onda",
+    "kaa": "onda"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "onda"
+  },
+  {
+   "concept": "he.abl",
+   "mst": "ondan",
+   "score": 2.0,
+   "conf": 0.847,
+   "forms": {
+    "tur": "ondan",
+    "azj": "ondan",
+    "tuk": "ondan",
+    "uzn": "undan",
+    "uig": "uniñdin",
+    "kaz": "odan",
+    "kir": "andan",
+    "tat": "annan",
+    "bak": "unan",
+    "crh": "ondan",
+    "kaa": "onnan"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "ondan"
+  },
+  {
+   "concept": "we.gen",
+   "mst": "bizniñ",
+   "score": 2.0,
+   "conf": 0.822,
+   "forms": {
+    "tur": "bizim",
+    "azj": "bizim",
+    "tuk": "biziñ",
+    "uzn": "bizniñ",
+    "uig": "bizniñ",
+    "kaz": "bizdiñ",
+    "kir": "bizdin",
+    "tat": "bezneñ",
+    "bak": "bezzeñ",
+    "crh": "bizim",
+    "kaa": "bizdiñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "biziñ"
+  },
+  {
+   "concept": "we.dat",
+   "mst": "bizge",
+   "score": 2.0,
+   "conf": 0.798,
+   "forms": {
+    "tur": "bize",
+    "azj": "bizə",
+    "tuk": "bize",
+    "uzn": "bizga",
+    "uig": "bizgə",
+    "kaz": "bizge",
+    "kir": "bizge",
+    "tat": "bezgə",
+    "bak": "bezgə",
+    "crh": "bizge",
+    "kaa": "bizge"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "bizge"
+  },
+  {
+   "concept": "we.acc",
+   "mst": "bizni",
+   "score": 2.0,
+   "conf": 0.898,
+   "forms": {
+    "tur": "bizi",
+    "azj": "bizi",
+    "tuk": "bizi",
+    "uzn": "bizni",
+    "uig": "bizni",
+    "kaz": "bizdi",
+    "kir": "bizdi",
+    "tat": "bezne",
+    "bak": "bezze",
+    "crh": "bizni",
+    "kaa": "bizdi"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "bizi"
+  },
+  {
+   "concept": "we.loc",
+   "mst": "bizde",
+   "score": 2.0,
+   "conf": 0.877,
+   "forms": {
+    "tur": "bizde",
+    "azj": "bizdə",
+    "tuk": "bizde",
+    "uzn": "bizda",
+    "uig": "bizdə",
+    "kaz": "bizde",
+    "kir": "bizde",
+    "tat": "bezdə",
+    "bak": "bezzə",
+    "crh": "bizde",
+    "kaa": "bizde"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "bizde"
+  },
+  {
+   "concept": "we.abl",
+   "mst": "bizden",
+   "score": 2.0,
+   "conf": 0.891,
+   "forms": {
+    "tur": "bizden",
+    "azj": "bizdən",
+    "tuk": "bizden",
+    "uzn": "bizdan",
+    "uig": "bizdin",
+    "kaz": "bizden",
+    "kir": "bizden",
+    "tat": "bezdən",
+    "bak": "bezzən",
+    "crh": "bizden",
+    "kaa": "bizden"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "bizden"
+  },
+  {
+   "concept": "you.gen",
+   "mst": "sizniñ",
+   "score": 2.0,
+   "conf": 0.822,
+   "forms": {
+    "tur": "sizin",
+    "azj": "sizin",
+    "tuk": "siziñ",
+    "uzn": "sizniñ",
+    "uig": "sizniñ",
+    "kaz": "sizdiñ",
+    "kir": "sizdin",
+    "tat": "sezneñ",
+    "bak": "hezzeñ",
+    "crh": "siziñ",
+    "kaa": "sizdiñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "siziñ"
+  },
+  {
+   "concept": "you.dat",
+   "mst": "sizge",
+   "score": 2.0,
+   "conf": 0.789,
+   "forms": {
+    "tur": "size",
+    "azj": "sizə",
+    "tuk": "size",
+    "uzn": "sizga",
+    "uig": "sizgə",
+    "kaz": "sizge",
+    "kir": "sizge",
+    "tat": "sezgə",
+    "bak": "hezgə",
+    "crh": "sizge",
+    "kaa": "sizge"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "sizge"
+  },
+  {
+   "concept": "you.acc",
+   "mst": "sizni",
+   "score": 2.0,
+   "conf": 0.886,
+   "forms": {
+    "tur": "sizi",
+    "azj": "sizi",
+    "tuk": "sizi",
+    "uzn": "sizni",
+    "uig": "sizni",
+    "kaz": "sizdi",
+    "kir": "sizdi",
+    "tat": "sezne",
+    "bak": "hezze",
+    "crh": "sizni",
+    "kaa": "sizdi"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "sizi"
+  },
+  {
+   "concept": "you.loc",
+   "mst": "sizde",
+   "score": 2.0,
+   "conf": 0.867,
+   "forms": {
+    "tur": "sizde",
+    "azj": "sizdə",
+    "tuk": "sizde",
+    "uzn": "sizda",
+    "uig": "sizdə",
+    "kaz": "sizde",
+    "kir": "sizde",
+    "tat": "sezdə",
+    "bak": "hezzə",
+    "crh": "sizde",
+    "kaa": "sizde"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "sizde"
+  },
+  {
+   "concept": "you.abl",
+   "mst": "sizden",
+   "score": 2.0,
+   "conf": 0.882,
+   "forms": {
+    "tur": "sizden",
+    "azj": "sizdən",
+    "tuk": "sizden",
+    "uzn": "sizdan",
+    "uig": "sizdin",
+    "kaz": "sizden",
+    "kir": "sizden",
+    "tat": "sezdən",
+    "bak": "hezzən",
+    "crh": "sizden",
+    "kaa": "sizden"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "sizden"
+  },
+  {
+   "concept": "they.gen",
+   "mst": "olarnıñ",
+   "score": 2.0,
+   "conf": 0.837,
+   "forms": {
+    "tur": "onların",
+    "azj": "onların",
+    "tuk": "olarıñ",
+    "uzn": "ularniñ",
+    "uig": "ularniñ",
+    "kaz": "olardıñ",
+    "kir": "alardın",
+    "tat": "alarnıñ",
+    "bak": "ularzıñ",
+    "crh": "olarnıñ",
+    "kaa": "olardıñ"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "olarıñ"
+  },
+  {
+   "concept": "they.dat",
+   "mst": "olarğa",
+   "score": 2.0,
+   "conf": 0.9,
+   "forms": {
+    "tur": "onlara",
+    "azj": "onlara",
+    "tuk": "olara",
+    "uzn": "ularga",
+    "uig": "ularğa",
+    "kaz": "olarğa",
+    "kir": "alarğa",
+    "tat": "alarğa",
+    "bak": "ularğa",
+    "crh": "olarğa",
+    "kaa": "olarğa"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "olara"
+  },
+  {
+   "concept": "they.acc",
+   "mst": "olarnı",
+   "score": 2.0,
+   "conf": 0.891,
+   "forms": {
+    "tur": "onları",
+    "azj": "onları",
+    "tuk": "oları",
+    "uzn": "ularni",
+    "uig": "ularni",
+    "kaz": "olardı",
+    "kir": "alardı",
+    "tat": "alarnı",
+    "bak": "ularzı",
+    "crh": "olarnı",
+    "kaa": "olardı"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "oları"
+  },
+  {
+   "concept": "they.loc",
+   "mst": "olarda",
+   "score": 2.0,
+   "conf": 0.909,
+   "forms": {
+    "tur": "onlarda",
+    "azj": "onlarda",
+    "tuk": "olarda",
+    "uzn": "ularda",
+    "uig": "ularda",
+    "kaz": "olarda",
+    "kir": "alarda",
+    "tat": "alarda",
+    "bak": "ularza",
+    "crh": "olarda",
+    "kaa": "olarda"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "olarda"
+  },
+  {
+   "concept": "they.abl",
+   "mst": "olardan",
+   "score": 2.0,
+   "conf": 0.911,
+   "forms": {
+    "tur": "onlardan",
+    "azj": "onlardan",
+    "tuk": "olardan",
+    "uzn": "ulardan",
+    "uig": "ulardin",
+    "kaz": "olardan",
+    "kir": "alardan",
+    "tat": "alardan",
+    "bak": "ularzan",
+    "crh": "olardan",
+    "kaa": "olardan"
+   },
+   "in_class": [
+    "azj",
+    "bak",
+    "crh",
+    "kaa",
+    "kaz",
+    "kir",
+    "tat",
+    "tuk",
+    "tur",
+    "uig",
+    "uzn"
+   ],
+   "voted": "olardan"
+  }
+ ],
+ "suffixes": [
+  {
+   "tag": "PL",
+   "voted": "lar",
+   "conf": 0.979,
+   "mst": "lAr",
+   "forms": {
+    "tur": "lar",
+    "azj": "lar",
+    "tuk": "lar",
+    "uzn": "lar",
+    "uig": "lar",
+    "kaz": "lar",
+    "kir": "lar",
+    "tat": "lar",
+    "bak": "lar",
+    "crh": "lar",
+    "kaa": "lar"
+   }
+  },
+  {
+   "tag": "GEN",
+   "voted": "nıñ",
+   "conf": 0.671,
+   "mst": "nIñ",
+   "forms": {
+    "tur": "ın",
+    "azj": "ın",
+    "tuk": "ıñ",
+    "uzn": "niñ",
+    "uig": "niñ",
+    "kaz": "nıñ",
+    "kir": "nın",
+    "tat": "nıñ",
+    "bak": "nıñ",
+    "crh": "nıñ",
+    "kaa": "nıñ"
+   }
+  },
+  {
+   "tag": "ACC",
+   "voted": "nı",
+   "conf": 0.725,
+   "mst": "nI",
+   "forms": {
+    "tur": "ı",
+    "azj": "ı",
+    "tuk": "ı",
+    "uzn": "ni",
+    "uig": "ni",
+    "kaz": "nı",
+    "kir": "nı",
+    "tat": "nı",
+    "bak": "nı",
+    "crh": "nı",
+    "kaa": "nı"
+   }
+  },
+  {
+   "tag": "DAT",
+   "voted": "ğa",
+   "conf": 0.748,
+   "mst": "GA",
+   "forms": {
+    "tur": "a",
+    "azj": "a",
+    "tuk": "a",
+    "uzn": "ğa",
+    "uig": "ğa",
+    "kaz": "ğa",
+    "kir": "ğa",
+    "tat": "ğa",
+    "bak": "ğa",
+    "crh": "ğa",
+    "kaa": "ğa"
+   }
+  },
+  {
+   "tag": "DAT.PX3",
+   "voted": "na",
+   "conf": 0.866,
+   "mst": "nA",
+   "forms": {
+    "tur": "na",
+    "azj": "na",
+    "tuk": "na",
+    "uzn": "ga",
+    "uig": "ğa",
+    "kaz": "na",
+    "kir": "na",
+    "tat": "na",
+    "bak": "na",
+    "crh": "na",
+    "kaa": "na"
+   }
+  },
+  {
+   "tag": "DAT.PX12",
+   "voted": "a",
+   "conf": 0.937,
+   "mst": "A",
+   "forms": {
+    "tur": "a",
+    "azj": "a",
+    "tuk": "a",
+    "uzn": "ga",
+    "uig": "ğa",
+    "kaz": "a",
+    "kir": "a",
+    "tat": "a",
+    "bak": "a",
+    "crh": "a",
+    "kaa": "a"
+   }
+  },
+  {
+   "tag": "LOC",
+   "voted": "da",
+   "conf": 0.968,
+   "mst": "DA",
+   "forms": {
+    "tur": "da",
+    "azj": "da",
+    "tuk": "da",
+    "uzn": "da",
+    "uig": "da",
+    "kaz": "da",
+    "kir": "da",
+    "tat": "da",
+    "bak": "da",
+    "crh": "da",
+    "kaa": "da"
+   }
+  },
+  {
+   "tag": "LOC.PX3",
+   "voted": "nda",
+   "conf": 0.911,
+   "mst": "nDA",
+   "forms": {
+    "tur": "nda",
+    "azj": "nda",
+    "tuk": "nda",
+    "uzn": "da",
+    "uig": "da",
+    "kaz": "nda",
+    "kir": "nda",
+    "tat": "nda",
+    "bak": "nda",
+    "crh": "nda",
+    "kaa": "nda"
+   }
+  },
+  {
+   "tag": "ABL",
+   "voted": "dan",
+   "conf": 0.953,
+   "mst": "DAn",
+   "forms": {
+    "tur": "dan",
+    "azj": "dan",
+    "tuk": "dan",
+    "uzn": "dan",
+    "uig": "din",
+    "kaz": "dan",
+    "kir": "dan",
+    "tat": "dan",
+    "bak": "dan",
+    "crh": "dan",
+    "kaa": "dan"
+   }
+  },
+  {
+   "tag": "ABL.PX3",
+   "voted": "ndan",
+   "conf": 0.836,
+   "mst": "nDAn",
+   "forms": {
+    "tur": "ndan",
+    "azj": "ndan",
+    "tuk": "ndan",
+    "uzn": "dan",
+    "uig": "din",
+    "kaz": "nan",
+    "kir": "nan",
+    "tat": "nnan",
+    "bak": "nan",
+    "crh": "ndan",
+    "kaa": "nan"
+   }
+  },
+  {
+   "tag": "PST",
+   "voted": "dı",
+   "conf": 0.945,
+   "mst": "DI",
+   "forms": {
+    "tur": "dı",
+    "azj": "dı",
+    "tuk": "dı",
+    "uzn": "di",
+    "uig": "di",
+    "kaz": "dı",
+    "kir": "dı",
+    "tat": "dı",
+    "bak": "dı",
+    "crh": "dı",
+    "kaa": "dı"
+   }
+  },
+  {
+   "tag": "PRF",
+   "voted": "ğan",
+   "conf": 0.58,
+   "mst": "GAn",
+   "forms": {
+    "tur": "mış",
+    "azj": "mış",
+    "tuk": "an",
+    "uzn": "ğan",
+    "uig": "ğan",
+    "kaz": "ğan",
+    "kir": "ğan",
+    "tat": "ğan",
+    "bak": "ğan",
+    "crh": "ğan",
+    "kaa": "ğan"
+   }
+  },
+  {
+   "tag": "PRS",
+   "voted": "a",
+   "conf": 0.481,
+   "mst": "A",
+   "forms": {
+    "tur": "ıyor",
+    "azj": "ır",
+    "tuk": "yar",
+    "uzn": "a",
+    "uig": "i",
+    "kaz": "a",
+    "kir": "a",
+    "tat": "a",
+    "bak": "a",
+    "crh": "a",
+    "kaa": "a"
+   }
+  },
+  {
+   "tag": "PRS.3",
+   "voted": "ıdo",
+   "conf": 0.337,
+   "mst": "AdI",
+   "forms": {
+    "tur": "ıyor",
+    "azj": "ır",
+    "tuk": "yar",
+    "uzn": "adi",
+    "uig": "idu",
+    "kaz": "adı",
+    "kir": "at",
+    "tat": "a",
+    "bak": "a",
+    "crh": "a",
+    "kaa": "adı"
+   }
+  },
+  {
+   "tag": "AOR",
+   "voted": "ar",
+   "conf": 0.914,
+   "mst": "Ar",
+   "forms": {
+    "tur": "ar",
+    "azj": "ar",
+    "tuk": "ar",
+    "uzn": "ar",
+    "uig": "ar",
+    "kaz": "ar",
+    "kir": "ar",
+    "tat": "ır",
+    "bak": "ır",
+    "crh": "ar",
+    "kaa": "ar"
+   }
+  },
+  {
+   "tag": "FUT",
+   "voted": "acaq",
+   "conf": 0.885,
+   "mst": "AcAQ",
+   "forms": {
+    "tur": "acaq",
+    "azj": "acaq",
+    "tuk": "caq",
+    "uzn": "acaq",
+    "tat": "açaq",
+    "bak": "asaq",
+    "crh": "acaq",
+    "kaa": "ajaq"
+   }
+  },
+  {
+   "tag": "COND",
+   "voted": "sa",
+   "conf": 0.944,
+   "mst": "sA",
+   "forms": {
+    "tur": "sa",
+    "azj": "sa",
+    "tuk": "sa",
+    "uzn": "sa",
+    "uig": "sa",
+    "kaz": "sa",
+    "kir": "sa",
+    "tat": "sa",
+    "bak": "ha",
+    "crh": "sa",
+    "kaa": "sa"
+   }
+  },
+  {
+   "tag": "CVB",
+   "voted": "ıp",
+   "conf": 0.821,
+   "mst": "Ip",
+   "forms": {
+    "tur": "ıp",
+    "azj": "ıb",
+    "tuk": "ıp",
+    "uzn": "ib",
+    "uig": "ip",
+    "kaz": "ıp",
+    "kir": "ıp",
+    "tat": "ıp",
+    "bak": "ıp",
+    "crh": "ıp",
+    "kaa": "ıp"
+   }
+  },
+  {
+   "tag": "VN",
+   "voted": "ma",
+   "conf": 0.441,
+   "mst": "mA",
+   "forms": {
+    "tur": "ma",
+    "azj": "ma",
+    "tuk": "ma",
+    "uzn": "iş",
+    "uig": "iş",
+    "kaz": "uv",
+    "kir": "uu",
+    "tat": "u",
+    "bak": "ıv",
+    "crh": "uv",
+    "kaa": "ıv"
+   }
+  },
+  {
+   "tag": "INF",
+   "voted": "maq",
+   "conf": 0.682,
+   "mst": "mAQ",
+   "forms": {
+    "tur": "maq",
+    "azj": "maq",
+    "tuk": "maq",
+    "uzn": "moq",
+    "uig": "maq",
+    "kaz": "uv",
+    "kir": "uu",
+    "tat": "ırğa",
+    "bak": "ırğa",
+    "crh": "maq",
+    "kaa": "ıv"
+   }
+  },
+  {
+   "tag": "AGT",
+   "voted": "ıcı",
+   "conf": 0.634,
+   "mst": "IcI",
+   "forms": {
+    "tur": "ıcı",
+    "azj": "ıcı",
+    "tuk": "ıcı",
+    "uzn": "uvçi",
+    "uig": "ğuçi",
+    "kaz": "uvşı",
+    "kir": "uuçu",
+    "tat": "uçı",
+    "bak": "ıvsı",
+    "crh": "ıcı",
+    "kaa": "ıvşı"
+   }
+  },
+  {
+   "tag": "IMP.2PL",
+   "voted": "ıñ",
+   "conf": 0.673,
+   "mst": "Iñ",
+   "forms": {
+    "tur": "ın",
+    "azj": "ın",
+    "tuk": "ıñ",
+    "uzn": "iñ",
+    "uig": "iñlar",
+    "kaz": "ıñdar",
+    "kir": "ğıla",
+    "tat": "ığız",
+    "bak": "ığız",
+    "crh": "ıñız",
+    "kaa": "ıñlar"
+   }
+  },
+  {
+   "tag": "IMP.3",
+   "voted": "sın",
+   "conf": 0.936,
+   "mst": "sIn",
+   "forms": {
+    "tur": "sın",
+    "azj": "sın",
+    "tuk": "sın",
+    "uzn": "sin",
+    "uig": "sun",
+    "kaz": "sın",
+    "kir": "sın",
+    "tat": "sın",
+    "bak": "hın",
+    "crh": "sın",
+    "kaa": "sın"
+   }
+  },
+  {
+   "tag": "OPT.1SG",
+   "voted": "ayım",
+   "conf": 0.726,
+   "mst": "AyIm",
+   "forms": {
+    "tur": "ayım",
+    "azj": "ım",
+    "tuk": "ayın",
+    "uzn": "ay",
+    "uig": "ay",
+    "kaz": "ayın",
+    "kir": "ayın",
+    "tat": "ıym",
+    "bak": "ayım",
+    "crh": "ayım",
+    "kaa": "ayın"
+   }
+  },
+  {
+   "tag": "OPT.1PL",
+   "voted": "alıq",
+   "conf": 0.661,
+   "mst": "AyIQ",
+   "forms": {
+    "tur": "alım",
+    "azj": "aq",
+    "tuk": "alıñ",
+    "uzn": "aylik",
+    "uig": "ayli",
+    "kaz": "ayıq",
+    "kir": "alı",
+    "tat": "ıyq",
+    "bak": "ayıq",
+    "crh": "ayıq",
+    "kaa": "ayıq"
+   }
+  },
+  {
+   "tag": "P1SG",
+   "voted": "mın",
+   "conf": 0.572,
+   "mst": "mIn",
+   "forms": {
+    "tur": "ım",
+    "azj": "am",
+    "tuk": "ın",
+    "uzn": "man",
+    "uig": "mən",
+    "kaz": "mın",
+    "kir": "mın",
+    "tat": "mın",
+    "bak": "mın",
+    "crh": "ım",
+    "kaa": "man"
+   }
+  },
+  {
+   "tag": "P2SG",
+   "voted": "sın",
+   "conf": 0.72,
+   "mst": "sIn",
+   "forms": {
+    "tur": "sın",
+    "azj": "san",
+    "tuk": "sıñ",
+    "uzn": "san",
+    "uig": "sən",
+    "kaz": "sıñ",
+    "kir": "sıñ",
+    "tat": "sıñ",
+    "bak": "hıñ",
+    "crh": "sıñ",
+    "kaa": "sañ"
+   }
+  },
+  {
+   "tag": "P1PL",
+   "voted": "ız",
+   "conf": 0.852,
+   "mst": "mIz",
+   "forms": {
+    "tur": "ız",
+    "azj": "ıq",
+    "tuk": "ıs",
+    "uzn": "miz",
+    "uig": "miz",
+    "kaz": "mız",
+    "kir": "bız",
+    "tat": "bız",
+    "bak": "bız",
+    "crh": "mız",
+    "kaa": "mız"
+   }
+  },
+  {
+   "tag": "P2PL",
+   "voted": "sınız",
+   "conf": 0.714,
+   "mst": "sIz",
+   "forms": {
+    "tur": "sınız",
+    "azj": "sınız",
+    "tuk": "sıñız",
+    "uzn": "siz",
+    "uig": "silər",
+    "kaz": "sız",
+    "kir": "sıñar",
+    "tat": "sız",
+    "bak": "hığız",
+    "crh": "sız",
+    "kaa": "sız"
+   }
+  },
+  {
+   "tag": "PX1SG",
+   "voted": "ım",
+   "conf": 0.945,
+   "mst": "Im",
+   "forms": {
+    "tur": "ım",
+    "azj": "ım",
+    "tuk": "ım",
+    "uzn": "im",
+    "uig": "im",
+    "kaz": "ım",
+    "kir": "ım",
+    "tat": "ım",
+    "bak": "ım",
+    "crh": "ım",
+    "kaa": "ım"
+   }
+  },
+  {
+   "tag": "PX2SG",
+   "voted": "ıñ",
+   "conf": 0.756,
+   "mst": "Iñ",
+   "forms": {
+    "tur": "ın",
+    "azj": "ın",
+    "tuk": "ıñ",
+    "uzn": "iñ",
+    "uig": "iñ",
+    "kaz": "ıñ",
+    "kir": "ıñ",
+    "tat": "ıñ",
+    "bak": "ıñ",
+    "crh": "ıñ",
+    "kaa": "ıñ"
+   }
+  },
+  {
+   "tag": "PX3",
+   "voted": "ı",
+   "conf": 0.89,
+   "mst": "I",
+   "forms": {
+    "tur": "ı",
+    "azj": "ı",
+    "tuk": "ı",
+    "uzn": "i",
+    "uig": "i",
+    "kaz": "ı",
+    "kir": "ı",
+    "tat": "ı",
+    "bak": "ı",
+    "crh": "ı",
+    "kaa": "ı"
+   }
+  },
+  {
+   "tag": "PX1PL",
+   "voted": "ımız",
+   "conf": 0.903,
+   "mst": "ImIz",
+   "forms": {
+    "tur": "ımız",
+    "azj": "ımız",
+    "tuk": "ımız",
+    "uzn": "imiz",
+    "uig": "imiz",
+    "kaz": "ımız",
+    "kir": "ıbız",
+    "tat": "ıbız",
+    "bak": "ıbız",
+    "crh": "ımız",
+    "kaa": "ımız"
+   }
+  },
+  {
+   "tag": "PX2PL",
+   "voted": "ıñız",
+   "conf": 0.823,
+   "mst": "IñIz",
+   "forms": {
+    "tur": "ınız",
+    "azj": "ınız",
+    "tuk": "ıñız",
+    "uzn": "iñiz",
+    "uig": "iñiz",
+    "kaz": "ıñız",
+    "kir": "ıñız",
+    "tat": "ıgız",
+    "bak": "ıgız",
+    "crh": "ıñız",
+    "kaa": "ıñız"
+   }
+  },
+  {
+   "tag": "PST.1SG",
+   "voted": "dım",
+   "conf": 0.963,
+   "mst": "DIm",
+   "forms": {
+    "tur": "dım",
+    "azj": "dım",
+    "tuk": "dım",
+    "uzn": "dim",
+    "uig": "dim",
+    "kaz": "dım",
+    "kir": "dım",
+    "tat": "dım",
+    "bak": "dım",
+    "crh": "dım",
+    "kaa": "dım"
+   }
+  },
+  {
+   "tag": "PST.2SG",
+   "voted": "dıñ",
+   "conf": 0.837,
+   "mst": "DIñ",
+   "forms": {
+    "tur": "dın",
+    "azj": "dın",
+    "tuk": "dıñ",
+    "uzn": "diñ",
+    "uig": "diñ",
+    "kaz": "dıñ",
+    "kir": "dıñ",
+    "tat": "dıñ",
+    "bak": "dıñ",
+    "crh": "dıñ",
+    "kaa": "dıñ"
+   }
+  },
+  {
+   "tag": "PST.1PL",
+   "voted": "dıq",
+   "conf": 0.804,
+   "mst": "DIQ",
+   "forms": {
+    "tur": "dık",
+    "azj": "dıq",
+    "tuk": "dık",
+    "uzn": "dik",
+    "uig": "duq",
+    "kaz": "dıq",
+    "kir": "dıq",
+    "tat": "dıq",
+    "bak": "dıq",
+    "crh": "dıq",
+    "kaa": "dıq"
+   }
+  },
+  {
+   "tag": "PST.2PL",
+   "voted": "dıñız",
+   "conf": 0.859,
+   "mst": "DIñIz",
+   "forms": {
+    "tur": "dınız",
+    "azj": "dınız",
+    "tuk": "dıñız",
+    "uzn": "diñiz",
+    "uig": "diñiz",
+    "kaz": "dıñız",
+    "kir": "dıñız",
+    "tat": "dıgız",
+    "bak": "dıgız",
+    "crh": "dıñız",
+    "kaa": "dıñız"
+   }
+  },
+  {
+   "tag": "NEG",
+   "voted": "ma",
+   "conf": 0.939,
+   "mst": "mA",
+   "forms": {
+    "tur": "ma",
+    "azj": "ma",
+    "tuk": "ma",
+    "uzn": "ma",
+    "uig": "ma",
+    "kaz": "ma",
+    "kir": "ba",
+    "tat": "ma",
+    "bak": "ma",
+    "crh": "ma",
+    "kaa": "ma"
+   }
+  },
+  {
+   "tag": "PASS",
+   "voted": "ıl",
+   "conf": 0.945,
+   "mst": "Il",
+   "forms": {
+    "tur": "ıl",
+    "azj": "ıl",
+    "tuk": "ıl",
+    "uzn": "il",
+    "uig": "il",
+    "kaz": "ıl",
+    "kir": "ıl",
+    "tat": "ıl",
+    "bak": "ıl",
+    "crh": "ıl",
+    "kaa": "ıl"
+   }
+  },
+  {
+   "tag": "CAUS",
+   "voted": "dır",
+   "conf": 0.953,
+   "mst": "DIr",
+   "forms": {
+    "tur": "dır",
+    "azj": "dır",
+    "tuk": "dır",
+    "uzn": "dir",
+    "uig": "dür",
+    "kaz": "dır",
+    "kir": "dır",
+    "tat": "dır",
+    "bak": "dır",
+    "crh": "dır",
+    "kaa": "dır"
+   }
+  },
+  {
+   "tag": "RECIP",
+   "voted": "ış",
+   "conf": 0.874,
+   "mst": "Iş",
+   "forms": {
+    "tur": "ış",
+    "azj": "ış",
+    "tuk": "ış",
+    "uzn": "iş",
+    "uig": "iş",
+    "kaz": "ıs",
+    "kir": "ış",
+    "tat": "ış",
+    "bak": "ış",
+    "crh": "ış",
+    "kaa": "ıs"
+   }
+  },
+  {
+   "tag": "REFL",
+   "voted": "ın",
+   "conf": 0.945,
+   "mst": "In",
+   "forms": {
+    "tur": "ın",
+    "azj": "ın",
+    "tuk": "ın",
+    "uzn": "in",
+    "uig": "in",
+    "kaz": "ın",
+    "kir": "ın",
+    "tat": "ın",
+    "bak": "ın",
+    "crh": "ın",
+    "kaa": "ın"
+   }
+  },
+  {
+   "tag": "EQU",
+   "voted": "ca",
+   "conf": 0.549,
+   "mst": "çA",
+   "forms": {
+    "tur": "ca",
+    "azj": "cə",
+    "tuk": "ça",
+    "uzn": "çə",
+    "uig": "çə",
+    "kaz": "şa",
+    "kir": "ça",
+    "tat": "ça",
+    "bak": "sa",
+    "crh": "ca",
+    "kaa": "şa"
+   }
+  },
+  {
+   "tag": "ABE",
+   "voted": "sız",
+   "conf": 0.947,
+   "mst": "sIz",
+   "forms": {
+    "tur": "sız",
+    "azj": "sız",
+    "tuk": "sız",
+    "uzn": "siz",
+    "uig": "siz",
+    "kaz": "sız",
+    "kir": "sız",
+    "tat": "sız",
+    "bak": "hız",
+    "crh": "sız",
+    "kaa": "sız"
+   }
+  },
+  {
+   "tag": "COM",
+   "voted": "lı",
+   "conf": 0.916,
+   "mst": "lI",
+   "forms": {
+    "tur": "lı",
+    "azj": "lı",
+    "tuk": "lı",
+    "uzn": "li",
+    "uig": "lik",
+    "kaz": "lı",
+    "kir": "lu",
+    "tat": "lı",
+    "bak": "lı",
+    "crh": "lı",
+    "kaa": "lı"
+   }
+  },
+  {
+   "tag": "ABST",
+   "voted": "lık",
+   "conf": 0.875,
+   "mst": "lIQ",
+   "forms": {
+    "tur": "lık",
+    "azj": "lıq",
+    "tuk": "lık",
+    "uzn": "lik",
+    "uig": "lik",
+    "kaz": "lık",
+    "kir": "lık",
+    "tat": "lık",
+    "bak": "lıq",
+    "crh": "lıq",
+    "kaa": "lıq"
+   }
+  },
+  {
+   "tag": "ORD",
+   "voted": "ıncı",
+   "conf": 0.801,
+   "mst": "InçI",
+   "forms": {
+    "tur": "ıncı",
+    "azj": "ıncı",
+    "tuk": "ınçı",
+    "uzn": "inçi",
+    "uig": "inçi",
+    "kaz": "ınşı",
+    "kir": "ınçı",
+    "tat": "ınçı",
+    "bak": "ınsı",
+    "crh": "ıncı",
+    "kaa": "ınşı"
+   }
+  },
+  {
+   "tag": "LOC.ADJ",
+   "voted": "dakı",
+   "conf": 0.765,
+   "mst": "DAQI",
+   "forms": {
+    "tur": "daki",
+    "azj": "dakı",
+    "tuk": "dakı",
+    "uzn": "dagi",
+    "uig": "diki",
+    "kaz": "dağı",
+    "kir": "dağı",
+    "tat": "dağı",
+    "bak": "dağı",
+    "crh": "dakı",
+    "kaa": "dağı"
+   }
+  },
+  {
+   "tag": "VN2",
+   "voted": "ış",
+   "conf": 0.874,
+   "mst": "Iş",
+   "forms": {
+    "tur": "ış",
+    "azj": "ış",
+    "tuk": "ış",
+    "uzn": "iş",
+    "uig": "iş",
+    "kaz": "ıs",
+    "kir": "ış",
+    "tat": "ış",
+    "bak": "ış",
+    "crh": "ış",
+    "kaa": "ıs"
+   }
+  }
+ ]
+}

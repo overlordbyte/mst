@@ -14,7 +14,8 @@ def expand(df):
     return out
 core = lex[(lex.kind == 'root') | ((lex.kind == 'concept-primary') & (lex.n_lang >= 2) & (lex.method != 'single'))].sort_values(['n_lang', 'conf'], ascending=False)
 var = lex[(lex.kind == 'concept-variant') & (lex.n_lang >= 2) & (lex.method != 'single')].sort_values(['gloss_en', 'rank'])
-wb = xlsxwriter.Workbook(f'{REL}/MST_Dictionary_v0.1.xlsx', {'constant_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False, 'nan_inf_to_errors': True})
+VER, DATE = _os.environ.get('MST_VER', '0.2'), _os.environ.get('MST_DATE', '2026-12-15')
+wb = xlsxwriter.Workbook(f'{REL}/MST_Dictionary_v{VER}.xlsx', {'constant_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False, 'nan_inf_to_errors': True})
 base = wb.add_format({'font_name': 'Arial', 'font_size': 10}); hdr = wb.add_format({'font_name': 'Arial', 'font_size': 10, 'bold': True, 'bg_color': '#0B7F86', 'font_color': '#FFFFFF', 'border': 1}); bold = wb.add_format({'font_name': 'Arial', 'font_size': 11, 'bold': True})
 h1 = wb.add_format({'font_name': 'Arial', 'font_size': 14, 'bold': True}); wrap = wb.add_format({'font_name': 'Arial', 'font_size': 10, 'text_wrap': True, 'valign': 'top'})
 def sheet(name, df, widths=None):
@@ -28,7 +29,7 @@ def sheet(name, df, widths=None):
     for j, w in (widths or {}).items(): ws.set_column(j, j, w, base)
     return ws
 ws = wb.add_worksheet('Oqing'); ws.set_column(0, 0, 118, wrap)
-lines = [("Modern Standard Turkic (MST) lug'ati, v0.1", h1), ("2026-12-12 · 1-bosqich: lug'at", base), ('', base),
+lines = [(f"Modern Standard Turkic (MST) lug'ati, v{VER}", h1), (f"{DATE} · lug'at va grammatika", base), ('', base),
  ("MST so'zlari turkiy tillardagi mavjud so'zlardan qo'sh ko'pchilik formulasi bilan hisoblangan: S = L + P (L: variantni qo'llaydigan tillar ulushi, P: ularning so'zlashuvchilari ulushi). Barcha MST shakllari faqat Umumiy turkiy alifboning 34 harfi bilan yozilgan.", wrap), ('', base),
  ('Varaqlar', bold),
  (f"Lugat_asosiy — prototurkiy o'zaklar va kontseptlar uchun asosiy so'zlar ({len(core):,} qator). Til ustunlarida o'sha tildagi so'zning Umumiy turkiy alifbodagi yozuvi.", wrap),

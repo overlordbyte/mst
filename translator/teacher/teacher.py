@@ -150,7 +150,7 @@ class Teacher:
             elif t == 'sim': w = attach(w, 'DAy')
             elif t == 'equ': w = attach(w, 'çA')
             elif t == 'abe': w = attach(w, 'sIz')
-            elif t == 'ord': w = attach(w, 'IncI')
+            elif t == 'ord': w = attach(w, 'InçI')
             elif t == 'comp': w = attach(w, 'rAQ')
             elif t in ('prc1', 'prc_past', 'ger_pabs'): w = attach(w, 'GAn')
             elif t == 'evid':

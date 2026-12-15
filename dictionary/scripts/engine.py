@@ -10,7 +10,12 @@ import re, json, math
 from translit import translit, VOW, BACK, FRONT, CTA, ABJAD
 
 # So'zlashuvchilar soni, mln (manba: Öztürk dasturi, AmbientLighter/Ortaturk, languages.json). Jadvalda yo'q tillar 0 (faqat til sifatida ovoz beradi).
-SPK = {'tur': 60, 'azj': 29, 'uzn': 28, 'kaz': 14, 'uig': 10, 'tuk': 6, 'tat': 5.3, 'kir': 5, 'bak': 1.4, 'chv': 1.3, 'kaa': 0.55, 'sah': 0.5, 'kum': 0.45, 'crh': 0.4, 'nog': 0.4, 'kmz': 0.4, 'krc': 0.39,
+# Ona tilida so'zlashuvchilar, million. v0.2: Ethnologue raqamlari (2019), Wikipedia 'List of Turkic languages' jadvali orqali; qarang standard/v0.2, F1.
+SPK = {'tur': 83, 'uzn': 32, 'azj': 30, 'kaz': 19, 'uig': 13, 'tuk': 7, 'tat': 5.5, 'kir': 5, 'bak': 1.5, 'chv': 1.2, 'kmz': 1.0, 'qxq': 1.0, 'kaa': 0.65, 'crh': 0.6,
+       'kum': 0.45, 'krc': 0.4, 'sah': 0.4, 'tyv': 0.3, 'uum': 0.2, 'gag': 0.15, 'sty': 0.1, 'nog': 0.1, 'slr': 0.07, 'alt': 0.06, 'kjh': 0.05, 'klj': 0.02,
+       'ybe': 0.005, 'cjs': 0.003, 'dlg': 0.001, 'jct': 0.0002, 'kim': 0.0001, 'kdr': 0.0001, 'clw': 0.00005}
+# v0.1 dagi Öztürk dasturi qiymatlari (taqqoslash uchun saqlanadi)
+SPK_V01 = {'tur': 60, 'azj': 29, 'uzn': 28, 'kaz': 14, 'uig': 10, 'tuk': 6, 'tat': 5.3, 'kir': 5, 'bak': 1.4, 'chv': 1.3, 'kaa': 0.55, 'sah': 0.5, 'kum': 0.45, 'crh': 0.4, 'nog': 0.4, 'kmz': 0.4, 'krc': 0.39,
        'tyv': 0.28, 'gag': 0.23, 'kjh': 0.07, 'alt': 0.065, 'uum': 0.06, 'slr': 0.04, 'sty': 0.009611, 'cjs': 0.008, 'clw': 0.00656, 'dlg': 0.003425, 'klj': 0.002, 'kim': 0.0003, 'ybe': 0.0002, 'kdr': 0.0001, 'jct': 0.00001}
 HIST = {'otk', 'xqa', 'chg', 'zkh', 'xbo', 'oui', 'qwm', 'ota', 'oat', 'xpc', 'zkz'}
 UNIT = {'azb': 'azj', 'uzs': 'uzn'}
@@ -20,6 +25,10 @@ spk = lambda lang: SPK.get(lang, 0.0)
 # Imlosi fonemani to'liq ajratmaydigan tillar: ovoz taqsimlanadi
 ALT = {'uzn': {'o': {'a': .75, 'o': .25}, 'ö': {'o': .5, 'ö': .5}, 'u': {'u': .5, 'ü': .5}, 'i': {'i': .5, 'ı': .5}, 'a': {'a': .5, 'e': .25, 'ə': .25}},
        'uig': {'i': {'i': .6, 'ı': .4}, 'ə': {'ə': .5, 'e': .5}}}
+
+# v0.2: o'zlashma so'zlar (ruscha so'zga o'xshash o'zbekcha shakllar) yumshoq ovozsiz qatnashadi — (til, shakl) juftlari build_gold.py da to'ldiriladi
+NO_ALT = set()
+TURKIC = set(SPK) | HIST | set(UNIT) | {'atv', 'otk', 'ili', 'bgx'}
 
 # ------------------------------------------------------------------ tovush o'xshashligi
 _VF = {'a': (1, 0, 0), 'ə': (0, 0, 0), 'e': (0, 0, 1), 'ı': (1, 0, 2), 'i': (0, 0, 2), 'o': (1, 1, 1), 'ö': (0, 1, 1), 'u': (1, 1, 2), 'ü': (0, 1, 2), 'ū': (1, 1, 2)}
@@ -106,7 +115,7 @@ def consensus(items, pivot=None, rounds=2, pt=None):
         def add(d, seg, l, wgt=1.0):
             v = d.setdefault(seg, [0.0, 0.0]); v[0] += wgt * lw[l]; v[1] += wgt * spk(l)
         for l, w in chosen.items():
-            _, path = nw(pivot, w); alt = ALT.get(l, {}); pend = ''
+            _, path = nw(pivot, w); alt = {} if (l, w) in NO_ALT else ALT.get(l, {}); pend = ''
             for pi, wj in path:
                 if pi is None: pend += w[wj]; continue
                 add(ins[pi], pend, l); pend = ''

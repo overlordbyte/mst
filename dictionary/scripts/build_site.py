@@ -7,7 +7,8 @@ TT = _os.environ.get('TPC_ROOT', _os.path.abspath(_os.path.join(_os.path.dirname
 import json, os, shutil, glob, sys
 import duckdb, pandas as pd, pyarrow as pa, pyarrow.parquet as pq
 OUT = TT + '/mst_out'; REL = f'{OUT}/release'; PG = TT + '/mst_page'; REPO = sys.argv[1] if len(sys.argv) > 1 else _os.environ.get('MST_REPO', '.')
-V = f'{REPO}/dictionary/v0.1'; RG = 5000; TOPN = 5000
+VER = os.environ.get('MST_VER', '0.2'); V = f'{REPO}/dictionary/v{VER}'; ST = f'{REPO}/standard/v{VER}'; RG = 5000; TOPN = 5000
+for d in (f'{V}/lookup', f'{V}/data/top', ST): os.makedirs(d, exist_ok=True)
 NAMES = {'tur_Latn': 'Turkish', 'azj_Latn': 'Azerbaijani', 'azj_Cyrl': 'Azerbaijani (Cyrillic)', 'azb_Arab': 'South Azerbaijani (Arabic script)', 'tuk_Latn': 'Turkmen', 'tuk_Cyrl': 'Turkmen (Cyrillic)', 'gag_Latn': 'Gagauz', 'uzn_Latn': 'Uzbek', 'uzn_Cyrl': 'Uzbek (Cyrillic)',
          'uzs_Arab': 'Southern Uzbek (Arabic script)', 'uig_Arab': 'Uyghur (Arabic script)', 'uig_Latn': 'Uyghur (Latin)', 'uig_Cyrl': 'Uyghur (Cyrillic)', 'kaz_Cyrl': 'Kazakh', 'kaz_Latn': 'Kazakh (Latin)', 'kaz_Arab': 'Kazakh (Arabic script)', 'kir_Cyrl': 'Kyrgyz',
          'kaa_Latn': 'Karakalpak', 'kaa_Cyrl': 'Karakalpak (Cyrillic)', 'tat_Cyrl': 'Tatar', 'tat_Latn': 'Tatar (Latin)', 'bak_Cyrl': 'Bashkir', 'crh_Latn': 'Crimean Tatar', 'crh_Cyrl': 'Crimean Tatar (Cyrillic)', 'krc_Cyrl': 'Karachay-Balkar', 'kum_Cyrl': 'Kumyk',
@@ -27,12 +28,14 @@ for col, nn, tt in cols:
 json.dump({'row_group': RG, 'langs': idx}, open(f'{V}/lookup/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 for f in ('lex.json', 'suffixes.json', 'sounds.json'): shutil.copyfile(f'{PG}/data/{f}', f'{V}/data/{f}')
 S = json.load(open(f'{REL}/MST_stats.json')); json.dump(S, open(f'{V}/data/stats.json', 'w'), ensure_ascii=False)
-for f in ('MST_lexicon.parquet', 'MST_lexicon_core.csv', 'MST_evidence.parquet', 'MST_Dictionary_v0.1.xlsx', 'MST_tagger_v0.1.pt', 'MST_stats.json'): shutil.copyfile(f'{REL}/{f}', f'{V}/{f}')
-for f in ('MST_standard_v0.1.md', 'MST_suffixes.csv', 'MST_sound_laws.csv', 'MST_correspondences.csv', 'MST_languages_weights.csv'): shutil.copyfile(f'{REL}/{f}', f'{REPO}/standard/v0.1/{f}')
-shutil.copyfile(f'{REL}/README.uz.md', f'{REPO}/standard/v0.1/README.uz.md')
+for f in ('MST_lexicon.parquet', 'MST_lexicon_core.csv', 'MST_evidence.parquet', f'MST_Dictionary_v{VER}.xlsx', f'MST_tagger_v{VER}.pt', 'MST_stats.json'):
+    if os.path.exists(f'{REL}/{f}'): shutil.copyfile(f'{REL}/{f}', f'{V}/{f}')   # v0.2 v0.1 modelini qayta ishlatadi: MST_tagger_v0.1.pt
+for f in (f'MST_standard_v{VER}.md', f'MST_grammar_v{VER}.json', 'MST_suffixes.csv', 'MST_function_words.csv', 'MST_sound_laws.csv', 'MST_correspondences.csv', 'MST_languages_weights.csv', 'README.uz.md'):
+    if os.path.exists(f'{REL}/{f}'): shutil.copyfile(f'{REL}/{f}', f'{ST}/{f}')
 for f in glob.glob(_os.path.dirname(_os.path.abspath(__file__)) + '/*'):
-    if f.endswith(('.py', '.md')): shutil.copyfile(f, f'{REPO}/dictionary/scripts/{os.path.basename(f)}')
-for f in glob.glob(_os.environ.get('HYPARQUET_SRC', 'node_modules/hyparquet/src') + '/*.js'):
+    if f.endswith(('.py', '.md')) and os.path.abspath(f) != os.path.abspath(f'{REPO}/dictionary/scripts/{os.path.basename(f)}'): shutil.copyfile(f, f'{REPO}/dictionary/scripts/{os.path.basename(f)}')
+HQ = _os.environ.get('HYPARQUET_SRC', 'node_modules/hyparquet/src')
+for f in glob.glob(HQ + '/*.js'):
     if os.path.basename(f) != 'node.js': shutil.copyfile(f, f'{REPO}/assets/vendor/hyparquet/{os.path.basename(f)}')
-shutil.copyfile(_os.environ.get('HYPARQUET_SRC', 'node_modules/hyparquet/src') + '/../LICENSE', f'{REPO}/assets/vendor/hyparquet/LICENSE')
+if os.path.exists(HQ + '/../LICENSE'): shutil.copyfile(HQ + '/../LICENSE', f'{REPO}/assets/vendor/hyparquet/LICENSE')
 print('lookup jami MB:', round(tot / 1e6, 1), '| guruhlar:', sum(len(x['first']) for x in idx))

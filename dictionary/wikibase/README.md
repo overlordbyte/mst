@@ -1,3 +1,22 @@
+# MST dictionary in the Wikibase
+
+**Current data: v0.2** (`../v0.2/wikibase/`): `mst_lexemes.jsonl` (44,047 MST lexemes), `lang_lexemes.jsonl` (112,792 words of 42 Turkic languages in their own script, each linked to its MST lexemes by the property *MST equivalent*; words that occur only in phrases have the status *needs MST*), `source_words.parquet` (every source word with its lexicon entry, the input of `build_lexemes.py`), `stats.json`.
+
+## Import in the browser (v0.2)
+
+`browser_import.js` runs inside a page of https://mstdict.wikibase.cloud/ in the browser of a signed-in user (the owner's account has the bot group so that the edits are flagged as bot edits). It reads the two files from the GitHub Pages site, creates missing properties and lexical-category items, skips lexemes that already exist, creates the MST lexemes and then the language lexemes, and keeps its progress in the browser's localStorage, so it continues where it stopped. No password or token is handled by the script.
+
+```js
+// in the browser console on a page of the wiki, after pasting browser_import.js
+await mstImport.setup(); mstImport.run({ limit: 20 });   // test
+mstImport.run();                                           // everything
+mstImport.status(); mstImport.stop();
+```
+
+## Python importer (v0.1)
+
+The rest of this file describes the earlier route with a bot password, kept as an alternative.
+
 # MST dictionary on Wikibase
 
 The MST lexicon as lexemes in the Wikibase <https://mstdict.wikibase.cloud/>. The wiki is the place for people to browse, correct and verify entries; the files in this repository stay the source that the pipeline produces.

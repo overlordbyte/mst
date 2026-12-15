@@ -18,7 +18,7 @@ for col, nn, tt in cols:
     json.dump([[w, m, c] + ([pr or '', (g or '')[:40]] if (pr or g) else []) for w, m, c, pr, g in rows], open(f'{PG}/data/w/{col}.json', 'w'), ensure_ascii=False, separators=(',', ':'))
     langs.append(dict(col=col, name=NAMES.get(col, col), forms=int(nn), tokens=int(tt), shown=len(rows)))
 lex = pq.read_table(f'{REL}/MST_lexicon.parquet').to_pandas()
-core = lex[(lex.kind == 'root') | ((lex.kind == 'concept-primary') & (lex.n_lang >= 2) & (lex.method != 'single'))].sort_values(['n_lang', 'conf'], ascending=False)
+core = lex[(lex.kind == 'root') | ((lex.kind == 'concept-primary') & (((lex.n_lang >= 2) & (lex.method != 'single')) | (lex.edition == 'hand')))].sort_values(['n_lang', 'conf'], ascending=False)
 core = core.assign(_g=core.gloss_en.fillna('').str.lower(), _r=(core.kind == 'root')).sort_values(['_r', 'n_lang', 'conf'], ascending=False).drop_duplicates(['mst', '_g']).sort_values(['n_lang', 'conf'], ascending=False)
 ML = ['tur', 'azj', 'tuk', 'uzn', 'uig', 'kaz', 'kir', 'tat', 'bak', 'crh', 'kaa', 'sah', 'chv']
 out = []
@@ -28,7 +28,8 @@ for r in core.itertuples():
 json.dump({'langs': ML, 'rows': out}, open(f'{PG}/data/lex.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 S = json.load(open(f'{REL}/MST_stats.json')); S['langs'] = langs; S['top'] = TOP
 json.dump(S, open(f'{PG}/data/stats.json', 'w'), ensure_ascii=False)
-json.dump(json.load(open(f'{OUT}/suffixes.json')), open(f'{PG}/data/suffixes.json', 'w'), ensure_ascii=False)
+_sf = pd.read_csv(f'{REL}/MST_suffixes.csv').fillna('')   # v0.2: grammatika jadvali
+json.dump([dict(name=r['name'], function=r['function'], mst_back=r['mst_back'].lstrip('-'), mst_front=r['mst_front'].lstrip('-'), conf=r['conf'], forms={l: r[l] for l in ['tur', 'azj', 'tuk', 'uzn', 'uig', 'kaz', 'kir', 'tat', 'bak', 'crh', 'kaa'] if r.get(l)}) for r in _sf.to_dict('records')], open(f'{PG}/data/suffixes.json', 'w'), ensure_ascii=False)
 sl = pd.read_csv(f'{REL}/MST_sound_laws.csv').fillna(''); cr = pd.read_csv(f'{REL}/MST_correspondences.csv').fillna('')
 json.dump({'laws': sl.to_dict('records'), 'corr': cr.to_dict('records')}, open(f'{PG}/data/sounds.json', 'w'), ensure_ascii=False)
 sz = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(PG) for f in fs)

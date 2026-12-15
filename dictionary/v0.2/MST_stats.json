@@ -1,0 +1,60 @@
+{
+ "version": "0.2",
+ "date": "2026-12-15",
+ "entries": 61721,
+ "unique_mst": 39657,
+ "roots": 2303,
+ "concept_primary": 23187,
+ "concept_variant": 35892,
+ "voted": 25157,
+ "single": 36564,
+ "core": 17857,
+ "pairs": 145206,
+ "harmonic_roots": 1.0,
+ "mean_conf_roots": 0.83,
+ "laws_applied": 319,
+ "medoid": 29,
+ "tagger_acc": 0.559,
+ "tagger_acc_v0": 0.543,
+ "identity_acc": 0.376,
+ "tagger_test": 2032,
+ "tagger_train": 84630,
+ "boot_pairs": 48106,
+ "phrase": 88,
+ "attested": 317,
+ "hand": 1788,
+ "hand_decisions": 87,
+ "homonym_forms": 534,
+ "lookup_types": 7771615,
+ "lookup_tokens": 205795758,
+ "lookup": {
+  "A": {
+   "types": 70546,
+   "type_share": 0.0091,
+   "token_share": 0.2581
+  },
+  "B": {
+   "types": 1582018,
+   "type_share": 0.2036,
+   "token_share": 0.3922
+  },
+  "C": {
+   "types": 1113912,
+   "type_share": 0.1433,
+   "token_share": 0.158
+  },
+  "D": {
+   "types": 4879213,
+   "type_share": 0.6278,
+   "token_share": 0.1886
+  },
+  "E": {
+   "types": 125926,
+   "type_share": 0.0162,
+   "token_share": 0.0031
+  }
+ },
+ "languages_voting": 43,
+ "compared_prev": 25730,
+ "changed_prev": 1585
+}

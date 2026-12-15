@@ -25,7 +25,7 @@ The shape follows the MST standard v0.1 ([`../../standard/v0.1/`](../../standard
 - A word ends in a voiceless consonant: `kitap`, `azat`, `azap`. The one exception so far, `ald`, is explained in its entry.
 - Loanwords from Arabic and Persian take the whole shape that the double majority of languages and speakers has (`adalet`, `adet`, `amel`, `amanat`); they are not rebuilt for vowel harmony, and a shape is never blended from two languages. Arabic `خ` is `x`, `ح` and `ه` are `h` (`axır`, `ahmaq`); initial `ع` is not written (`aqıl`, `adil`).
 - `e` or `ə`: as in the main entry of the generated dictionary, which counted the vote sound by sound over thirty languages (`hər`, `şehər`, `xabər`, but `kerek`, `eger`).
-- Grammar words (pronouns and their cases, the forms of "to be", particles) have the shape of grammar v0.2 ([`../../translator/`](../../translator/)): `o`, `onıñ`, `idi`, `belen`. The one departure, `tegil`, is explained in its entry.
+- Grammar words (pronouns and their cases, the forms of "to be", particles) have the shape of standard v0.2, section 5 ([`../../standard/v0.2/`](../../standard/v0.2/)): `o`, `onıñ`, `idi`, `belen`. The one departure, `tegil`, is explained in its entry.
 
 ## How an entry is built
 
@@ -54,6 +54,7 @@ The aim is every word of the generated dictionary and more: 41,373 spellings in 
 |---|---|
 | [`queue.tsv`](queue.tsv) | All words to decide, most used first. `per_million` is the mean share, per million words, in the corpus of the nine languages; `n9` is in how many of the nine the word occurs; `most_frequent_forms` shows the commonest spelling in each language as a hint to the meaning. Built once from the word table of the translator (`translator/data/words/`) and the lookup table (`dictionary/v0.1/lookup/`); words of the lexicon that the corpus does not have stand at the end. The stems in it are those of the generated dictionary, so some are wrong, inflected or not words at all. |
 | [`done.tsv`](done.tsv) | One row per queue word that has been decided: `entry` (it has an entry), `form` (an inflected form, covered by the entry named), `variant` (another spelling of the entry named), `skip` (not a word), `later` (put off, with the reason). |
+| [`decisions.tsv`](decisions.tsv) | The decisions of this edition that differ from the vote, applied to the generated lexicon by `dictionary/scripts/build_gold.py` (rule E1 of standard v0.2). |
 | [`tools/next.py`](tools/next.py) | Prints the next queue words that have no row in `done.tsv`. |
 | [`tools/merge.py`](tools/merge.py) | Files entries that were written by hand in one part file into the letter files at their place in the alphabet, and adds their rows to `done.tsv`. It moves text; it does not write or change an entry. |
 | [`tools/check.py`](tools/check.py) | Checks letters, order, the three-line shape, arrows and `done.tsv`, and prints the count per letter. |
@@ -63,6 +64,7 @@ One part, step by step:
 1. `python3 dictionary/ai/tools/next.py 170` shows the next words.
 2. For each word: look up what the generated dictionary has for the meaning (`dictionary/v0.1/MST_lexicon.parquet`), decide the headword by the rule above, and **write the entry by hand** into its letter file at its place in the alphabet. The scripts list and check; no script writes or fills an entry.
 3. Add a row to `done.tsv` for every queue word looked at, also for those that get no entry.
+   When an entry decides otherwise than the generated lexicon (another primary word for a meaning, or another spelling), add a row to [`decisions.tsv`](decisions.tsv): `primary` with the English gloss of the lexicon and the chosen word, or `spell` with the old and the new form, and the reason. The next dictionary build applies it.
 4. `python3 dictionary/ai/tools/check.py` must end with `OK`. Update the two tables below and `CHANGELOG.md`, commit, push.
 
 An entry is written only when its forms are known with confidence. A form the author is not sure of is left out; a word whose decision needs more thought gets the status `later`.
@@ -82,7 +84,7 @@ The generated dictionary v0.1 is used as a work of reference: before an entry is
 | people | `xalq` | `xalıq` | six of the nine languages have no vowel between l and q |
 | to work | `işle-` | `işlə` | the regular suffix `-le` |
 
-The translator on the site still uses the generated dictionary. These decisions go into it only when a new version of the lexicon is built from this edition.
+Since dictionary v0.2 these decisions are applied to the generated lexicon: they are listed with their reasons in [`decisions.tsv`](decisions.tsv) (rule E1 of standard v0.2). The translator on the site (student v1) was trained before; it learns them with its next version.
 
 ## Progress
 

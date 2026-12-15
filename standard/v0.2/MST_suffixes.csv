@@ -1,0 +1,51 @@
+name,function,archiphoneme,mst_back,mst_front,voted,conf,tur,azj,tuk,uzn,uig,kaz,kir,tat,bak,crh,kaa
+PL,plural,lAr,-lar,-ler,lar,0.979,lar,lar,lar,lar,lar,lar,lar,lar,lar,lar,lar
+GEN,genitive,nIñ,-nıñ,-niñ,nıñ,0.671,ın,ın,ıñ,niñ,niñ,nıñ,nın,nıñ,nıñ,nıñ,nıñ
+ACC,accusative,nI,-nı,-ni,nı,0.725,ı,ı,ı,ni,ni,nı,nı,nı,nı,nı,nı
+DAT,dative,GA,-ğa,-ge,ğa,0.748,a,a,a,ğa,ğa,ğa,ğa,ğa,ğa,ğa,ğa
+DAT.PX3,dative after 3rd person possessive,nA,-na,-ne,na,0.866,na,na,na,ga,ğa,na,na,na,na,na,na
+DAT.PX12,dative after 1st/2nd person possessive,A,-a,-e,a,0.937,a,a,a,ga,ğa,a,a,a,a,a,a
+LOC,locative,DA,-da,-de,da,0.968,da,da,da,da,da,da,da,da,da,da,da
+LOC.PX3,locative after 3rd person possessive,nDA,-nda,-nde,nda,0.911,nda,nda,nda,da,da,nda,nda,nda,nda,nda,nda
+ABL,ablative,DAn,-dan,-den,dan,0.953,dan,dan,dan,dan,din,dan,dan,dan,dan,dan,dan
+ABL.PX3,ablative after 3rd person possessive,nDAn,-ndan,-nden,ndan,0.836,ndan,ndan,ndan,dan,din,nan,nan,nnan,nan,ndan,nan
+PST,past,DI,-dı,-di,dı,0.945,dı,dı,dı,di,di,dı,dı,dı,dı,dı,dı
+PRF,perfect participle,GAn,-ğan,-gen,ğan,0.58,mış,mış,an,ğan,ğan,ğan,ğan,ğan,ğan,ğan,ğan
+PRS,present (converb stem),A,-a,-e,a,0.481,ıyor,ır,yar,a,i,a,a,a,a,a,a
+PRS.3,"present, 3rd person",AdI,-adı,-edi,ıdo,0.337,ıyor,ır,yar,adi,idu,adı,at,a,a,a,adı
+AOR,aorist,Ar,-ar,-er,ar,0.914,ar,ar,ar,ar,ar,ar,ar,ır,ır,ar,ar
+FUT,future,AcAQ,-acaq,-ecek,acaq,0.885,acaq,acaq,caq,acaq,,,,açaq,asaq,acaq,ajaq
+COND,conditional,sA,-sa,-se,sa,0.944,sa,sa,sa,sa,sa,sa,sa,sa,ha,sa,sa
+CVB,converb -Ip,Ip,-ıp,-ip,ıp,0.821,ıp,ıb,ıp,ib,ip,ıp,ıp,ıp,ıp,ıp,ıp
+VN,verbal noun,mA,-ma,-me,ma,0.441,ma,ma,ma,iş,iş,uv,uu,u,ıv,uv,ıv
+INF,infinitive,mAQ,-maq,-mek,maq,0.682,maq,maq,maq,moq,maq,uv,uu,ırğa,ırğa,maq,ıv
+AGT,agent noun,IcI,-ıcı,-ici,ıcı,0.634,ıcı,ıcı,ıcı,uvçi,ğuçi,uvşı,uuçu,uçı,ıvsı,ıcı,ıvşı
+IMP.2PL,imperative 2nd plural,Iñ,-ıñ,-iñ,ıñ,0.673,ın,ın,ıñ,iñ,iñlar,ıñdar,ğıla,ığız,ığız,ıñız,ıñlar
+IMP.3,imperative 3rd person,sIn,-sın,-sin,sın,0.936,sın,sın,sın,sin,sun,sın,sın,sın,hın,sın,sın
+OPT.1SG,optative 1st singular,AyIm,-ayım,-eyim,ayım,0.726,ayım,ım,ayın,ay,ay,ayın,ayın,ıym,ayım,ayım,ayın
+OPT.1PL,optative 1st plural,AyIQ,-ayıq,-eyik,alıq,0.661,alım,aq,alıñ,aylik,ayli,ayıq,alı,ıyq,ayıq,ayıq,ayıq
+P1SG,predicative 1st singular,mIn,-mın,-min,mın,0.572,ım,am,ın,man,mən,mın,mın,mın,mın,ım,man
+P2SG,predicative 2nd singular,sIn,-sın,-sin,sın,0.72,sın,san,sıñ,san,sən,sıñ,sıñ,sıñ,hıñ,sıñ,sañ
+P1PL,predicative 1st plural,mIz,-mız,-miz,ız,0.852,ız,ıq,ıs,miz,miz,mız,bız,bız,bız,mız,mız
+P2PL,predicative 2nd plural,sIz,-sız,-siz,sınız,0.714,sınız,sınız,sıñız,siz,silər,sız,sıñar,sız,hığız,sız,sız
+PX1SG,possessive 1st singular,Im,-ım,-im,ım,0.945,ım,ım,ım,im,im,ım,ım,ım,ım,ım,ım
+PX2SG,possessive 2nd singular,Iñ,-ıñ,-iñ,ıñ,0.756,ın,ın,ıñ,iñ,iñ,ıñ,ıñ,ıñ,ıñ,ıñ,ıñ
+PX3,possessive 3rd person,I,-ı,-i,ı,0.89,ı,ı,ı,i,i,ı,ı,ı,ı,ı,ı
+PX1PL,possessive 1st plural,ImIz,-ımız,-imiz,ımız,0.903,ımız,ımız,ımız,imiz,imiz,ımız,ıbız,ıbız,ıbız,ımız,ımız
+PX2PL,possessive 2nd plural,IñIz,-ıñız,-iñiz,ıñız,0.823,ınız,ınız,ıñız,iñiz,iñiz,ıñız,ıñız,ıgız,ıgız,ıñız,ıñız
+PST.1SG,past 1st singular,DIm,-dım,-dim,dım,0.963,dım,dım,dım,dim,dim,dım,dım,dım,dım,dım,dım
+PST.2SG,past 2nd singular,DIñ,-dıñ,-diñ,dıñ,0.837,dın,dın,dıñ,diñ,diñ,dıñ,dıñ,dıñ,dıñ,dıñ,dıñ
+PST.1PL,past 1st plural,DIQ,-dıq,-dik,dıq,0.804,dık,dıq,dık,dik,duq,dıq,dıq,dıq,dıq,dıq,dıq
+PST.2PL,past 2nd plural,DIñIz,-dıñız,-diñiz,dıñız,0.859,dınız,dınız,dıñız,diñiz,diñiz,dıñız,dıñız,dıgız,dıgız,dıñız,dıñız
+NEG,negative (verb),mA,-ma,-me,ma,0.939,ma,ma,ma,ma,ma,ma,ba,ma,ma,ma,ma
+PASS,passive,Il,-ıl,-il,ıl,0.945,ıl,ıl,ıl,il,il,ıl,ıl,ıl,ıl,ıl,ıl
+CAUS,causative,DIr,-dır,-dir,dır,0.953,dır,dır,dır,dir,dür,dır,dır,dır,dır,dır,dır
+RECIP,reciprocal,Iş,-ış,-iş,ış,0.874,ış,ış,ış,iş,iş,ıs,ış,ış,ış,ış,ıs
+REFL,reflexive,In,-ın,-in,ın,0.945,ın,ın,ın,in,in,ın,ın,ın,ın,ın,ın
+EQU,equative,çA,-ça,-çe,ca,0.549,ca,cə,ça,çə,çə,şa,ça,ça,sa,ca,şa
+ABE,"privative (""without"")",sIz,-sız,-siz,sız,0.947,sız,sız,sız,siz,siz,sız,sız,sız,hız,sız,sız
+COM,"having, with",lI,-lı,-li,lı,0.916,lı,lı,lı,li,lik,lı,lu,lı,lı,lı,lı
+ABST,abstract noun,lIQ,-lıq,-lik,lık,0.875,lık,lıq,lık,lik,lik,lık,lık,lık,lıq,lıq,lıq
+ORD,ordinal,InçI,-ınçı,-inçi,ıncı,0.801,ıncı,ıncı,ınçı,inçi,inçi,ınşı,ınçı,ınçı,ınsı,ıncı,ınşı
+LOC.ADJ,"locative adjective (""which is in"")",DAQI,-daqı,-deki,dakı,0.765,daki,dakı,dakı,dagi,diki,dağı,dağı,dağı,dağı,dakı,dağı
+VN2,action noun,Iş,-ış,-iş,ış,0.874,ış,ış,ış,iş,iş,ıs,ış,ış,ış,ış,ıs

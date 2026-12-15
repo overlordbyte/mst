@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MST Dictionary v0.2 — Modern Standard Turkic</title>
+<meta name="description" content="Modern Standard Turkic dictionary, version 0.1: look up the MST form of any word from 41 Turkic language–script varieties, search the lexicon, and read the rules.">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site"><nav><a class="brand" href="../../">Modern Standard Turkic</a><a href="../">Dictionary versions</a><a href="../../standard/v0.2/">Standard v0.2</a><a href="https://github.com/overlordbyte/mst">GitHub</a></nav></header>
+<main>
+<section>
+  <div class="kicker">MST DICTIONARY · v0.2 · 2026-12-15 · second working draft</div>
+  <h1>MST Dictionary v0.2</h1>
+  <p>Every MST word is computed from the words the Turkic languages actually use, by a fixed formula, and written only with the 34 letters of the Common Turkic Alphabet. The method continues Ortatürk and Öztürk: for every sound and every root, the variant with the double majority of languages and of speakers wins.</p>
+  <div class="tiles">
+    <div class="tile"><b id="t-entries">—</b><span>lexicon entries</span></div>
+    <div class="tile"><b id="t-roots">—</b><span>inherited stems with a Proto-Turkic etymon</span></div>
+    <div class="tile"><b id="t-forms">—</b><span>word forms of the dataset given an MST form</span></div>
+    <div class="tile"><b id="t-langs">—</b><span>language varieties voting</span></div>
+  </div>
+  <p class="note">This is a draft. Lexicon words (class A) are decided by the vote. For all other word forms the MST form is estimated by a neural model, which finds the exact form for <span id="t-acc">—</span> of inherited stems it has not seen. No native speaker or Turkologist has reviewed the entries yet.</p>
+</section>
+
+<section>
+  <h2>Convert a word to MST</h2>
+  <p class="muted">Choose the language and type the word in its own script. All <span id="t-forms2">7.7 million</span> word forms of the Turkic Parallel Collection can be looked up.</p>
+  <div class="bar">
+    <label>Language<select id="lang" aria-label="Language"></select></label>
+    <label>Word<input id="word" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. жұлдыз" aria-label="Word"></label>
+  </div>
+  <div class="card" id="res" aria-live="polite"><span class="muted">Type a word.</span></div>
+</section>
+
+<section>
+  <h2>Lexicon</h2>
+  <p class="muted">Search by MST word or English meaning. Language columns show the word of that language written in the Common Turkic Alphabet.</p>
+  <div class="bar"><label>Search<input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. taş or water" aria-label="Search the lexicon"></label><span class="muted" id="qn"></span></div>
+  <div class="scroll"><table><thead><tr id="lh"></tr></thead><tbody id="lb"><tr><td class="muted">Loading…</td></tr></tbody></table></div>
+</section>
+
+<section>
+  <h2>Rules in brief</h2>
+  <div class="cols">
+    <div><h3>Alphabet</h3><p class="letters">A B C Ç D E Ə F G Ğ H X I İ J K Q L M N Ñ O Ö P R S Ş T U Ū Ü V Y Z</p><p class="muted">No other letters, apostrophes or digraphs. Vowel length is not written; [w] is written V and [ts] is written TS.</p></div>
+    <div><h3>Formula</h3><p class="mono">S(v) = L(v) + P(v)</p><p class="muted">L is the share of languages that use the variant, P the share of speakers of those languages. 28% of the language vote goes to historical languages and the Proto-Turkic form. The highest S wins.</p></div>
+    <div><h3>Harmony and sound laws</h3><ul><li>Inherited stems have vowels of one class; Q and Ğ go with back vowels, K and G with front vowels.</li><li>Loan stems keep the form the vote gives them: <span class="mst">kitap</span>.</li><li>Initial t-, k-/q-, b-; *č → ç, *š → ş, *ŋ → ñ; *d after a vowel → y.</li></ul></div>
+  </div>
+  <p>The full text is the <a href="../../standard/v0.2/">MST Standard v0.2</a>.</p>
+  <h3>Suffixes</h3>
+  <div class="scroll"><table><thead><tr><th>Function</th><th>MST</th><th class="num">Confidence</th><th>Forms voted on</th></tr></thead><tbody id="sb"></tbody></table></div>
+  <h3>How the languages reflect MST sounds</h3>
+  <p class="muted">Inherited stems: the most frequent reflex of each MST sound in each language, and its share.</p>
+  <div class="scroll"><table><thead><tr id="ch"></tr></thead><tbody id="cb"></tbody></table></div>
+</section>
+
+<section id="download">
+  <h2>Download v0.2</h2>
+  <div class="scroll"><table><thead><tr><th>File</th><th>Contents</th></tr></thead><tbody>
+    <tr><td><a href="MST_Dictionary_v0.2.xlsx">MST_Dictionary_v0.2.xlsx</a></td><td>Excel workbook: core lexicon, variants, suffixes, sound laws, correspondences, languages (sheet names in Uzbek)</td></tr>
+    <tr><td><a href="MST_lexicon_core.csv">MST_lexicon_core.csv</a></td><td>inherited stems and primary concept words decided by a vote</td></tr>
+    <tr><td><a href="MST_lexicon.parquet">MST_lexicon.parquet</a></td><td>all lexicon entries with scores and per-language forms</td></tr>
+    <tr><td><a href="MST_evidence.parquet">MST_evidence.parquet</a></td><td>word in its own script → MST, with the entry it supports</td></tr>
+    <tr><td><code>lookup/&lt;language&gt;_&lt;script&gt;.parquet</code></td><td>MST form and confidence class of every word form, one file per language and script (<a href="lookup/index.json">index</a>); for example <a href="lookup/kaz_Cyrl.parquet">kaz_Cyrl</a>, <a href="lookup/tur_Latn.parquet">tur_Latn</a>, <a href="lookup/uzn_Latn.parquet">uzn_Latn</a></td></tr>
+    <tr><td><a href="../v0.1/MST_tagger_v0.1.pt">MST_tagger_v0.1.pt</a></td><td>the neural normaliser of v0.1, reused by v0.2 (PyTorch state; see <code>dictionary/scripts/tagger.py</code>)</td></tr>
+    <tr><td><a href="MST_stats.json">MST_stats.json</a></td><td>counts and evaluation figures of this version</td></tr>
+  </tbody></table></div>
+  <p class="muted">MST word forms are released under CC BY 4.0. Evidence taken from Wiktionary and the other sources keeps the licence of its source; see <a href="https://github.com/overlordbyte/mst/blob/main/dictionary/v0.2/README.md">README</a>.</p>
+</section>
+</main>
+<footer>Modern Standard Turkic · dictionary v0.2 · built from the <a href="https://github.com/overlordbyte/mst/tree/main/datasets/turkic-parallel-collection">Turkic Parallel Collection</a></footer>
+<script type="module">
+const $ = s => document.querySelector(s), nf = new Intl.NumberFormat('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CLS = {A: 'In the lexicon: the MST form was decided by the vote of the languages.', B: 'A lexicon stem plus suffixes converted by the model. The stem can occasionally be the wrong one.', C: 'Model estimate on which three or more languages converge, or which equals a lexicon word.', D: 'Model estimate only, unverified.', E: 'Converted from an Arabic-script source that does not write all vowels: approximate.'};
+const DOTLESS = new Set(['tur', 'azj', 'crh', 'gag', 'tat', 'ota']);
+const st = {idx: null, by: {}, files: {}, groups: new Map(), top: {}, hp: null, lex: null, byMst: new Map()};
+function norm(w, col) {
+  w = w.trim().normalize('NFC'); const [lang, script] = col.split('_');
+  if (script === 'Latn' && DOTLESS.has(lang)) w = w.replace(/İ/g, 'i').replace(/I/g, 'ı');
+  w = w.toLowerCase();
+  if (lang === 'uzn' || lang === 'kaa') w = w.replace(/([og])['‘’`ʼ]/g, '$1ʻ').replace(/['‘’`]/g, 'ʼ');
+  return w;
+}
+async function hyparquet() { if (!st.hp) st.hp = await import('../../assets/vendor/hyparquet/index.js'); return st.hp; }
+async function group(col, w) {                      // rows of the 5,000-row block that would contain w
+  const L = st.by[col], f = L.first; let lo = 0, hi = f.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (f[m] <= w) lo = m; else hi = m - 1; }
+  const key = col + ':' + lo; if (st.groups.has(key)) return st.groups.get(key);
+  const hp = await hyparquet();
+  if (!st.files[col]) { const file = await hp.asyncBufferFromUrl({url: 'lookup/' + col + '.parquet', byteLength: L.bytes}); st.files[col] = {file, metadata: await hp.parquetMetadataAsync(file)}; }
+  const RG = st.idx.row_group, rows = await hp.parquetReadObjects({...st.files[col], columns: ['word', 'mst', 'conf_class', 'mst_primary', 'gloss_en'], rowStart: lo * RG, rowEnd: Math.min((lo + 1) * RG, L.rows)});
+  const arr = rows.map(r => [r.word, r.mst, r.conf_class, r.mst_primary || '', r.gloss_en || '']), m = new Map(arr.map(x => [x[0], x])), g = {arr, m};
+  st.groups.set(key, g); return g;
+}
+async function topOf(col) {                         // fallback: the 5,000 most frequent forms
+  if (!st.top[col]) { const r = await fetch('data/top/' + col + '.json'); const arr = await r.json(); st.top[col] = {arr, m: new Map(arr.map(x => [x[0], x]))}; }
+  return st.top[col];
+}
+let seq = 0;
+async function lookup() {
+  const col = $('#lang').value, raw = $('#word').value, box = $('#res'), my = ++seq;
+  if (!raw.trim() || !st.idx) { box.innerHTML = '<span class="muted">Type a word.</span>'; return; }
+  const w = norm(raw, col), ar = col.endsWith('_Arab') ? 'ar' : ''; let g, partial = false;
+  try { g = await group(col, w); } catch (e) { try { g = await topOf(col); partial = true; } catch (e2) { box.innerHTML = '<span class="muted">The data for this language could not be loaded.</span>'; return; } }
+  if (my !== seq) return;
+  const hit = g.m.get(w);
+  if (hit) {
+    const e = st.byMst.get(hit[1]), pr = hit[3], gl = hit[4] || (e ? e[1] : '');
+    box.innerHTML = `<div><span class="pill${'DE'.includes(hit[2]) ? ' w' : ''}">class ${hit[2]}</span> <span class="muted">${esc(CLS[hit[2]])}</span></div><div class="big">${esc(hit[1])}</div>` +
+      (gl || (e && e[2]) ? `<div class="muted">${gl ? 'Meaning: ' + esc(gl) : ''}${e && e[2] ? (gl ? ' · ' : '') + 'Proto-Turkic ' + esc(e[2]) : ''}</div>` : '') +
+      (pr && pr !== hit[1] ? `<div>${hit[2] === 'B' ? 'Stem' : 'Primary MST word for this meaning'}: <span class="mst">${esc(pr)}</span></div>` : '');
+  } else {
+    const near = g.arr.filter(x => x[0].startsWith(w)).slice(0, 8);
+    box.innerHTML = `<div class="muted">«<span class="${ar}">${esc(w)}</span>» ${partial ? 'is not among the most frequent forms of this language (the full table could not be read in this browser).' : 'does not occur in the dataset for this language.'}</div>` +
+      (near.length ? '<div>' + near.map(x => `<span class="${ar}">${esc(x[0])}</span> → <span class="mst">${esc(x[1])}</span>`).join(' · ') + '</div>' : '');
+  }
+}
+function drawLex() {
+  const q = $('#q').value.trim().toLowerCase(), L = st.lex; if (!L) return; let rows = L.rows;
+  if (q) { const a = [], b = []; for (const r of rows) { if (r[0] === q || r[1].toLowerCase() === q) a.push(r); else if (r[0].startsWith(q) || r[1].toLowerCase().includes(q)) b.push(r); } rows = a.concat(b); }
+  $('#qn').textContent = q ? nf.format(rows.length) + ' results' : 'first 60 of ' + nf.format(rows.length) + ' entries';
+  $('#lb').innerHTML = rows.slice(0, 60).map(r => `<tr><td class="mst">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="num">${r[3] ?? ''}</td><td class="num">${r[4]}</td>${r[6].map(f => `<td>${esc(f)}</td>`).join('')}</tr>`).join('') || '<tr><td class="muted">Nothing found.</td></tr>';
+}
+const deb = f => { let tm; return () => { clearTimeout(tm); tm = setTimeout(f, 160); }; };
+$('#word').addEventListener('input', deb(lookup)); $('#lang').addEventListener('change', lookup); $('#q').addEventListener('input', deb(drawLex));
+fetch('data/stats.json').then(r => r.json()).then(S => {
+  $('#t-entries').textContent = nf.format(S.entries); $('#t-roots').textContent = nf.format(S.roots); $('#t-forms').textContent = nf.format(S.lookup_types); $('#t-forms2').textContent = nf.format(S.lookup_types);
+  $('#t-langs').textContent = S.languages_voting; $('#t-acc').textContent = Math.round(S.tagger_acc * 100) + '%';
+}).catch(() => {});
+fetch('lookup/index.json').then(r => r.json()).then(I => {
+  st.idx = I; for (const l of I.langs) st.by[l.col] = l;
+  $('#lang').innerHTML = I.langs.map(l => `<option value="${l.col}">${esc(l.name)} · ${nf.format(l.rows)} forms</option>`).join('');
+  if (st.by.kaz_Cyrl) $('#lang').value = 'kaz_Cyrl';
+  const p = new URLSearchParams(location.search); if (p.get('lang') && st.by[p.get('lang')]) $('#lang').value = p.get('lang'); if (p.get('w')) $('#word').value = p.get('w'); if ($('#word').value.trim()) lookup();
+}).catch(() => { $('#res').innerHTML = '<span class="muted">The lookup index could not be loaded.</span>'; });
+fetch('data/lex.json').then(r => r.json()).then(L => {
+  st.lex = L; for (const r of L.rows) if (!st.byMst.has(r[0])) st.byMst.set(r[0], r);
+  $('#lh').innerHTML = '<th>MST</th><th>Meaning</th><th>Proto-Turkic</th><th class="num">Confidence</th><th class="num">Languages</th>' + L.langs.map(l => `<th>${l}</th>`).join(''); drawLex();
+}).catch(() => { $('#lb').innerHTML = '<tr><td class="muted">The lexicon could not be loaded.</td></tr>'; });
+fetch('data/suffixes.json').then(r => r.json()).then(S => {
+  $('#sb').innerHTML = S.map(s => `<tr><td>${esc(s.function)}</td><td class="mst">-${esc(s.mst_back)} / -${esc(s.mst_front)}</td><td class="num">${s.conf}</td><td class="mono">${Object.entries(s.forms).map(([l, f]) => l + ':' + esc(f)).join(' ')}</td></tr>`).join('');
+}).catch(() => {});
+fetch('data/sounds.json').then(r => r.json()).then(D => {
+  const ks = Object.keys(D.corr[0] || {}).filter(k => k !== 'mst' && k !== 'position');
+  $('#ch').innerHTML = '<th>MST</th>' + ks.map(k => `<th>${k}</th>`).join('');
+  $('#cb').innerHTML = D.corr.filter(r => r.position === 'any' || 'tkqbys'.includes(r.mst)).map(r => `<tr><td class="mst">${esc(r.mst)}${r.position === 'initial' ? '-' : ''}</td>${ks.map(k => `<td>${esc(r[k] || '')}</td>`).join('')}</tr>`).join('');
+}).catch(() => {});
+</script>
+</body>
+</html>
