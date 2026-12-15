@@ -6,6 +6,7 @@
  *     mstImport.run({ limit: 20 })            // test: 20 lexemes
  *     mstImport.run()                         // everything (MST lexemes first, then the words of the Turkic languages)
  *     mstImport.status()                      // progress; mstImport.stop() stops after the edits in flight
+ *     mstImport.cleanup()                     // once: removes the senses (glosses) that lexemes created before 2026-12-15 still have
  * Data: dictionary/<version>/wikibase/mst_lexemes.jsonl and lang_lexemes.jsonl of github.com/overlordbyte/mst (built by build_lexemes.py),
  * read from the GitHub Pages site. Progress (which record became which lexeme) is kept in localStorage of the wiki's origin, so a run
  * that is stopped or interrupted continues where it stopped. No password or token is handled by this file: it uses the session of the
@@ -96,16 +97,18 @@
     return { user: u.name, bot: S.botflag, lexemesInWiki: n, mapped: Object.keys(S.map).length, P: S.P, cat: S.cat };
   }
 
+  // v0.2, 2026-12-15: no senses and no glosses (the glosses of the sources are not CC0); dictionary ids, type and confidence are statements of the lexeme
+  function mstClaims(r) {
+    const ids = [...new Set(r.senses.flatMap((s) => s.ids))].slice(0, 30);
+    return [stmt(S.status, str(r.status))].concat(ids.map((i) => stmt(S.P.id, str(i))), [stmt(S.P.type, str(r.senses[0].type)), stmt(S.P.conf, qty(Math.max(...r.senses.map((s) => s.conf))))]);
+  }
   function mstData(r) {
-    return { type: 'lexeme', lemmas: { [S.code]: { language: S.code, value: r.lemma } }, language: S.lang, lexicalCategory: S.cat[r.category], claims: [stmt(S.status, str(r.status))],
-      senses: r.senses.map((s) => ({ add: '', glosses: Object.assign({ en: { language: 'en', value: s.en || r.lemma } }, s.ru ? { ru: { language: 'ru', value: s.ru } } : {}),
-        claims: s.ids.slice(0, 20).map((i) => stmt(S.P.id, str(i))).concat([stmt(S.P.type, str(s.type)), stmt(S.P.conf, qty(s.conf))]) })) };
+    return { type: 'lexeme', lemmas: { [S.code]: { language: S.code, value: r.lemma } }, language: S.lang, lexicalCategory: S.cat[r.category], claims: mstClaims(r) };
   }
   function langData(r, code) {
     const links = r.links.map((k) => S.map['m\t' + k]).filter(Boolean);
     return { type: 'lexeme', lemmas: { [code]: { language: code, value: r.lemma } }, language: r.item, lexicalCategory: S.cat[r.category],
-      claims: links.map((l) => stmt(S.equiv, lexref(l))).concat([stmt(S.status, str(links.length ? r.status : 'needs MST'))]),
-      senses: r.glosses.length ? [{ add: '', glosses: { en: { language: 'en', value: r.glosses.join('; ').slice(0, 250) } } }] : [] };
+      claims: links.map((l) => stmt(S.equiv, lexref(l))).concat([stmt(S.status, str(links.length ? r.status : 'needs MST'))]) };
   }
   async function one(kind, r) {
     const mk = kind === 'mst' ? 'm\t' + r.key : 'l\t' + r.item + '\t' + r.lemma + '\t' + r.category;
@@ -157,11 +160,40 @@
     } finally { S.running = false; save('map', S.map); say('run ended'); }
     return status();
   }
+  // Lexemes created by this importer before 2026-12-15 14:30 (Tashkent) carry senses with glosses: remove the senses and put the
+  // dictionary statements on the lexeme. Only lexemes from L84 on are touched (L1-L83 were made by hand before the import).
+  async function cleanup(opt = {}) {
+    if (!S.lang) await setup();
+    S.running = true; S.stop = false; S.t0 = Date.now();
+    const done = new Set(load('clean', [])); let made = 0, streak = 0;
+    const m = await jsonl('mst_lexemes.jsonl'); const byKey = new Map(m.map((r) => ['m\t' + r.key, r]));
+    const l = await jsonl('lang_lexemes.jsonl'); for (const r of l) byKey.set('l\t' + r.item + '\t' + r.lemma + '\t' + r.category, r);
+    const todo = Object.entries(S.map).filter(([k, id]) => +id.slice(1) >= (opt.from || 84) && !done.has(id));
+    S.total.clean = todo.length; say(todo.length + ' lexemes to clean');
+    let i = 0;
+    const worker = async () => {
+      while (!S.stop) {
+        const k = i++; if (k >= todo.length) return;
+        const [key, id] = todo[k]; const r = byKey.get(key);
+        try {
+          const e = (await call({ action: 'wbgetentities', ids: id })).entities[id];
+          const data = { senses: (e.senses || []).map((s) => ({ id: s.id, remove: '' })) };
+          if (key[0] === 'm' && r && !(e.claims && e.claims[S.P.id] && e.claims[S.P.id].length)) data.claims = mstClaims(r).slice(1);
+          if (data.senses.length || data.claims) { await call({ action: 'wbeditentity', id, data: JSON.stringify(data), bot: 1, summary: 'MST dictionary: remove glosses (not CC0); dictionary statements on the lexeme' }, true); made++; }
+          done.add(id); streak = 0;
+          if (done.size % 100 === 0) save('clean', [...done]);
+        } catch (e) { streak++; S.err.push({ kind: 'clean', rec: id, error: e.message }); say('clean ' + id + ': ' + e.message.slice(0, 160)); if (streak >= 15) { S.stop = true; say('fifteen errors in a row: stopping'); } }
+        S.done.clean = made;
+      }
+    };
+    try { await Promise.all(Array.from({ length: opt.parallel || 3 }, worker)); } finally { save('clean', [...done]); S.running = false; say('cleanup ended: ' + made + ' edited'); }
+    return status();
+  }
   function status() {
     const el = (Date.now() - S.t0) / 60000, mapped = Object.keys(S.map);
     return { running: S.running, stopped: S.stop, minutes: +el.toFixed(1), createdThisRun: S.done, inData: S.total, mapped: { mst: mapped.filter((k) => k[0] === 'm').length, lang: mapped.filter((k) => k[0] === 'l').length },
       errors: S.err.length, lastErrors: S.err.slice(-3), log: S.log.slice(-6) };
   }
-  window.mstImport = { setup, run, status, stop: () => { S.stop = true; return 'stopping after the edits in flight'; }, state: S, mstData, langData };
+  window.mstImport = { setup, run, cleanup, status, stop: () => { S.stop = true; return 'stopping after the edits in flight'; }, state: S, mstData, langData };
   say('loaded; data from ' + BASE);
 })();
