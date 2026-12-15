@@ -2,6 +2,10 @@
 
 **Current data: v0.2** (`../v0.2/wikibase/`): `mst_lexemes.jsonl` (44,047 MST lexemes), `lang_lexemes.jsonl` (112,792 words of 42 Turkic languages in their own script, each linked to its MST lexemes by the property *MST equivalent*; words that occur only in phrases have the status *needs MST*), `source_words.parquet` (every source word with its lexicon entry, the input of `build_lexemes.py`), `stats.json`.
 
+## Licence and glosses (2026-12-15)
+
+Everything in the wiki is CC0 1.0 (owner's decision; the Wikibase Cloud hosting policy requires structured data to be CC0 or public domain; statement on `Project:Copyrights`). The English and Russian glosses of the source tables (Wiktionary: CC BY-SA; NorthEuraLex, GATITOS: CC BY) are therefore **not** imported: lexemes have no senses, and the dictionary entry ids (`MST dictionary ID`), the entry type and the confidence are statements of the lexeme. The first 23,386 lexemes were created with senses and glosses and were cleaned by `mstImport.cleanup()`. Glosses can come back when they are written from scratch or taken from CC0 sources.
+
 ## Import in the browser (v0.2)
 
 `browser_import.js` runs inside a page of https://mstdict.wikibase.cloud/ in the browser of a signed-in user (the owner's account has the bot group so that the edits are flagged as bot edits). It reads the two files from the GitHub Pages site, creates missing properties and lexical-category items, skips lexemes that already exist, creates the MST lexemes and then the language lexemes, and keeps its progress in the browser's localStorage, so it continues where it stopped. No password or token is handled by the script.

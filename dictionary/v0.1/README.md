@@ -51,7 +51,7 @@ duckdb.sql("""
 
 ## Licence
 
-- **MST word forms and the tables computed from them** (the `mst` and `mst_primary` columns, the suffix table, the sound laws): CC BY 4.0, the licence chosen by the project owner for MST dictionary data.
+- **MST word forms and the tables computed from them** (the `mst` and `mst_primary` columns, the lexicon, the grammar tables, the sound laws): **CC0 1.0** (public domain dedication by the project owner, 2026-12-15; until then CC BY 4.0).
 - **Evidence** (words of the source languages, glosses, Proto-Turkic reconstructions) keeps the licence of its source: Wiktionary (CC BY-SA 4.0), NorthEuraLex (CC BY 4.0), GATITOS in SMOL (CC BY 4.0), Unicode CLDR (Unicode License), Savelyev & Robbeets 2020 (CC BY 4.0), and the sentence sources listed in [`LICENSES.md`](../../datasets/turkic-parallel-collection/LICENSES.md) of the Turkic Parallel Collection. Rows taken from Wiktionary stay under its share-alike condition when redistributed.
 - `assets/vendor/hyparquet/` used by the lookup page is MIT-licensed (see its `LICENSE`).
 
